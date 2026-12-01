@@ -64,6 +64,9 @@
     update();
   }
 
+  /* Le frecce dei nastri di immagini. */
+  (function(){document.querySelectorAll('[data-cw-prev],[data-cw-next]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-cw-prev')||b.getAttribute('data-cw-next');var el=document.getElementById(id);if(!el)return;var li=el.querySelector('li');var step=li?li.getBoundingClientRect().width+24:340;var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollBy({left:b.hasAttribute('data-cw-prev')?-step:step,behavior:r?'auto':'smooth'});});});})();
+
   /* Il modulo dei contatti (anteprima: non spedisce ancora nulla). */
   var chips = document.querySelectorAll('[data-topic]');
   chips.forEach(function (c) {

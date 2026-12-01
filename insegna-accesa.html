@@ -70,48 +70,63 @@
 </div>
 </section>
 
-<section aria-labelledby="comprende" style="border-top: 1px solid var(--ink); padding: 48px 0 24px">
-<h2 id="comprende" class="m" style="margin: 0 0 8px; color: var(--mute); font-weight: 400">Cosa comprende</h2>
-
-<article style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0; border-bottom: 1px solid var(--line)">
-<h3 class="h" style="flex: 1 1 280px; margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 600">Il sito, scritto bene</h3>
-<div style="flex: 999 1 420px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 19px; line-height: 1.55">Una vetrina curata, di poche pagine scritte bene: chi sei, cosa offri, dove sei, come prenotare o contattarti. Veloce sul telefono, con le tue foto vere e un tema disegnato su misura.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--mute)">Lo aggiorni da solo, quando vuoi, senza dover chiamare ogni volta.</p>
+<section aria-labelledby="comprende" style="border-top: 1px solid var(--ink); padding: 48px 0 64px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 28px">
+<h2 id="comprende" class="m" style="margin: 0; color: var(--mute); font-weight: 400">Cosa comprende <span class="cw-hint" aria-hidden="true">· scorri →</span></h2>
+<div class="cw-nav"><button type="button" class="cw-btn" aria-label="Indietro" data-cw-prev="cw-ins">←</button><button type="button" class="cw-btn" aria-label="Avanti" data-cw-next="cw-ins">→</button></div>
 </div>
-</article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0; border-bottom: 1px solid var(--line)">
-<h3 class="h" style="flex: 1 1 280px; margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 600">La scheda Google, in ordine</h3>
-<div style="flex: 999 1 420px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 19px; line-height: 1.55">La scheda che compare su Google e su Maps quando qualcuno cerca un posto come il tuo: aperta o sistemata, con orari, categorie, descrizione, foto e il collegamento al sito.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--mute)">E un piccolo metodo per rispondere alle recensioni, anche a quelle storte.</p>
+<ol id="cw-ins" class="cw2" tabindex="0" aria-label="Cosa comprende Insegna accesa">
+<li>
+<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
+<img src="img/insegna-sito.jpg" alt="Una pagina stampata vista dall’alto, con una penna stilografica nera e un filo vermiglio" width="800" height="1000" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 20px 22px 64px; background: linear-gradient(rgba(243,240,232,.94), rgba(243,240,232,.7) 55%, rgba(243,240,232,0))">
+<h3 class="h" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: #151411">Il sito, scritto bene</h3>
 </div>
-</article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0; border-bottom: 1px solid var(--line)">
-<h3 class="h" style="flex: 1 1 280px; margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 600">Anche per le intelligenze artificiali</h3>
-<div style="flex: 999 1 420px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 19px; line-height: 1.55">Sempre più persone chiedono consiglio a un’intelligenza artificiale: «dove mangio stasera, qui vicino?», «un architetto di cui fidarmi?». Le risposte nascono da quello che trovano in rete. Sito e scheda vengono scritti perché si capisca bene chi sei, cosa fai e dove sei, con informazioni giuste e uguali ovunque, e con i dati che le macchine sanno leggere.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--mute)">Nessuna formula magica: un posto chiaro e ordinato piace alle persone, e per fortuna anche alle macchine.</p>
+</figure>
+<p style="margin: 16px 0 10px; font-size: 17px; line-height: 1.55">Una vetrina curata, di poche pagine scritte bene: chi sei, cosa offri, dove sei, come prenotare o contattarti. Veloce sul telefono, con le tue foto vere e un tema disegnato su misura.</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mute)">Lo aggiorni da solo, quando vuoi, senza dover chiamare ogni volta.</p>
+</li>
+<li>
+<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
+<img src="img/insegna-google.jpg" alt="Una piccola mappa di carta su un davanzale di pietra, con un filo vermiglio che traccia un percorso e finisce in un nodo" width="800" height="1000" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 20px 22px 64px; background: linear-gradient(rgba(243,240,232,.94), rgba(243,240,232,.7) 55%, rgba(243,240,232,0))">
+<h3 class="h" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: #151411">La scheda Google, in ordine</h3>
 </div>
-</article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0; border-bottom: 1px solid var(--line)">
-<h3 class="h" style="flex: 1 1 280px; margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 600">In inglese</h3>
-<div style="flex: 999 1 420px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 19px; line-height: 1.55">Se i tuoi clienti arrivano anche dall’estero, sito e scheda anche in inglese. Testi scritti per chi legge in un’altra lingua, non tradotti a macchina.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--mute)">Per chi lavora solo con clienti italiani, si resta in italiano.</p>
+</figure>
+<p style="margin: 16px 0 10px; font-size: 17px; line-height: 1.55">La scheda che compare su Google e su Maps quando qualcuno cerca un posto come il tuo: aperta o sistemata, con orari, categorie, descrizione, foto e il collegamento al sito.</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mute)">E un piccolo metodo per rispondere alle recensioni, anche a quelle storte.</p>
+</li>
+<li>
+<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
+<img src="img/insegna-ai.jpg" alt="Un telefono a faccia in giù su un tavolo chiaro, con un filo vermiglio che esce dalla presa" width="800" height="1000" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 20px 22px 64px; background: linear-gradient(rgba(243,240,232,.94), rgba(243,240,232,.7) 55%, rgba(243,240,232,0))">
+<h3 class="h" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: #151411">Anche per le intelligenze artificiali</h3>
 </div>
-</article>
-
-<article style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 32px 0; border-bottom: 1px solid var(--ink)">
-<h3 class="h" style="flex: 1 1 280px; margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 600">La luce sempre accesa</h3>
-<div style="flex: 999 1 420px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 19px; line-height: 1.55">Con un piccolo canone la bottega tiene accesa l’insegna: aggiornamenti e copie di sicurezza del sito, orari e foto della scheda sempre giusti, piccole modifiche quando servono.</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--mute)">E ogni tre mesi un resoconto semplice: quante persone ti hanno trovato e cosa hanno fatto, chiamato, chiesto la strada, visitato il sito.</p>
+</figure>
+<p style="margin: 16px 0 10px; font-size: 17px; line-height: 1.55">Sempre più persone chiedono consiglio a un’intelligenza artificiale: «dove mangio stasera, qui vicino?», «un architetto di cui fidarmi?». Le risposte nascono da quello che trovano in rete. Sito e scheda vengono scritti perché si capisca bene chi sei, cosa fai e dove sei, con informazioni giuste e uguali ovunque, e con i dati che le macchine sanno leggere.</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mute)">Nessuna formula magica: un posto chiaro e ordinato piace alle persone, e per fortuna anche alle macchine.</p>
+</li>
+<li>
+<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
+<img src="img/insegna-inglese.jpg" alt="Un’etichetta da bagaglio di carta su un panno di lino, legata con un filo vermiglio" width="800" height="1000" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 20px 22px 64px; background: linear-gradient(rgba(243,240,232,.94), rgba(243,240,232,.7) 55%, rgba(243,240,232,0))">
+<h3 class="h" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: #151411">In inglese</h3>
 </div>
-</article>
+</figure>
+<p style="margin: 16px 0 10px; font-size: 17px; line-height: 1.55">Se i tuoi clienti arrivano anche dall’estero, sito e scheda anche in inglese. Testi scritti per chi legge in un’altra lingua, non tradotti a macchina.</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mute)">Per chi lavora solo con clienti italiani, si resta in italiano.</p>
+</li>
+<li>
+<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
+<img src="img/insegna-luce.jpg" alt="Una lampadina accesa su un tavolo di legno al buio, con un filo vermiglio avvolto attorno all’attacco" width="800" height="1000" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; top: 0; padding: 20px 22px 64px; background: linear-gradient(rgba(21,20,17,.9), rgba(21,20,17,.6) 55%, rgba(21,20,17,0))">
+<h3 class="h" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.05; color: #F3F0E8">La luce sempre accesa</h3>
+</div>
+</figure>
+<p style="margin: 16px 0 10px; font-size: 17px; line-height: 1.55">Con un piccolo canone la bottega tiene accesa l’insegna: aggiornamenti e copie di sicurezza del sito, orari e foto della scheda sempre giusti, piccole modifiche quando servono.</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--mute)">E ogni tre mesi un resoconto semplice: quante persone ti hanno trovato e cosa hanno fatto, chiamato, chiesto la strada, visitato il sito.</p>
+</li>
+</ol>
 </section>
 
 <section style="padding: 48px 0 72px">
