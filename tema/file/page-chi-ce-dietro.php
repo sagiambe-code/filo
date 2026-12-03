@@ -8,7 +8,7 @@
 get_header();
 ?>
 <style>
-.cw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .cw-hint{display:none}
 @media (max-width:900px){.cw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1 * clamp(16px, 4vw, 40px));padding:0 clamp(16px, 4vw, 40px) 8px;scroll-padding:0 clamp(16px, 4vw, 40px);scrollbar-width:none}.cw::-webkit-scrollbar{display:none}.cw>li{flex:0 0 min(76vw, 320px);scroll-snap-align:start}.cw-hint{display:inline}}
 </style>
@@ -78,14 +78,6 @@ get_header();
 </figure>
 <h3 class="h" style="margin: 18px 0 0; font-size: 24px; font-weight: 600; line-height: 1.05">Le parole contano quanto il codice</h3>
 <p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5">Un sito che funziona ma non si capisce è una porta che si apre su una stanza vuota.</p>
-</li>
-<li>
-<?php $filo_src = $filo_img( 'chi-piccola' ); ?>
-<figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
-<?php if ( $filo_src ) : ?><img src="<?php echo esc_url( $filo_src ); ?>" alt="Una bacheca di sughero quasi vuota con tre polaroid unite da un filo vermiglio" width="900" height="1125" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center"><?php endif; ?>
-</figure>
-<h3 class="h" style="margin: 18px 0 0; font-size: 24px; font-weight: 600; line-height: 1.05">Piccola per scelta</h3>
-<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5">Pochi lavori alla volta, seguiti dall’inizio alla fine dalle stesse persone, quelle che ti hanno offerto il caffè.</p>
 </li>
 </ul>
 </section>
