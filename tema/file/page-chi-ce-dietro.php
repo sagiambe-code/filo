@@ -38,7 +38,7 @@ get_header();
 </div>
 <div style="border-top: 1px solid var(--line); padding-top: 12px">
 <dt class="m" style="color: var(--mute); margin-bottom: 6px">Gli attrezzi</dt>
-<dd style="margin: 0; font-size: 18px; line-height: 1.45">WordPress, Google, un editor di testo, una macchina fotografica.</dd>
+<dd style="margin: 0; font-size: 18px; line-height: 1.45">Carta e matita, prima di tutto, poi il codice scritto su misura, riga per riga. WordPress quando serve che tu possa cambiare le cose da solo, Google per farti trovare, e una macchina fotografica per le foto vere.</dd>
 </div>
 <div style="border-top: 1px solid var(--line); padding-top: 12px">
 <dt class="m" style="color: var(--mute); margin-bottom: 6px">Sul comodino</dt>
