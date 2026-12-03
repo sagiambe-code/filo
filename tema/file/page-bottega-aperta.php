@@ -18,9 +18,9 @@ get_header();
 <p style="margin: 32px 0 0; max-width: 34em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5">Attrezzi che la bottega usa ogni giorno, lasciati qui per chi ha un’attività da far trovare. Prendi quello che ti serve: non chiediamo la mail in cambio.</p>
 </div>
 <figure class="hero-pol" style="background: var(--frame); padding: 12px 12px 0; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.09)">
-<?php $filo_m = function ( $slug, $file ) { $a = get_posts( array( 'post_type' => 'attachment', 'name' => $slug, 'posts_per_page' => 1 ) ); return $a ? wp_get_attachment_url( $a[0]->ID ) : get_template_directory_uri() . '/assets/img/' . $file; }; ?>
-<video class="luce" muted playsinline preload="metadata" poster="<?php echo esc_url( $filo_m( 'lampadina-accesa-start', 'lampadina-accesa-start.jpg' ) ); ?>" data-end="<?php echo esc_url( $filo_m( 'lampadina-accesa-end', 'lampadina-accesa-end.jpg' ) ); ?>" width="600" height="750" aria-label="Una lampadina appesa a un filo vermiglio che oscilla, si spegne e poi si accende" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #1b1916"><source src="<?php echo esc_url( $filo_m( 'lampadina-accesa', 'lampadina-accesa.mp4' ) ); ?>" type="video/mp4"></video>
-<figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Entra pure, la luce è accesa.</figcaption>
+<?php $filo_foto = get_posts( array( 'post_type' => 'attachment', 'name' => 'lampadina', 'posts_per_page' => 1 ) ); $filo_foto_src = $filo_foto ? wp_get_attachment_image_url( $filo_foto[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/lampadina.jpg'; ?>
+<img src="<?php echo esc_url( $filo_foto_src ); ?>" alt="Una lampadina posata su un tavolo chiaro, con un filo vermiglio avvolto attorno all’attacco" width="928" height="1152" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--ph)">
+<figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Lasciata sul banco. Prendila pure.</figcaption>
 </figure>
 </section>
 
@@ -62,11 +62,5 @@ get_header();
 <p style="margin: 0 auto 24px; max-width: 26em; font-size: 22px; line-height: 1.45; font-style: italic">Qualche lampadina è rimasta spenta? La bottega può accendere la tua insegna.</p>
 <a href="<?php echo esc_url( filo_url( 'insegna-accesa' ) ); ?>" class="m" style="border-bottom: 1px solid var(--accent); padding-bottom: 2px">Insegna accesa</a>
 </section>
-<script>
-(function(){var v=document.querySelector('video.luce');if(!v)return;
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.poster=v.dataset.end;v.removeAttribute('autoplay');return;}
-if(!('IntersectionObserver' in window)){v.poster=v.dataset.end;return;}
-var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();var p=v.play();if(p&&p.catch)p.catch(function(){v.poster=v.dataset.end;});}},{threshold:.5});io.observe(v);})();
-</script>
 <?php
 get_footer();
