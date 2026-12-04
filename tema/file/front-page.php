@@ -8,7 +8,7 @@
 get_header();
 ?>
 <style>
-.ap-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,32px);align-items:stretch}.ap-grid>div:first-child{align-self:end}.ap-img{aspect-ratio:6/5}.ap-card{transition:transform .2s}.ap-card:hover{transform:translateY(-3px)}@media (max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-grid>div:first-child{grid-column:1/-1}}@media (max-width:560px){.ap-grid{grid-template-columns:1fr}.ap-img{aspect-ratio:16/9}}@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
+.ap-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,32px);align-items:stretch}.ap-grid>div:first-child{align-self:start}.ap-img{aspect-ratio:6/5}.ap-card{transition:transform .2s}.ap-card:hover{transform:translateY(-3px)}@media (max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-grid>div:first-child{grid-column:1/-1}}@media (max-width:560px){.ap-grid{grid-template-columns:1fr}.ap-img{aspect-ratio:16/9}}@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
 
 .pi-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}.pi-grid figure{max-width:440px}@media (max-width:800px){.pi-grid{grid-template-columns:1fr}.pi-grid figure{max-width:360px;margin:0 auto}}
 
