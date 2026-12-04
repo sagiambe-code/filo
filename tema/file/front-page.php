@@ -145,6 +145,7 @@ get_header();
 <p class="m" style="margin: 0 0 14px; color: var(--mute)">Bottega aperta</p>
 <h2 class="h" style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 600">Sul banco,<br>per chi passa.</h2>
 <p style="margin: 20px 0 0; max-width: 20em; font-size: 18px; line-height: 1.5">Attrezzi gratuiti per chi ha un’attività da far trovare. Prendi quello che ti serve.</p>
+<a href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" class="btn m" style="margin-top: 28px">Tutto il banco</a>
 </div>
 <a class="ap-card" href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" style="display: block; background: var(--paper); border: 1px solid var(--line); color: inherit; text-decoration: none">
 <div class="ap-img" style="overflow: hidden; background: var(--ph)"><img src="<?php echo esc_url( $filo_ap( 'aperta-telefono' ) ); ?>" alt="Uno smartphone nero appoggiato su un tavolo chiaro, con un filo vermiglio che ne esce" width="1200" height="1008" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%"></div>
