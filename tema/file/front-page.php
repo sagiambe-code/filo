@@ -28,7 +28,7 @@ get_header();
 </div>
 <figure style="flex: 1 1 300px; min-width: 0; max-width: clamp(280px, 42vw, 560px); margin: 0 auto; position: relative">
 <div style="background: var(--frame); padding: 12px 12px 0; transform: rotate(-1.6deg); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.09)">
-<?php $filo_foto = get_posts( array( 'post_type' => 'attachment', 'name' => 'lampadina-accesa-foto', 'posts_per_page' => 1 ) ); $filo_foto_src = $filo_foto ? wp_get_attachment_image_url( $filo_foto[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/lampadina-accesa-foto.jpg'; ?>
+<?php $filo_foto = get_posts( array( 'post_type' => 'attachment', 'name' => 'lampadina-accesa-foto-v2', 'posts_per_page' => 1 ) ); $filo_foto_src = $filo_foto ? wp_get_attachment_image_url( $filo_foto[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/lampadina-accesa-foto-v2.jpg'; ?>
 <img src="<?php echo esc_url( $filo_foto_src ); ?>" alt="Una lampadina accesa appesa a un filo vermiglio, su un fondo scuro" width="720" height="900" fetchpriority="high" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #1b1916">
 <figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Fi·lo, s.m. – quello che tiene accesa la lampadina.</figcaption>
 </div>
