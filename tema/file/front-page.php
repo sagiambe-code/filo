@@ -8,6 +8,8 @@
 get_header();
 ?>
 <style>
+.pi-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}.pi-grid figure{max-width:440px}@media (max-width:800px){.pi-grid{grid-template-columns:1fr}.pi-grid figure{max-width:360px;margin:0 auto}}
+
 .cw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .cw-hint{display:none}
 @media (max-width:900px){.cw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1 * clamp(16px, 4vw, 40px));padding:0 clamp(16px, 4vw, 40px) 8px;scroll-padding:0 clamp(16px, 4vw, 40px);scrollbar-width:none}.cw::-webkit-scrollbar{display:none}.cw>li{flex:0 0 min(76vw, 320px);scroll-snap-align:start}.cw-hint{display:inline}}
@@ -59,47 +61,24 @@ get_header();
 </section>
 
 <section id="perche" style="border-top: 1px solid var(--ink); padding: 64px 0 80px">
+<div class="pi-grid">
+<figure style="margin: 0; background: var(--frame); padding: 12px 12px 0; transform: rotate(1.2deg); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.09)">
+<?php $filo_pi = get_posts( array( 'post_type' => 'attachment', 'name' => 'chi-ascolto', 'posts_per_page' => 1 ) ); $filo_pi_src = $filo_pi ? wp_get_attachment_image_url( $filo_pi[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/chi-ascolto.jpg'; ?>
+<div style="aspect-ratio: 4 / 5; overflow: hidden; background: #1b1916"><img src="<?php echo esc_url( $filo_pi_src ); ?>" alt="Un uomo e una donna seduti a un tavolino di un caffè, lei parla e lui prende appunti su un quaderno" width="928" height="1152" loading="lazy" style="display: block; width: 100%; height: 118%; object-fit: cover; object-position: center top"></div>
+<figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Il quaderno, il caffè, la prima pagina.</figcaption>
+</figure>
+<div>
 <p class="m" style="margin: 0 0 14px; color: var(--mute)">Perché la bottega</p>
-<h2 class="h" style="margin: 0 0 64px; max-width: 13em; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 600">Un sito si fa in cinque minuti.<br>Un’insegna no.</h2>
-<div class="pb-grid">
-<div class="pb-item">
-<h3 class="h" style="margin: 0 0 12px; font-size: 24px; font-weight: 600; line-height: 1.1">Non basta esserci,<br>bisogna farsi trovare</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">Un sito fatto in fretta esiste, ma nessuno lo vede. La bottega ti disegna sulla mappa, con le parole che la gente cerca davvero.</p>
-</div>
-<div class="pb-item">
-<h3 class="h" style="margin: 0 0 12px; font-size: 24px; font-weight: 600; line-height: 1.1">Parole tue,<br>non di serie</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">I testi generati in automatico vanno bene per tutti, quindi non parlano di nessuno. La bottega ascolta come lavori e lo racconta con la tua voce.</p>
-</div>
-<div class="pb-item">
-<h3 class="h" style="margin: 0 0 12px; font-size: 24px; font-weight: 600; line-height: 1.1">Una persona, non un<br>pannello di controllo</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">Niente serate a sistemare il sito da solo. C’è una persona che risponde, anche su WhatsApp, e tiene accesa la luce.</p>
+<h2 class="h" style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em">Si comincia da un racconto.</h2>
+<ul style="list-style: none; margin: 36px 0 0; padding: 0">
+<li style="padding: 16px 0; border-top: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">Il sito, scritto bene.</span> <span style="font-size: 18px; line-height: 1.5">Poche pagine, le parole giuste, le tue foto vere.</span></li>
+<li style="padding: 16px 0; border-top: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">La scheda Google, in ordine.</span> <span style="font-size: 18px; line-height: 1.5">Su Google, su Maps e nelle risposte delle intelligenze artificiali.</span></li>
+<li style="padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">La luce sempre accesa.</span> <span style="font-size: 18px; line-height: 1.5">Una persona che risponde, anche su WhatsApp, e tiene tutto aggiornato.</span></li>
+</ul>
+<p style="margin: 28px 0 0; font-style: italic; font-size: 20px">Gli attrezzi ce li hanno tutti. La mano no.</p>
+<a href="<?php echo esc_url( filo_url( 'insegna-accesa' ) ); ?>" class="btn m" style="margin-top: 28px">Scopri Insegna accesa</a>
 </div>
 </div>
-<p style="margin: 64px auto 0; max-width: 22em; padding: 0 12px; text-align: center; font-style: italic; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.35">Gli attrezzi ce li hanno tutti. La mano no.</p>
-</section>
-
-<section id="insegna" style="border-top: 1px solid var(--ink); padding: 64px 0 80px; text-align: center">
-<p class="m" style="margin: 0 0 14px; color: var(--mute)">La proposta della bottega</p>
-<h2 class="h" style="margin: 0 0 18px; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 600">Insegna accesa</h2>
-<p style="margin: 0 auto 56px; max-width: 30em; font-size: 19px; line-height: 1.5">In una bottega l’insegna serve a dire a chi passa che sei aperto. Online è lo stesso, solo che la strada è uno schermo: per farti trovare da chi ti sta già cercando.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px 48px; max-width: 980px; margin: 0 auto">
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
-<span aria-hidden="true" style="width: 32px; height: 2px; background: var(--accent)"></span>
-<h3 class="h" style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.1">Il sito,<br>scritto bene</h3>
-<p style="margin: 0; max-width: 17em; font-size: 17px; line-height: 1.5">Una vetrina curata, poche pagine con le parole giuste e le tue foto vere.</p>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
-<span aria-hidden="true" style="width: 32px; height: 2px; background: var(--accent)"></span>
-<h3 class="h" style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.1">La scheda Google,<br>in ordine</h3>
-<p style="margin: 0; max-width: 17em; font-size: 17px; line-height: 1.5">Su Google, su Maps e nelle risposte delle intelligenze artificiali: orari, foto e recensioni come si deve.</p>
-</div>
-<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
-<span aria-hidden="true" style="width: 32px; height: 2px; background: var(--accent)"></span>
-<h3 class="h" style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.1">La luce<br>sempre accesa</h3>
-<p style="margin: 0; max-width: 17em; font-size: 17px; line-height: 1.5">Un piccolo canone per tenere tutto aggiornato, senza pensarci.</p>
-</div>
-</div>
-<a href="<?php echo esc_url( filo_url( 'insegna-accesa' ) ); ?>" class="btn m" style="margin-top: 56px">Scopri Insegna accesa</a>
 </section>
 
 
