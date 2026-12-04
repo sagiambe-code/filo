@@ -23,74 +23,11 @@ get_header();
 </div>
 </div>
 <figure style="flex: 1 1 300px; min-width: 0; max-width: clamp(280px, 42vw, 560px); margin: 0 auto; position: relative">
-<svg viewBox="0 0 420 470" width="100%" role="img" aria-label="Collage: una lampadina incisa davanti a una pagina di libro; il filamento è un filo vermiglio che esce dalla lampadina, scende con un’ansa e regge un cartellino con scritto, in codice, Aperto, entra pure" style="display: block">
-<defs>
-<clipPath id="fGlass"><path d="M142 200 C 100 170 92 120 112 92 C 132 62 208 62 228 92 C 248 120 240 170 198 200 L 196 214 L 144 214 Z"></path></clipPath>
-<clipPath id="fSock"><rect x="144" y="214" width="52" height="32" rx="3"></rect></clipPath>
-</defs>
-<path d="M30 150 C 70 90 190 110 290 90 C 370 74 410 130 396 200 C 382 268 290 256 200 280 C 110 304 16 250 30 150 Z" fill="var(--swash)"></path>
-<g transform="rotate(-4 220 220)">
-<rect x="86" y="64" width="270" height="304" fill="#151411" opacity=".06"></rect>
-<path d="M80 56 L 350 56 L 350 360 L 330 366 L 312 358 L 292 368 L 270 359 L 248 367 L 226 358 L 204 368 L 182 359 L 160 367 L 138 358 L 116 366 L 98 359 L 80 364 Z" fill="#FBF9F4" stroke="#151411" stroke-opacity=".18"></path>
-<g fill="#151411" opacity=".13">
-<rect x="104" y="84" width="222" height="3"></rect>
-<rect x="104" y="97" width="222" height="3"></rect>
-<rect x="104" y="110" width="222" height="3"></rect>
-<rect x="104" y="123" width="222" height="3"></rect>
-<rect x="104" y="136" width="222" height="3"></rect>
-<rect x="104" y="149" width="222" height="3"></rect>
-<rect x="104" y="162" width="222" height="3"></rect>
-<rect x="104" y="175" width="222" height="3"></rect>
-<rect x="104" y="188" width="140" height="3"></rect>
-<rect x="118" y="214" width="208" height="3"></rect>
-<rect x="104" y="227" width="222" height="3"></rect>
-<rect x="104" y="240" width="222" height="3"></rect>
-<rect x="104" y="253" width="222" height="3"></rect>
-<rect x="104" y="266" width="222" height="3"></rect>
-<rect x="104" y="279" width="222" height="3"></rect>
-<rect x="104" y="292" width="222" height="3"></rect>
-<rect x="104" y="305" width="222" height="3"></rect>
-<rect x="104" y="318" width="222" height="3"></rect>
-<rect x="104" y="331" width="96" height="3"></rect>
-</g>
-</g>
-<g transform="translate(50 24)">
-<path d="M142 200 C 100 170 92 120 112 92 C 132 62 208 62 228 92 C 248 120 240 170 198 200 L 196 214 L 144 214 Z" fill="#FBF9F4"></path>
-<g clip-path="url(#fGlass)" fill="none" stroke="#151411" stroke-width=".9" stroke-opacity=".5">
-<path d="M204 66 C 228 100 230 150 196 214"></path>
-<path d="M210 66 C 234 100 236 150 202 214"></path>
-<path d="M216 66 C 240 100 242 150 208 214"></path>
-<path d="M222 66 C 246 100 248 150 214 214"></path>
-<path d="M228 66 C 252 100 254 150 220 214"></path>
-<path d="M234 66 C 258 100 260 150 226 214"></path>
-</g>
-<g fill="none" stroke="#151411" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M142 200 C 100 170 92 120 112 92 C 132 62 208 62 228 92 C 248 120 240 170 198 200 L 196 214 L 144 214 Z"></path>
-<path d="M124 112 C 128 96 140 86 154 82"></path>
-<path d="M119 132 C 119 126 120 121 122 117"></path>
-<rect x="144" y="214" width="52" height="32" rx="3" fill="#FBF9F4"></rect>
-</g>
-<g clip-path="url(#fSock)" stroke="#151411" stroke-width=".9" stroke-opacity=".55">
-<path d="M182 214 L 182 246 M185 214 L 185 246 M188 214 L 188 246 M191 214 L 191 246 M194 214 L 194 246"></path>
-</g>
-<g fill="none" stroke="#151411" stroke-width="1.6" stroke-linecap="round">
-<rect x="144" y="214" width="52" height="32" rx="3"></rect>
-<path d="M146 222 L 194 226 M146 230 L 194 234 M146 238 L 194 242"></path>
-</g>
-<path d="M158 246 L 182 246 L 176 256 L 164 256 Z" fill="#151411"></path>
-<path d="M162 214 L 160 162 C 148 142 176 132 168 120 C 158 106 188 100 181 118 C 176 132 196 142 182 162 L 180 214" fill="none" stroke="#D9432B" stroke-width="1.9" stroke-linecap="round"></path>
-</g>
-<path d="M220 280 C 218 318 172 322 168 352 C 164 384 200 400 230 410" fill="none" stroke="#D9432B" stroke-width="2" stroke-linecap="round"></path>
-<g transform="translate(230 410) rotate(6)">
-<path d="M-4 -24 L 138 -28 L 142 26 L 0 30 L -24 2 Z" fill="#EADFC8" stroke="#151411" stroke-width="1.2" stroke-linejoin="round"></path>
-<circle cx="0" cy="1" r="6.5" fill="none" stroke="#151411" stroke-width=".8"></circle>
-<circle cx="0" cy="1" r="3.2" fill="#F3F0E8" stroke="#151411" stroke-width="1"></circle>
-<text x="16" y="-4" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#3A3732">&lt;p&gt;Aperto,</text>
-<text x="16" y="14" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#3A3732">entra pure.&lt;/p&gt;</text>
-</g>
-<path d="M230 411 C 222 424 226 438 240 443" fill="none" stroke="#D9432B" stroke-width="2" stroke-linecap="round"></path>
-</svg>
-<figcaption style="font-style: italic; font-size: 17px; color: var(--mute); padding: 6px 0 0; text-align: right">Fi·lo, s.m. – quello che tiene accesa la lampadina.</figcaption>
+<div style="background: var(--frame); padding: 12px 12px 0; transform: rotate(-1.6deg); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.09)">
+<?php $filo_foto = get_posts( array( 'post_type' => 'attachment', 'name' => 'lampadina-accesa-foto', 'posts_per_page' => 1 ) ); $filo_foto_src = $filo_foto ? wp_get_attachment_image_url( $filo_foto[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/lampadina-accesa-foto.jpg'; ?>
+<img src="<?php echo esc_url( $filo_foto_src ); ?>" alt="Una lampadina accesa appesa a un filo vermiglio, su un fondo scuro" width="720" height="900" fetchpriority="high" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #1b1916">
+<figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Fi·lo, s.m. – quello che tiene accesa la lampadina.</figcaption>
+</div>
 </figure>
 </section>
 
