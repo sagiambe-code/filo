@@ -8,6 +8,8 @@
 get_header();
 ?>
 <style>
+.ap-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,32px);align-items:stretch}.ap-grid>div:first-child{align-self:end}.ap-img{aspect-ratio:6/5}.ap-card{transition:transform .2s}.ap-card:hover{transform:translateY(-3px)}@media (max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-grid>div:first-child{grid-column:1/-1}}@media (max-width:560px){.ap-grid{grid-template-columns:1fr}.ap-img{aspect-ratio:16/9}}@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
+
 .pi-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}.pi-grid figure{max-width:440px}@media (max-width:800px){.pi-grid{grid-template-columns:1fr}.pi-grid figure{max-width:360px;margin:0 auto}}
 
 .cw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -136,27 +138,30 @@ get_header();
 
 <?php get_template_part( 'template-parts/racconto', 'home' ); ?>
 
-<section id="aperta" style="background: var(--card); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 56px clamp(16px, 4vw, 48px) 64px; margin: 0 calc(-1 * clamp(16px, 4vw, 40px))">
-<div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 40px">
+<section id="aperta" style="border-top: 1px solid var(--ink); padding: 64px 0 80px">
+<?php $filo_ap = function ( $slug ) { $a = get_posts( array( 'post_type' => 'attachment', 'name' => $slug, 'posts_per_page' => 1 ) ); return $a ? wp_get_attachment_image_url( $a[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/' . $slug . '.jpg'; }; ?>
+<div class="ap-grid">
 <div>
 <p class="m" style="margin: 0 0 14px; color: var(--mute)">Bottega aperta</p>
 <h2 class="h" style="margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1; font-weight: 600">Sul banco,<br>per chi passa.</h2>
+<p style="margin: 20px 0 0; max-width: 20em; font-size: 18px; line-height: 1.5">Attrezzi gratuiti per chi ha un’attività da far trovare. Prendi quello che ti serve.</p>
 </div>
-<p style="margin: 0; max-width: 24em; font-size: 18px; line-height: 1.5">Attrezzi lasciati qui per chi ha un’attività da far trovare. Prendi quello che ti serve.</p>
+<a class="ap-card" href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" style="display: block; background: var(--paper); border: 1px solid var(--line); color: inherit; text-decoration: none">
+<div class="ap-img" style="overflow: hidden; background: var(--ph)"><img src="<?php echo esc_url( $filo_ap( 'aperta-telefono' ) ); ?>" alt="Uno smartphone nero appoggiato su un tavolo chiaro, con un filo vermiglio che ne esce" width="1200" height="1008" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%"></div>
+<div style="padding: 20px 22px 24px">
+<span class="m" style="color: var(--accent)">Il test</span>
+<span class="h" style="display: block; margin-top: 8px; font-size: 26px; font-weight: 600; line-height: 1.08">Ti trovano?</span>
+<span class="m" style="display: inline-block; margin-top: 16px; border-bottom: 1px solid var(--accent)">Fai il test →</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; max-width: 760px">
-<a href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" style="display: flex; flex-direction: column; gap: 10px; background: var(--paper); border: 1px solid var(--line); padding: 24px 24px 26px">
-<span class="m" style="color: var(--accent)">Strumento</span>
-<span class="h" style="font-size: 24px; font-weight: 600; line-height: 1.1">Ti trovano?</span>
-<span style="font-size: 17px; line-height: 1.5; color: var(--mute)">Undici domande, cinque minuti, il telefono in mano.</span>
 </a>
-<a href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" style="display: flex; flex-direction: column; gap: 10px; background: var(--paper); border: 1px solid var(--line); padding: 24px 24px 26px">
-<span class="m" style="color: var(--accent)">Guida</span>
-<span class="h" style="font-size: 24px; font-weight: 600; line-height: 1.1">Come curare la tua scheda Google</span>
-<span style="font-size: 17px; line-height: 1.5; color: var(--mute)">Orari, foto, recensioni: come tenerla in ordine.</span>
-</a>
+<a class="ap-card" href="<?php echo esc_url( filo_url( 'bottega-aperta' ) ); ?>" style="display: block; background: var(--paper); border: 1px solid var(--line); color: inherit; text-decoration: none">
+<div class="ap-img" style="overflow: hidden; background: var(--ph)"><img src="<?php echo esc_url( $filo_ap( 'aperta-mappa' ) ); ?>" alt="Una vecchia mappa stradale in penombra, attraversata da un filo vermiglio accanto a uno spillo rosso" width="1200" height="1008" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%"></div>
+<div style="padding: 20px 22px 24px">
+<span class="m" style="color: var(--accent)">La guida</span>
+<span class="h" style="display: block; margin-top: 8px; font-size: 26px; font-weight: 600; line-height: 1.08">La tua scheda Google, in ordine</span>
+<span class="m" style="display: inline-block; margin-top: 16px; border-bottom: 1px solid var(--accent)">Leggi la guida →</span>
 </div>
+</a>
 </div>
 </section>
 
