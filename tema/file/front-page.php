@@ -72,7 +72,7 @@ get_header();
 <h2 class="h" style="margin: 0; font-size: clamp(36px, 5vw, 60px); font-weight: 600; line-height: 1.02; letter-spacing: -.035em">Si comincia da un racconto.</h2>
 <ul style="list-style: none; margin: 36px 0 0; padding: 0">
 <li style="padding: 16px 0; border-top: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">Il sito, scritto bene.</span> <span style="font-size: 18px; line-height: 1.5">Poche pagine, le parole giuste, le tue foto vere.</span></li>
-<li style="padding: 16px 0; border-top: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">La scheda Google, in ordine.</span> <span style="font-size: 18px; line-height: 1.5">Su Google, su Maps e nelle risposte delle intelligenze artificiali.</span></li>
+<li style="padding: 16px 0; border-top: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">La scheda Google, in ordine.</span> <span style="font-size: 18px; line-height: 1.5">Orari, foto e recensioni giusti, sulla mappa e nelle risposte delle intelligenze artificiali.</span></li>
 <li style="padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><span class="h" style="font-weight: 600; font-size: 21px">La luce sempre accesa.</span> <span style="font-size: 18px; line-height: 1.5">Una persona che risponde, anche su WhatsApp, e tiene tutto aggiornato.</span></li>
 </ul>
 <p style="margin: 28px 0 0; font-style: italic; font-size: 20px">Gli attrezzi ce li hanno tutti. La mano no.</p>
@@ -111,7 +111,7 @@ get_header();
 </li>
 <li>
 <figure style="position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--card)">
-<img src="<?php echo esc_url( $filo_img( 'web-portatile' ) ); ?>" alt="La home del sito di Filo sullo schermo di un portatile, con un filo vermiglio che esce dalla base" width="900" height="1125" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<img src="<?php echo esc_url( $filo_img( 'web-portatile-marea' ) ); ?>" alt="Il sito di prova di una libreria, a riquadri colorati, sullo schermo di un portatile, con un filo vermiglio che esce dalla base" width="900" height="1125" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 56px; background: linear-gradient(rgba(243,240,232,.94), rgba(243,240,232,.7) 55%, rgba(243,240,232,0))">
 <p class="m" style="margin: 0 0 6px; color: #C23A24">03</p>
 <h3 class="h" style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.05; color: #151411">La costruzione</h3>
