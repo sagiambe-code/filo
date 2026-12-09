@@ -13,7 +13,7 @@ get_header();
 
 .pr-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.pr-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}#perche .pi-grid{position:relative;z-index:1}.pr-knot{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:scale(0)}.pr-anim .pr-in,.pr-anim .pr-fig,.pr-anim .pr-list>li,.pr-anim .pr-end{opacity:0}@media (prefers-reduced-motion:reduce){.pr-knot{transform:none}}
 
-.pc-anim .pc-lamp .glass{opacity:.25}.pc-anim .pc-line{opacity:0}
+.pc-u{background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:2px}.pc-knot-c{transform-box:fill-box;transform-origin:center}.pc-anim .pc-knot-c{transform:scale(0)}.pc-anim .pc-line{opacity:0}.pc-anim .pc-u{background-size:0% 3px}
 
 .ap-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,32px);align-items:stretch}.ap-grid>div:first-child{align-self:start}.ap-img{aspect-ratio:6/5}.ap-card{transition:transform .2s}.ap-card:hover{transform:translateY(-3px)}@media (max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-grid>div:first-child{grid-column:1/-1}}@media (max-width:560px){.ap-grid{grid-template-columns:1fr}.ap-img{aspect-ratio:16/9}}@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
 
@@ -60,8 +60,8 @@ get_header();
 </div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
-<svg class="pc-lamp" viewBox="0 0 24 74" width="22" height="68" aria-hidden="true" style="display: block; overflow: visible"><path class="glass" d="M12 0 C 20 0 24 7 24 15 C 24 23 19 28 17.5 33 L 17.5 38 L 6.5 38 L 6.5 33 C 5 28 0 23 0 15 C 0 7 4 0 12 0 Z" fill="var(--accent)" transform="translate(0 74) scale(1 -1)"></path><rect x="6.5" y="0" width="11" height="34.5" fill="currentColor"></rect><rect x="6.5" y="22" width="11" height="1.6" fill="var(--paper)"></rect><rect x="6.5" y="27" width="11" height="1.6" fill="var(--paper)"></rect></svg>
-<p class="h pc-line" style="margin: 36px auto 0; max-width: 16em; padding: 0 12px; box-sizing: border-box; overflow-wrap: break-word; font-size: clamp(22px, 5.4vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em">La bottega costruisce la tua casa, e ci accende l’insegna.</p>
+<svg class="pc-knot" viewBox="0 0 40 64" width="60" height="96" aria-hidden="true" style="display: block; overflow: visible"><path class="pc-knot-p" d="M20 0 L20 14 C 5 13, 4 33, 19 31 C 34 29, 34 12, 21 17 C 11 21, 13 36, 20 41 L20 64" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path><circle class="pc-knot-c" cx="20" cy="24" r="4.2" fill="var(--accent)"></circle></svg>
+<p class="h pc-line" style="margin: 14px auto 0; max-width: 16em; padding: 0 12px; box-sizing: border-box; overflow-wrap: break-word; font-size: clamp(22px, 5.4vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em">La bottega costruisce la tua casa, e <span class="pc-u">ci accende l’insegna</span>.</p>
 <a href="#perche" class="m" style="margin-top: 28px; border-bottom: 1px solid var(--accent); padding-bottom: 2px">Come si accende</a>
 </div>
 </section>
@@ -350,12 +350,15 @@ animejs/dist/modules/index.js:
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var A = window.filoAnime;
   var paths = [].slice.call(sec.querySelectorAll('[data-pc-thread] path'));
-  var lamp = sec.querySelector('.pc-lamp .glass'), line = sec.querySelector('.pc-line');
+  var knot = sec.querySelector('.pc-knot-p'), core = sec.querySelector('.pc-knot-c'), line = sec.querySelector('.pc-line'), u = sec.querySelector('.pc-u');
   sec.classList.add('pc-anim');
   var tl = A.createTimeline({ autoplay: A.onScroll({ target: sec, enter: 'bottom top', leave: 'center center', sync: .4 }) });
   paths.forEach(function (p) { tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 1000 }, 0); });
-  tl.add(lamp, { opacity: [.25, 1], filter: ['drop-shadow(0 0 0px rgba(217,67,43,0))', 'drop-shadow(0 0 10px rgba(217,67,43,.75))'], ease: 'outQuad', duration: 300 }, 900);
-  tl.add(line, { opacity: [0, 1], translateY: [14, 0], ease: 'outQuad', duration: 300 }, 1000);
+  tl.add(A.svg.createDrawable(knot), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 380 }, 880)
+    .add(core, { scale: [0, 1.35], ease: 'outQuad', duration: 90 }, 1180)
+    .add(core, { scale: [1.35, 1], ease: 'outBack(2.5)', duration: 160 }, 1270)
+    .add(line, { opacity: [0, 1], translateY: [14, 0], ease: 'outQuad', duration: 260 }, 1250)
+    .add(u, { backgroundSize: ['0% 3px', '100% 3px'], ease: 'inOutSine', duration: 360 }, 1440);
 })();
 </script>
 <script>
