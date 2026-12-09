@@ -219,7 +219,7 @@
 <h2 class="h" style="margin: 0 0 12px; font-size: clamp(32px, 4vw, 48px); line-height: 1; font-weight: 600">Lascia due righe.</h2>
 <p style="margin: 0 0 28px; font-size: 18px; line-height: 1.5; color: #3A3732">Bastano il tuo nome, una mail e qualche parola su cosa ti serve. Risponde una persona, di solito entro un giorno.</p>
 <form method="post" action="https://www.filobottega.it/wp-admin/admin-post.php" style="display: flex; flex-direction: column; gap: 18px; position: relative" data-form-el>
-<input type="hidden" name="action" value="filo_contatto"><input type="hidden" name="origine" value="home"><input type="hidden" name="attivita" value="" data-topic-field><input type="hidden" name="t" value="1796825365"><input type="hidden" id="filo_nonce" name="filo_nonce" value="b184c0d0a9" /><input type="hidden" name="_wp_http_referer" value="/" /><p style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></p><label class="m" style="color: #5E5A52; display: flex; flex-direction: column; gap: 4px">Nome<input class="field" type="text" name="nome" required maxlength="120"></label>
+<input type="hidden" name="action" value="filo_contatto"><input type="hidden" name="origine" value="home"><input type="hidden" name="attivita" value="" data-topic-field><input type="hidden" name="t" value="1796825469"><input type="hidden" id="filo_nonce" name="filo_nonce" value="b184c0d0a9" /><input type="hidden" name="_wp_http_referer" value="/" /><p style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></p><label class="m" style="color: #5E5A52; display: flex; flex-direction: column; gap: 4px">Nome<input class="field" type="text" name="nome" required maxlength="120"></label>
 <label class="m" style="color: #5E5A52; display: flex; flex-direction: column; gap: 4px">Email<input class="field" type="email" name="email" required maxlength="160"></label>
 <label class="m" style="color: #5E5A52; display: flex; flex-direction: column; gap: 4px">Di cosa si tratta<textarea class="field" name="messaggio" required maxlength="5000" rows="3" style="resize: vertical"></textarea></label>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.45; color: #3A3732; cursor: pointer"><input type="checkbox" name="privacy" value="1" required style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #D9432B"><span>Ho letto l’<a href="https://www.filobottega.it/privacy/" style="color: #151411; border-bottom: 1px solid #D9432B">informativa sulla privacy</a> e accetto che Filo usi questi dati solo per rispondermi.</span></label>
@@ -456,20 +456,21 @@ animejs/dist/modules/index.js:
 
   /* inizio pagina: la lampadina scende dal filo, oscilla e si accende */
   var heroPath = null;
+  function lampPos(lamp, sec) { var x = lamp.offsetWidth / 2, y = 0, el = lamp; while (el && el !== sec) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function heroLine() {
     var sec = document.getElementById('top'), lamp = sec && sec.querySelector('.hl-lamp'); if (!lamp || !heroPath) return;
     var sv = heroPath.ownerSVGElement, w = sec.scrollWidth, h = sec.scrollHeight;
     sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    var l = rel(lamp, sec), cx = l.x + l.w / 2;
-    heroPath.setAttribute('d', 'M ' + cx + ' 0 L ' + cx + ' ' + (l.y + 1));
+    var q = lampPos(lamp, sec);
+    heroPath.setAttribute('d', 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
   }
   function hero() {
     var sec = document.getElementById('top'); if (!sec) return;
     var lamp = sec.querySelector('.hl-lamp'); if (!lamp) return;
     var glass = lamp.querySelector('.glass'), halo = lamp.querySelector('.hl-halo'), cap = sec.querySelector('.hl-cap');
     sec.style.position = 'relative'; sec.classList.add('fl-on');
-    var sv = layer(sec), l = rel(lamp, sec), cx = l.x + l.w * .5;
-    heroPath = line(sv, 'M ' + cx + ' 0 L ' + cx + ' ' + (l.y + 1));
+    var sv = layer(sec), q = lampPos(lamp, sec);
+    heroPath = line(sv, 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
     var glow = function (a) { return 'drop-shadow(0 0 ' + (14 * a) + 'px rgba(217,67,43,' + (.8 * a) + '))'; };
     var tl = A.createTimeline({ delay: 150 });
     tl.add(sec.querySelectorAll('.fl-in-hero'), { opacity: [0, 1], translateY: [22, 0], ease: 'outQuad', duration: 600, delay: A.stagger(110) }, 0)
@@ -484,6 +485,8 @@ animejs/dist/modules/index.js:
       .add(halo, { opacity: [0, 1], ease: 'outQuad', duration: 900 }, 1830)
       .add(cap, { opacity: [0, 1], translateY: [10, 0], ease: 'outQuad', duration: 500 }, 2100);
     tls.push(tl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroLine);
+    setTimeout(heroLine, 700); setTimeout(heroLine, 2600);
   }
   /* come si lavora: un filo dritto passa dietro i passi, a metà foto */
   function come() {

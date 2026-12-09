@@ -419,20 +419,21 @@ animejs/dist/modules/index.js:
 
   /* inizio pagina: la lampadina scende dal filo, oscilla e si accende */
   var heroPath = null;
+  function lampPos(lamp, sec) { var x = lamp.offsetWidth / 2, y = 0, el = lamp; while (el && el !== sec) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function heroLine() {
     var sec = document.getElementById('top'), lamp = sec && sec.querySelector('.hl-lamp'); if (!lamp || !heroPath) return;
     var sv = heroPath.ownerSVGElement, w = sec.scrollWidth, h = sec.scrollHeight;
     sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    var l = rel(lamp, sec), cx = l.x + l.w / 2;
-    heroPath.setAttribute('d', 'M ' + cx + ' 0 L ' + cx + ' ' + (l.y + 1));
+    var q = lampPos(lamp, sec);
+    heroPath.setAttribute('d', 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
   }
   function hero() {
     var sec = document.getElementById('top'); if (!sec) return;
     var lamp = sec.querySelector('.hl-lamp'); if (!lamp) return;
     var glass = lamp.querySelector('.glass'), halo = lamp.querySelector('.hl-halo'), cap = sec.querySelector('.hl-cap');
     sec.style.position = 'relative'; sec.classList.add('fl-on');
-    var sv = layer(sec), l = rel(lamp, sec), cx = l.x + l.w * .5;
-    heroPath = line(sv, 'M ' + cx + ' 0 L ' + cx + ' ' + (l.y + 1));
+    var sv = layer(sec), q = lampPos(lamp, sec);
+    heroPath = line(sv, 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
     var glow = function (a) { return 'drop-shadow(0 0 ' + (14 * a) + 'px rgba(217,67,43,' + (.8 * a) + '))'; };
     var tl = A.createTimeline({ delay: 150 });
     tl.add(sec.querySelectorAll('.fl-in-hero'), { opacity: [0, 1], translateY: [22, 0], ease: 'outQuad', duration: 600, delay: A.stagger(110) }, 0)
@@ -447,6 +448,8 @@ animejs/dist/modules/index.js:
       .add(halo, { opacity: [0, 1], ease: 'outQuad', duration: 900 }, 1830)
       .add(cap, { opacity: [0, 1], translateY: [10, 0], ease: 'outQuad', duration: 500 }, 2100);
     tls.push(tl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroLine);
+    setTimeout(heroLine, 700); setTimeout(heroLine, 2600);
   }
   /* come si lavora: un filo dritto passa dietro i passi, a metà foto */
   function come() {
