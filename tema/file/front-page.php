@@ -62,7 +62,6 @@ get_header();
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
 <svg class="pc-knot" viewBox="0 0 40 64" width="60" height="96" aria-hidden="true" style="display: block; overflow: visible"><path class="pc-knot-p" d="M20 0 L20 14 C 5 13, 4 33, 19 31 C 34 29, 34 12, 21 17 C 11 21, 13 36, 20 41 L20 64" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path><circle class="pc-knot-c" cx="20" cy="24" r="4.2" fill="var(--accent)"></circle></svg>
 <p class="h pc-line" style="margin: 14px auto 0; max-width: 16em; padding: 0 12px; box-sizing: border-box; overflow-wrap: break-word; font-size: clamp(22px, 5.4vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em">La bottega costruisce la tua casa, e <span class="pc-u">ci accende l’insegna</span>.</p>
-<a href="#perche" class="m" style="margin-top: 28px; border-bottom: 1px solid var(--accent); padding-bottom: 2px">Come si accende</a>
 </div>
 </section>
 
