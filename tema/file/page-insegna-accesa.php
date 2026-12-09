@@ -25,7 +25,7 @@ get_header();
 .cw-hint{display:none}
 .fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}
 .fl-on>*:not(.fl-svg){position:relative;z-index:1}
-#cw-ins{position:relative}.fl-on #cw-ins{padding-top:30px}.fl-on #cw-ins>li{transform-origin:50% 0;position:relative;z-index:1}
+#cw-ins{position:relative}.fl-on #cw-ins>li{position:relative;z-index:1}
 .fl-rule{position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform-origin:0 50%}.fl-knot{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .fl-on .fl-in,.fl-on .hero-pol,.fl-on #cw-ins>li,.fl-on .fl-item>*:not(.fl-rule):not(.fl-knot),.fl-on .fl-end{opacity:0}.fl-on .fl-item{border-top-color:transparent!important;position:relative}
 .fl-on .ia-lamp .glass{opacity:.25}
@@ -387,22 +387,18 @@ animejs/dist/modules/index.js:
     tls.push({ revert: function () { tl.revert(); parts.forEach(function (p) { p.r.remove(); p.k.remove(); }); } });
   }
 
-  /* cosa comprende: le card appese a un filo da bucato, che scorre con loro */
+  /* cosa comprende: un filo dritto passa dietro le card, a metà foto, e si vede negli spazi tra l'una e l'altra */
   function comprende() {
     var sec = document.getElementById('ia-comprende'); if (!sec) return;
     var ol = document.getElementById('cw-ins'), lis = ol ? [].slice.call(ol.querySelectorAll(':scope > li')) : []; if (!lis.length) return;
     sec.classList.add('fl-on');
-    var sv = layer(ol), W = ol.scrollWidth, y = 10, pts = lis.map(function (li) { return li.offsetLeft + li.offsetWidth / 2; });
-    var d = 'M 0 ' + y, px = 0;
-    pts.forEach(function (x) { d += ' Q ' + ((px + x) / 2) + ' ' + (y + 16) + ', ' + x + ' ' + y; px = x; });
-    d += ' Q ' + ((px + W) / 2) + ' ' + (y + 16) + ', ' + W + ' ' + y;
-    var p = line(sv, d), dots = pts.map(function (x) { return dot(sv, x, y); });
+    var fig = lis[0].querySelector('figure'), sv = layer(ol), W = ol.scrollWidth;
+    var y = lis[0].offsetTop + (fig ? fig.offsetHeight * .5 : lis[0].offsetHeight * .3);
+    var p = line(sv, 'M 0 ' + y + ' L ' + W + ' ' + y);
     var tl = A.createTimeline({ autoplay: scrub(sec) });
-    tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'linear', duration: 700 }, 0);
+    tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'linear', duration: 800 }, 0);
     lis.forEach(function (li, i) {
-      var t = 150 + i * 150;
-      tl.add(dots[i], { opacity: [0, 1], scale: [0, 1], duration: 120, ease: 'outBack(2)' }, t)
-        .add(li, { opacity: [0, 1], translateY: [-30, 0], rotate: [i % 2 ? 4 : -4, 0], ease: 'outBack(1.4)', duration: 380 }, t + 40);
+      tl.add(li, { opacity: [0, 1], translateY: [24, 0], ease: 'outQuad', duration: 380 }, 120 + i * 150);
     });
     tls.push(tl);
   }
