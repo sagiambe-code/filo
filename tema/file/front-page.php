@@ -418,6 +418,7 @@ animejs/dist/modules/index.js:
   function line(sv, d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'fl-path'); sv.appendChild(p); return p; }
   function dot(sv, x, y) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4); c.setAttribute('class', 'fl-dot'); sv.appendChild(c); return c; }
   function scrub(sec) { return A.onScroll({ target: sec, enter: 'bottom top', leave: 'center center', sync: .4 }); }
+  function seen(tl, el) { if (el.getBoundingClientRect().top < innerHeight - 40) { tl.play(); return; } var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); tl.play(); } }, { rootMargin: '0px 0px -60px 0px' }); io.observe(el); }
   var tls = [];
 
   /* inizio pagina: la lampadina scende dal filo, oscilla e si accende */
@@ -493,16 +494,16 @@ animejs/dist/modules/index.js:
     var under = line(sv, 'M ' + (cx - 90) + ' ' + y + ' C ' + (cx - 40) + ' ' + (y - 8) + ', ' + (cx + 20) + ' ' + (y + 8) + ', ' + cx + ' ' + y + ' L ' + cx + ' ' + (box.scrollHeight + 2));
     var sv2 = layer(sec), c = rel(card, sec), ccx = c.x + c.w / 2;
     var drop = line(sv2, 'M ' + ccx + ' 0 L ' + ccx + ' ' + (c.y + 10)); var pin = dot(sv2, ccx, c.y + 10);
-    var tl = A.createTimeline({ autoplay: A.onScroll({ target: box, enter: 'bottom top', leave: 'top top', sync: .4 }) });
+    var tl = A.createTimeline({ autoplay: false });
     tl.add(q, { opacity: [0, 1], translateY: [18, 0], ease: 'outQuad', duration: 400 }, 0)
       .add(A.svg.createDrawable(under), { draw: ['0 0', '0 1'], ease: 'linear', duration: 600 }, 300);
-    tls.push(tl);
-    var tl2 = A.createTimeline({ autoplay: scrub(sec) });
+    tls.push(tl); seen(tl, q);
+    var tl2 = A.createTimeline({ autoplay: false });
     tl2.add(A.svg.createDrawable(drop), { draw: ['0 0', '0 1'], ease: 'linear', duration: 300 }, 0)
        .add(pin, { opacity: [0, 1], scale: [0, 1], duration: 100, ease: 'outBack(2)' }, 280)
        .add(card, { opacity: [0, 1], translateY: [-50, 0], rotate: [-5, .4], ease: 'outBack(1.3)', duration: 450 }, 300)
        .add(card.querySelectorAll('label, button'), { opacity: [0, 1], translateY: [10, 0], ease: 'outQuad', duration: 200, delay: A.stagger(60) }, 650);
-    tls.push(tl2);
+    tls.push(tl2); seen(tl2, sec);
   }
 
   function all() { tls.forEach(function (t) { t.revert(); }); tls = []; hero(); come(); aperta(); fine(); }

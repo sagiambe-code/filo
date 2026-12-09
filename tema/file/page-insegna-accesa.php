@@ -343,6 +343,7 @@ animejs/dist/modules/index.js:
   function line(sv, d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'fl-path'); sv.appendChild(p); return p; }
   function dot(sv, x, y) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4); c.setAttribute('class', 'fl-dot'); sv.appendChild(c); return c; }
   function scrub(sec) { return A.onScroll({ target: sec, enter: 'bottom top', leave: 'center center', sync: .4 }); }
+  function seen(tl, el) { if (el.getBoundingClientRect().top < innerHeight - 40) { tl.play(); return; } var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); tl.play(); } }, { rootMargin: '0px 0px -60px 0px' }); io.observe(el); }
   var tls = [];
 
   /* apertura: la polaroid scende appesa al filo, poi in bottega si accende la luce */
@@ -410,13 +411,13 @@ animejs/dist/modules/index.js:
     sec.style.position = 'relative'; sec.classList.add('fl-on');
     var sv = layer(sec), l = rel(lamp, sec), cx = l.x + l.w / 2;
     var p = line(sv, 'M ' + cx + ' 0 L ' + cx + ' ' + (l.y + 1));
-    var tl = A.createTimeline({ autoplay: scrub(sec) });
+    var tl = A.createTimeline({ autoplay: false });
     tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 500 }, 0)
       .add(glass, { opacity: [.25, .9], ease: 'linear', duration: 50 }, 520)
       .add(glass, { opacity: [.9, .35], ease: 'linear', duration: 60 }, 570)
       .add(glass, { opacity: [.35, 1], filter: ['drop-shadow(0 0 0px rgba(217,67,43,0))', 'drop-shadow(0 0 10px rgba(217,67,43,.75))'], ease: 'outQuad', duration: 260 }, 660)
       .add(sec.querySelectorAll('.fl-end'), { opacity: [0, 1], translateY: [16, 0], ease: 'outQuad', duration: 300, delay: A.stagger(120) }, 700);
-    tls.push(tl);
+    tls.push(tl); seen(tl, sec);
   }
 
   function later() { comprende(); rules('ia-perchi'); rules('ia-come'); fine(); }
