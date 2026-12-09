@@ -8,11 +8,12 @@
 get_header();
 ?>
 <style>
-.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative}.cw>li{position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#top.fl-on figure>div,#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
+#top{overflow-x:clip}.hl{flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-height:clamp(320px,38vw,520px)}.hl-lamp{position:relative;width:clamp(76px,8.4vw,118px);transform-origin:50% 0;color:var(--ink)}.hl-lamp svg{position:relative;display:block;width:100%;height:auto;overflow:visible}.hl-halo{position:absolute;left:50%;top:76%;width:420%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,67,43,.30),rgba(217,67,43,.10) 38%,rgba(217,67,43,0) 68%);pointer-events:none}.hl-cap{margin-top:clamp(36px,5vw,64px);font-style:italic;font-size:17px;color:#3A3732;text-align:center}@media (max-width:760px){.hl{order:-1;flex-basis:100%;min-height:0;margin-bottom:8px}.hl-lamp{width:58px}.hl-cap{margin-top:26px;font-size:16px}}#top.fl-on .hl-lamp,#top.fl-on .hl-halo,#top.fl-on .hl-cap{opacity:0}#top.fl-on .hl .glass{opacity:.25}
+.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative}.cw>li{position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
 
 .pr-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.pr-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}#perche .pi-grid{position:relative;z-index:1}.pr-knot{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:scale(0)}.pr-anim .pr-in,.pr-anim .pr-fig,.pr-anim .pr-list>li,.pr-anim .pr-end{opacity:0}@media (prefers-reduced-motion:reduce){.pr-knot{transform:none}}
 
-.pc-anim .pc-lamp .glass{opacity:.25}.pc-anim .pc-line{opacity:0}
+.pc-u{background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 3px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:2px}.pc-knot-c{transform-box:fill-box;transform-origin:center}.pc-anim .pc-knot-c{transform:scale(0)}.pc-anim .pc-line{opacity:0}.pc-anim .pc-u{background-size:0% 3px}
 
 .ap-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,32px);align-items:stretch}.ap-grid>div:first-child{align-self:start}.ap-img{aspect-ratio:6/5}.ap-card{transition:transform .2s}.ap-card:hover{transform:translateY(-3px)}@media (max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-grid>div:first-child{grid-column:1/-1}}@media (max-width:560px){.ap-grid{grid-template-columns:1fr}.ap-img{aspect-ratio:16/9}}@media (prefers-reduced-motion:reduce){.ap-card{transition:none}}
 
@@ -32,12 +33,9 @@ get_header();
 <a href="#scrivimi" class="btn m">Scrivi alla bottega</a>
 </div>
 </div>
-<figure style="flex: 1 1 300px; min-width: 0; max-width: clamp(280px, 42vw, 560px); margin: 0 auto; position: relative">
-<div style="background: var(--frame); padding: 12px 12px 0; transform: rotate(-1.6deg); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.09)">
-<?php $filo_foto = get_posts( array( 'post_type' => 'attachment', 'name' => 'lampadina-accesa-foto-v2', 'posts_per_page' => 1 ) ); $filo_foto_src = $filo_foto ? wp_get_attachment_image_url( $filo_foto[0]->ID, 'large' ) : get_template_directory_uri() . '/assets/img/lampadina-accesa-foto-v2.jpg'; ?>
-<img src="<?php echo esc_url( $filo_foto_src ); ?>" alt="Una lampadina accesa appesa a un filo vermiglio, su un fondo scuro" width="720" height="900" fetchpriority="high" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #1b1916">
-<figcaption style="font-style: italic; font-size: 16px; color: #3A3732; padding: 14px 4px 18px">Fi·lo, s.m. – quello che tiene accesa la lampadina.</figcaption>
-</div>
+<figure class="hl" aria-label="Una lampadina appesa a un filo, accesa">
+<div class="hl-lamp"><span class="hl-halo" aria-hidden="true"></span><svg viewBox="0 0 24 74" aria-hidden="true"><path class="glass" d="M12 0 C 20 0 24 7 24 15 C 24 23 19 28 17.5 33 L 17.5 38 L 6.5 38 L 6.5 33 C 5 28 0 23 0 15 C 0 7 4 0 12 0 Z" fill="var(--accent)" transform="translate(0 74) scale(1 -1)"></path><rect x="6.5" y="0" width="11" height="34.5" fill="currentColor"></rect><rect x="6.5" y="22" width="11" height="1.6" fill="var(--paper)"></rect><rect x="6.5" y="27" width="11" height="1.6" fill="var(--paper)"></rect></svg></div>
+<figcaption class="hl-cap">Fi·lo, s.m. – quello che tiene accesa la lampadina.</figcaption>
 </figure>
 </section>
 
@@ -62,8 +60,8 @@ get_header();
 </div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center">
-<svg class="pc-lamp" viewBox="0 0 24 74" width="22" height="68" aria-hidden="true" style="display: block; overflow: visible"><path class="glass" d="M12 0 C 20 0 24 7 24 15 C 24 23 19 28 17.5 33 L 17.5 38 L 6.5 38 L 6.5 33 C 5 28 0 23 0 15 C 0 7 4 0 12 0 Z" fill="var(--accent)" transform="translate(0 74) scale(1 -1)"></path><rect x="6.5" y="0" width="11" height="34.5" fill="currentColor"></rect><rect x="6.5" y="22" width="11" height="1.6" fill="var(--paper)"></rect><rect x="6.5" y="27" width="11" height="1.6" fill="var(--paper)"></rect></svg>
-<p class="h pc-line" style="margin: 36px auto 0; max-width: 16em; padding: 0 12px; box-sizing: border-box; overflow-wrap: break-word; font-size: clamp(22px, 5.4vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em">La bottega costruisce la tua casa, e ci accende l’insegna.</p>
+<svg class="pc-knot" viewBox="0 0 40 64" width="60" height="96" aria-hidden="true" style="display: block; overflow: visible"><path class="pc-knot-p" d="M20 0 L20 14 C 5 13, 4 33, 19 31 C 34 29, 34 12, 21 17 C 11 21, 13 36, 20 41 L20 64" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></path><circle class="pc-knot-c" cx="20" cy="24" r="4.2" fill="var(--accent)"></circle></svg>
+<p class="h pc-line" style="margin: 14px auto 0; max-width: 16em; padding: 0 12px; box-sizing: border-box; overflow-wrap: break-word; font-size: clamp(22px, 5.4vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em">La bottega costruisce la tua casa, e <span class="pc-u">ci accende l’insegna</span>.</p>
 <a href="#perche" class="m" style="margin-top: 28px; border-bottom: 1px solid var(--accent); padding-bottom: 2px">Come si accende</a>
 </div>
 </section>
@@ -352,12 +350,15 @@ animejs/dist/modules/index.js:
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var A = window.filoAnime;
   var paths = [].slice.call(sec.querySelectorAll('[data-pc-thread] path'));
-  var lamp = sec.querySelector('.pc-lamp .glass'), line = sec.querySelector('.pc-line');
+  var knot = sec.querySelector('.pc-knot-p'), core = sec.querySelector('.pc-knot-c'), line = sec.querySelector('.pc-line'), u = sec.querySelector('.pc-u');
   sec.classList.add('pc-anim');
   var tl = A.createTimeline({ autoplay: A.onScroll({ target: sec, enter: 'bottom top', leave: 'center center', sync: .4 }) });
   paths.forEach(function (p) { tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 1000 }, 0); });
-  tl.add(lamp, { opacity: [.25, 1], filter: ['drop-shadow(0 0 0px rgba(217,67,43,0))', 'drop-shadow(0 0 10px rgba(217,67,43,.75))'], ease: 'outQuad', duration: 300 }, 900);
-  tl.add(line, { opacity: [0, 1], translateY: [14, 0], ease: 'outQuad', duration: 300 }, 1000);
+  tl.add(A.svg.createDrawable(knot), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 380 }, 880)
+    .add(core, { scale: [0, 1.35], ease: 'outQuad', duration: 90 }, 1180)
+    .add(core, { scale: [1.35, 1], ease: 'outBack(2.5)', duration: 160 }, 1270)
+    .add(line, { opacity: [0, 1], translateY: [14, 0], ease: 'outQuad', duration: 260 }, 1250)
+    .add(u, { backgroundSize: ['0% 3px', '100% 3px'], ease: 'inOutSine', duration: 360 }, 1440);
 })();
 </script>
 <script>
@@ -419,21 +420,40 @@ animejs/dist/modules/index.js:
   function scrub(sec) { return A.onScroll({ target: sec, enter: 'bottom top', leave: 'center center', sync: .4 }); }
   var tls = [];
 
-  /* inizio pagina: parte da sola al caricamento */
+  /* inizio pagina: la lampadina scende dal filo, oscilla e si accende */
+  var heroPath = null;
+  function lampPos(lamp, sec) { var x = lamp.offsetWidth / 2, y = 0, el = lamp; while (el && el !== sec) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
+  function heroLine() {
+    var sec = document.getElementById('top'), lamp = sec && sec.querySelector('.hl-lamp'); if (!lamp || !heroPath) return;
+    var sv = heroPath.ownerSVGElement, w = sec.scrollWidth, h = sec.scrollHeight;
+    sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    var q = lampPos(lamp, sec);
+    heroPath.setAttribute('d', 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
+  }
   function hero() {
     var sec = document.getElementById('top'); if (!sec) return;
-    var fig = sec.querySelector('figure'), card = fig && fig.firstElementChild; if (!card) return;
+    var lamp = sec.querySelector('.hl-lamp'); if (!lamp) return;
+    var glass = lamp.querySelector('.glass'), halo = lamp.querySelector('.hl-halo'), cap = sec.querySelector('.hl-cap');
     sec.style.position = 'relative'; sec.classList.add('fl-on');
-    var sv = layer(sec), f = rel(card, sec), cx = f.x + f.w * .5;
-    var below = f.y > sec.clientHeight * .45, y0 = below ? Math.max(0, f.y - 34) : 0;
-    var p = line(sv, 'M ' + cx + ' ' + y0 + ' L ' + cx + ' ' + (f.y + 12));
+    var sv = layer(sec), q = lampPos(lamp, sec);
+    heroPath = line(sv, 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
+    var glow = function (a) { return 'drop-shadow(0 0 ' + (14 * a) + 'px rgba(217,67,43,' + (.8 * a) + '))'; };
     var tl = A.createTimeline({ delay: 150 });
     tl.add(sec.querySelectorAll('.fl-in-hero'), { opacity: [0, 1], translateY: [22, 0], ease: 'outQuad', duration: 600, delay: A.stagger(110) }, 0)
-      .add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 700 }, 200)
-      .add(card, { opacity: [0, 1], translateY: [-70, 0], rotate: [-8, -1.6], ease: 'outBack(1.3)', duration: 900 }, 650);
+      .add(A.svg.createDrawable(heroPath), { draw: ['0 0', '0 1'], ease: 'inOutSine', duration: 700 }, 150)
+      .add(lamp, { opacity: [0, 1], translateY: [-40, 0], ease: 'outQuad', duration: 500 }, 650)
+      .add(lamp, { rotate: [{ to: 7, duration: 380, ease: 'outSine' }, { to: -5, duration: 620, ease: 'inOutSine' }, { to: 3, duration: 560, ease: 'inOutSine' }, { to: -1.5, duration: 520, ease: 'inOutSine' }, { to: 0, duration: 480, ease: 'inOutSine' }] }, 700)
+      .add(glass, { opacity: [.25, .9], ease: 'linear', duration: 60 }, 1400)
+      .add(glass, { opacity: [.9, .3], ease: 'linear', duration: 70 }, 1460)
+      .add(glass, { opacity: [.3, .95], ease: 'linear', duration: 60 }, 1620)
+      .add(glass, { opacity: [.95, .45], ease: 'linear', duration: 90 }, 1680)
+      .add(glass, { opacity: [.45, 1], filter: [glow(0), glow(1)], ease: 'outQuad', duration: 380 }, 1830)
+      .add(halo, { opacity: [0, 1], ease: 'outQuad', duration: 900 }, 1830)
+      .add(cap, { opacity: [0, 1], translateY: [10, 0], ease: 'outQuad', duration: 500 }, 2100);
     tls.push(tl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroLine);
+    setTimeout(heroLine, 700); setTimeout(heroLine, 2600);
   }
-
   /* come si lavora: un filo dritto passa dietro i passi, a metà foto */
   function come() {
     var sec = document.getElementById('come'); if (!sec) return;
@@ -487,7 +507,7 @@ animejs/dist/modules/index.js:
   function all() { tls.forEach(function (t) { t.revert(); }); tls = []; hero(); come(); aperta(); fine(); }
   var heroDone = false;
   function run() { if (!heroDone) { heroDone = true; all(); } }
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { tls.forEach(function (x) { x.revert(); }); tls = []; come(); aperta(); fine(); }, 250); });
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { tls.slice(1).forEach(function (x) { x.revert(); }); tls = tls.slice(0, 1); heroLine(); come(); aperta(); fine(); }, 250); });
   if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
 })();
 </script>
