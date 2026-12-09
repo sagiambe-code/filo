@@ -8,7 +8,7 @@
 get_header();
 ?>
 <style>
-#top{overflow-x:clip}.hl{flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-height:clamp(320px,38vw,520px)}.hl-lamp{position:relative;width:clamp(76px,8.4vw,118px);transform-origin:50% 0;color:var(--ink)}.hl-lamp svg{position:relative;display:block;width:100%;height:auto;overflow:visible}.hl-halo{position:absolute;left:50%;top:76%;width:420%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,67,43,.30),rgba(217,67,43,.10) 38%,rgba(217,67,43,0) 68%);pointer-events:none}.hl-cap{margin-top:clamp(36px,5vw,64px);font-style:italic;font-size:17px;color:#3A3732;text-align:center}@media (max-width:760px){.hl{order:-1;flex-basis:100%;min-height:0;margin-bottom:8px}.hl-lamp{width:58px}.hl-cap{margin-top:26px;font-size:16px}}#top.fl-on .hl-lamp,#top.fl-on .hl-halo,#top.fl-on .hl-cap{opacity:0}#top.fl-on .hl .glass{opacity:.25}
+#top{overflow-x:clip}.hl{flex:1 1 300px;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-height:clamp(320px,38vw,520px)}.hl-lamp{position:relative;width:clamp(76px,8.4vw,118px);transform-origin:50% 0;color:var(--ink)}.hl-lamp svg{position:relative;display:block;width:100%;height:auto;overflow:visible}.hl-halo{position:absolute;left:50%;top:76%;width:420%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,67,43,.30),rgba(217,67,43,.10) 38%,rgba(217,67,43,0) 68%);pointer-events:none}.hl-cap{margin-top:clamp(36px,5vw,64px);font-style:italic;font-size:17px;color:#3A3732;text-align:center}@media (max-width:760px){#top{gap:0!important}.hero-txt{display:contents}.hero-txt>*{flex:0 0 100%}.hero-txt>p.m{order:1}.hero-txt>h1{order:2}.hero-txt>p:not(.m){order:4}.hero-txt>div{order:5}.hl{order:3;flex-basis:100%;min-height:0;margin:44px 0 0}.hl-lamp{width:58px}.hl-cap{margin-top:26px;font-size:16px}}#top.fl-on .hl-lamp,#top.fl-on .hl-halo,#top.fl-on .hl-cap{opacity:0}#top.fl-on .hl .glass{opacity:.25}
 .fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative}.cw>li{position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
 
 .pr-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.pr-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}#perche .pi-grid{position:relative;z-index:1}.pr-knot{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:scale(0)}.pr-anim .pr-in,.pr-anim .pr-fig,.pr-anim .pr-list>li,.pr-anim .pr-end{opacity:0}@media (prefers-reduced-motion:reduce){.pr-knot{transform:none}}
@@ -24,7 +24,7 @@ get_header();
 @media (max-width:900px){.cw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1 * clamp(16px, 4vw, 40px));padding:0 clamp(16px, 4vw, 40px) 8px;scroll-padding:0 clamp(16px, 4vw, 40px);scrollbar-width:none}.cw::-webkit-scrollbar{display:none}.cw>li{flex:0 0 min(76vw, 320px);scroll-snap-align:start}.cw-hint{display:inline}}
 </style>
 <section id="top" style="display: flex; flex-wrap: wrap; gap: 40px; padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 8vw, 96px); align-items: center">
-<div style="flex: 1 1 380px; min-width: 0">
+<div class="hero-txt" style="flex: 1 1 380px; min-width: 0">
 <p class="m fl-in-hero" style="margin: 0 0 28px; color: var(--mute)">La bottega</p>
 <h1 class="h fl-in-hero" style="margin: 0; font-size: clamp(46px, 6.6vw, 100px); line-height: .9; font-weight: 600; letter-spacing: -.045em">Chi ti cerca,<br>ti trova.<br><span style="display: block; margin-top: .22em; font-family: 'Literata', Georgia, serif; font-style: italic; font-weight: 400; font-size: .5em; line-height: 1.1; letter-spacing: -.01em">Con le parole giuste.</span></h1>
 <p class="fl-in-hero" style="margin: 40px 0 0; max-width: 34em; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5">Filo è una piccola bottega che costruisce siti per professionisti e non solo, ne scrive i testi e li accende dove la gente cerca davvero.</p>
@@ -422,13 +422,14 @@ animejs/dist/modules/index.js:
 
   /* inizio pagina: la lampadina scende dal filo, oscilla e si accende */
   var heroPath = null;
+  function heroY0(q) { return window.matchMedia && matchMedia('(max-width: 760px)').matches ? Math.max(0, q.y - 40) : 0; }
   function lampPos(lamp, sec) { var x = lamp.offsetWidth / 2, y = 0, el = lamp; while (el && el !== sec) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function heroLine() {
     var sec = document.getElementById('top'), lamp = sec && sec.querySelector('.hl-lamp'); if (!lamp || !heroPath) return;
     var sv = heroPath.ownerSVGElement, w = sec.scrollWidth, h = sec.scrollHeight;
     sv.setAttribute('width', w); sv.setAttribute('height', h); sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     var q = lampPos(lamp, sec);
-    heroPath.setAttribute('d', 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
+    heroPath.setAttribute('d', 'M ' + q.x + ' ' + heroY0(q) + ' L ' + q.x + ' ' + (q.y + 1));
   }
   function hero() {
     var sec = document.getElementById('top'); if (!sec) return;
@@ -436,7 +437,7 @@ animejs/dist/modules/index.js:
     var glass = lamp.querySelector('.glass'), halo = lamp.querySelector('.hl-halo'), cap = sec.querySelector('.hl-cap');
     sec.style.position = 'relative'; sec.classList.add('fl-on');
     var sv = layer(sec), q = lampPos(lamp, sec);
-    heroPath = line(sv, 'M ' + q.x + ' 0 L ' + q.x + ' ' + (q.y + 1));
+    heroPath = line(sv, 'M ' + q.x + ' ' + heroY0(q) + ' L ' + q.x + ' ' + (q.y + 1));
     var glow = function (a) { return 'drop-shadow(0 0 ' + (14 * a) + 'px rgba(217,67,43,' + (.8 * a) + '))'; };
     var tl = A.createTimeline({ delay: 150 });
     tl.add(sec.querySelectorAll('.fl-in-hero'), { opacity: [0, 1], translateY: [22, 0], ease: 'outQuad', duration: 600, delay: A.stagger(110) }, 0)
