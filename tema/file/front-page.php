@@ -8,7 +8,7 @@
 get_header();
 ?>
 <style>
-.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative;padding-top:30px!important}.cw>li{transform-origin:50% 0;position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .cw>li,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#top.fl-on figure>div,#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
+.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative;padding-top:30px!important}.cw>li{transform-origin:50% 0;position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .cw>li,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#top.fl-on figure>div,#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
 
 .pr-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.pr-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}#perche .pi-grid{position:relative;z-index:1}.pr-knot{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:scale(0)}.pr-anim .pr-in,.pr-anim .pr-fig,.pr-anim .pr-list>li,.pr-anim .pr-end{opacity:0}@media (prefers-reduced-motion:reduce){.pr-knot{transform:none}}
 
@@ -437,7 +437,7 @@ animejs/dist/modules/index.js:
   /* come si lavora: i passi stesi su un filo */
   function come() {
     var sec = document.getElementById('come'); if (!sec) return;
-    var ol = sec.querySelector('.cw'), lis = [].slice.call(ol.children); if (!lis.length) return;
+    var ol = sec.querySelector('.cw'), lis = [].slice.call(ol.querySelectorAll(':scope > li')); if (!lis.length) return;
     sec.classList.add('fl-on');
     var sv = layer(ol), W = ol.scrollWidth, y = 10, pts = lis.map(function (li) { return li.offsetLeft + li.offsetWidth / 2; });
     var d = 'M 0 ' + y, px = 0;
