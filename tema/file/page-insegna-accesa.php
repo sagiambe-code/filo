@@ -27,7 +27,7 @@ get_header();
 .fl-on>*:not(.fl-svg){position:relative;z-index:1}
 #cw-ins{position:relative}.fl-on #cw-ins>li{position:relative;z-index:1}
 .fl-rule{position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform-origin:0 50%}.fl-knot{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.fl-on .fl-in,.fl-on .hero-pol,.fl-on #cw-ins>li,.fl-on .fl-item>*:not(.fl-rule):not(.fl-knot),.fl-on .fl-end{opacity:0}.fl-on .fl-item{border-top-color:transparent!important;position:relative}
+.fl-on .fl-in,.fl-on .hero-pol,.fl-on .fl-item>*:not(.fl-rule):not(.fl-knot),.fl-on .fl-end{opacity:0}.fl-on .fl-item{border-top-color:transparent!important;position:relative}
 .fl-on .ia-lamp .glass{opacity:.25}
 @media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
 @media (max-width:760px){.cw-hint{display:inline}}
@@ -398,7 +398,7 @@ animejs/dist/modules/index.js:
     var tl = A.createTimeline({ autoplay: scrub(sec) });
     tl.add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'linear', duration: 800 }, 0);
     lis.forEach(function (li, i) {
-      tl.add(li, { opacity: [0, 1], translateY: [24, 0], ease: 'outQuad', duration: 380 }, 120 + i * 150);
+      tl.add(li, { translateY: [36, 0], ease: 'outQuad', duration: 380 }, 120 + i * 150);
     });
     tls.push(tl);
   }

@@ -8,7 +8,7 @@
 get_header();
 ?>
 <style>
-.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative;padding-top:30px!important}.cw>li{transform-origin:50% 0;position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .cw>li,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#top.fl-on figure>div,#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
+.fl-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;max-width:none!important;max-height:none!important}.fl-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.fl-dot{fill:var(--accent);transform-box:fill-box;transform-origin:center;opacity:0}.fl-on>*:not(.fl-svg){position:relative;z-index:1}.cw{position:relative}.cw>li{position:relative;z-index:1}.fl-on .fl-in-hero,.fl-on .fl-in-come,.fl-on .fl-in-ap,.fl-on .ap-card,.fl-on .fl-quote{opacity:0}#top.fl-on figure>div,#scrivimi.fl-on>div{opacity:0}#scrivimi.fl-on>div label,#scrivimi.fl-on>div button{opacity:0}@media (prefers-reduced-motion:reduce){.fl-on *{opacity:1!important}}
 
 .pr-svg{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.pr-path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}#perche .pi-grid{position:relative;z-index:1}.pr-knot{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:scale(0)}.pr-anim .pr-in,.pr-anim .pr-fig,.pr-anim .pr-list>li,.pr-anim .pr-end{opacity:0}@media (prefers-reduced-motion:reduce){.pr-knot{transform:none}}
 
@@ -434,27 +434,20 @@ animejs/dist/modules/index.js:
     tls.push(tl);
   }
 
-  /* come si lavora: i passi stesi su un filo */
+  /* come si lavora: un filo dritto passa dietro i passi, a metà foto */
   function come() {
     var sec = document.getElementById('come'); if (!sec) return;
     var ol = sec.querySelector('.cw'), lis = [].slice.call(ol.querySelectorAll(':scope > li')); if (!lis.length) return;
     sec.classList.add('fl-on');
-    var sv = layer(ol), W = ol.scrollWidth, y = 10, pts = lis.map(function (li) { return li.offsetLeft + li.offsetWidth / 2; });
-    var d = 'M 0 ' + y, px = 0;
-    pts.forEach(function (x) { d += ' Q ' + ((px + x) / 2) + ' ' + (y + 16) + ', ' + x + ' ' + y; px = x; });
-    d += ' Q ' + ((px + W) / 2) + ' ' + (y + 16) + ', ' + W + ' ' + y;
-    var p = line(sv, d), dots = pts.map(function (x) { return dot(sv, x, y); });
+    var fig = lis[0].querySelector('figure'), sv = layer(ol), W = ol.scrollWidth;
+    var y = lis[0].offsetTop + (fig ? fig.offsetHeight * .5 : lis[0].offsetHeight * .3);
+    var p = line(sv, 'M 0 ' + y + ' L ' + W + ' ' + y);
     var tl = A.createTimeline({ autoplay: scrub(sec) });
     tl.add(sec.querySelector('.fl-in-come'), { opacity: [0, 1], translateY: [14, 0], duration: 250, ease: 'outQuad' }, 0)
-      .add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'linear', duration: 700 }, 100);
-    lis.forEach(function (li, i) {
-      var t = 250 + i * 160;
-      tl.add(dots[i], { opacity: [0, 1], scale: [0, 1], duration: 120, ease: 'outBack(2)' }, t)
-        .add(li, { opacity: [0, 1], translateY: [-30, 0], rotate: [i % 2 ? 5 : -5, 0], ease: 'outBack(1.4)', duration: 380 }, t + 40);
-    });
+      .add(A.svg.createDrawable(p), { draw: ['0 0', '0 1'], ease: 'linear', duration: 800 }, 100);
+    lis.forEach(function (li, i) { tl.add(li, { translateY: [36, 0], ease: 'outQuad', duration: 380 }, 200 + i * 150); });
     tls.push(tl);
   }
-
   /* bottega aperta: le card arrivano sul banco */
   function aperta() {
     var sec = document.getElementById('aperta'); if (!sec) return;
