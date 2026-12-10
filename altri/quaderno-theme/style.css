@@ -419,6 +419,9 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
   border-top:1px solid var(--ink);padding-top:22px;padding-bottom:48px
 }
 .site-footer__motto{font:400 18px var(--body);color:var(--ink-2);max-width:520px;margin:0}
+.site-footer__credit{font:400 15px var(--body);color:var(--ink-2);margin:0}
+.site-footer__credit a{color:var(--ink);border-bottom:1px solid var(--ink)}
+.site-footer__credit a:hover{background:var(--hl);color:var(--hl-ink)}
 .site-footer__links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .site-footer__links a{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .site-footer__links a:hover{color:var(--ink)}
