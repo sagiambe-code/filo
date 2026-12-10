@@ -202,7 +202,7 @@ if ( $quaderno_photos_page ) {
 								<span class="hl"><?php esc_html_e( 'Iscriviti', 'quaderno' ); ?></span> stop
 							</p>
 						<?php else : ?>
-							<p class="meta keep-card__kicker"><?php echo esc_html( $quaderno_mail ? __( 'Scrivimi', 'quaderno' ) : __( 'Vai', 'quaderno' ) ); ?></p>
+							<p class="meta keep-card__kicker"><?php echo esc_html( ( $quaderno_mail || false !== stripos( $quaderno_c['url'], 'scriv' ) ) ? __( 'Due righe', 'quaderno' ) : __( 'Vai', 'quaderno' ) ); ?></p>
 							<p class="keep-card__name"><span class="hover-hl"><?php echo esc_html( $quaderno_c['name'] ); ?></span></p>
 							<?php if ( $quaderno_line ) : ?>
 								<p class="keep-card__line"><?php echo esc_html( $quaderno_line ); ?></p>
