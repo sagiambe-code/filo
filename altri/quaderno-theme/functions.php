@@ -1,0 +1,345 @@
+<?php
+/**
+ * Quaderno — funzioni del tema.
+ *
+ * @package Quaderno
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'QUADERNO_VERSION', '3.0.0' );
+
+/**
+ * Supporti del tema.
+ */
+function quaderno_setup() {
+	load_theme_textdomain( 'quaderno', get_template_directory() . '/languages' );
+
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+
+	add_image_size( 'quaderno-card', 720, 480, true );
+	add_image_size( 'quaderno-wide', 1280, 860, true );
+
+	register_nav_menus(
+		array(
+			'primary'      => __( 'Menu principale', 'quaderno' ),
+			'home-index'   => __( 'Home — indice in alto', 'quaderno' ),
+			'home-contact' => __( 'Home — contatti in fondo', 'quaderno' ),
+			'social'       => __( 'Link sociali (piè di pagina)', 'quaderno' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'quaderno_setup' );
+
+/**
+ * Larghezza contenuto.
+ */
+function quaderno_content_width() {
+	$GLOBALS['content_width'] = 760;
+}
+add_action( 'after_setup_theme', 'quaderno_content_width', 0 );
+
+/**
+ * Stili e script.
+ */
+function quaderno_assets() {
+	wp_enqueue_style(
+		'quaderno-fonts',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style( 'quaderno-style', get_stylesheet_uri(), array( 'quaderno-fonts' ), QUADERNO_VERSION );
+
+	wp_enqueue_script( 'quaderno-nav', get_template_directory_uri() . '/assets/nav.js', array(), QUADERNO_VERSION, true );
+
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'quaderno_assets' );
+
+/**
+ * Preconnect ai font.
+ */
+function quaderno_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'quaderno_resource_hints', 10, 2 );
+
+/**
+ * Applica subito il tema chiaro/scuro scelto con la lampadina,
+ * prima che la pagina compaia (niente lampo di colore sbagliato).
+ */
+function quaderno_theme_boot() {
+	echo "<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('quaderno-tema');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>\n";
+}
+add_action( 'wp_head', 'quaderno_theme_boot', 1 );
+
+/**
+ * Tempo di lettura stimato, in minuti.
+ *
+ * @param int|null $post_id ID del post.
+ * @return int
+ */
+function quaderno_reading_time( $post_id = null ) {
+	$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) );
+	return max( 1, (int) round( $words / 220 ) );
+}
+
+/**
+ * Voci di un menu, arricchite per la home (indice e contatti).
+ *
+ * Per ogni voce: nome, link, una riga in corsivo (la "Descrizione" della
+ * voce di menu, se c'è, altrimenti l'ultimo titolo) e un conteggio
+ * automatico quando la voce porta a una categoria, al blog o ai libri.
+ *
+ * @param string $location Posizione del menu.
+ * @return array
+ */
+function quaderno_index_items( $location = 'primary' ) {
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations[ $location ] ) ) {
+		return array();
+	}
+	$menu_items = wp_get_nav_menu_items( $locations[ $location ] );
+	if ( ! $menu_items ) {
+		return array();
+	}
+
+	$books_slug = get_theme_mod( 'quaderno_books_category', 'libri' );
+	$tele_slug  = get_theme_mod( 'quaderno_newsletter_category', 'telegrammi' );
+	$blog_page  = (int) get_option( 'page_for_posts' );
+	$items      = array();
+
+	foreach ( $menu_items as $mi ) {
+		if ( (int) $mi->menu_item_parent ) {
+			continue;
+		}
+		$item = array(
+			'name'  => $mi->title,
+			'url'   => $mi->url,
+			'line'  => trim( (string) $mi->description ),
+			'count' => '',
+			'unit'  => '',
+		);
+		$latest_args = null;
+
+		if ( 'taxonomy' === $mi->type && 'category' === $mi->object ) {
+			$term = get_term( (int) $mi->object_id, 'category' );
+			if ( $term && ! is_wp_error( $term ) ) {
+				$item['count'] = (int) $term->count;
+				$item['unit']  = ( $term->slug === $tele_slug ) ? __( 'numeri', 'quaderno' ) : __( 'scritti', 'quaderno' );
+				$latest_args   = array( 'cat' => $term->term_id );
+			}
+		} elseif ( 'post_type' === $mi->type && 'page' === $mi->object ) {
+			$page_id  = (int) $mi->object_id;
+			$template = get_page_template_slug( $page_id );
+			if ( $page_id === $blog_page ) {
+				$item['count'] = (int) wp_count_posts( 'post' )->publish;
+				$item['unit']  = __( 'scritti', 'quaderno' );
+				$latest_args   = array();
+			} elseif ( 'template-libri.php' === $template ) {
+				$term = get_category_by_slug( $books_slug );
+				if ( $term ) {
+					$item['count'] = (int) $term->count;
+					$item['unit']  = __( 'letti', 'quaderno' );
+					$latest_args   = array( 'cat' => $term->term_id );
+				}
+			} elseif ( 'template-newsletter.php' === $template ) {
+				$term = get_category_by_slug( $tele_slug );
+				if ( $term ) {
+					$item['count'] = (int) $term->count;
+					$item['unit']  = __( 'numeri', 'quaderno' );
+					$latest_args   = array( 'cat' => $term->term_id );
+				}
+			} elseif ( 'template-fotografie.php' === $template ) {
+				$images        = get_attached_media( 'image', $page_id );
+				$item['count'] = count( $images );
+				$item['unit']  = __( 'foto', 'quaderno' );
+				if ( '' === $item['line'] && $images ) {
+					$first = reset( $images );
+					$cap   = wp_get_attachment_caption( $first->ID );
+					$item['line'] = $cap ? $cap : '';
+				}
+			}
+		}
+
+		if ( '' === $item['line'] && null !== $latest_args ) {
+			$latest = get_posts( array_merge( array( 'numberposts' => 1, 'post_status' => 'publish' ), $latest_args ) );
+			if ( $latest ) {
+				$item['line'] = '«' . get_the_title( $latest[0] ) . '»';
+			}
+		}
+		$items[] = $item;
+	}
+	return $items;
+}
+
+/**
+ * Aree widget.
+ */
+function quaderno_widgets_init() {
+	register_sidebar(
+		array(
+			'name'          => __( 'Piè di pagina', 'quaderno' ),
+			'id'            => 'footer-1',
+			'description'   => __( 'Widget mostrati nel piè di pagina.', 'quaderno' ),
+			'before_widget' => '<div id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<div class="eyebrow">',
+			'after_title'   => '</div>',
+		)
+	);
+}
+add_action( 'widgets_init', 'quaderno_widgets_init' );
+
+/**
+ * Etichetta mese in italiano, es. "Luglio 2026".
+ *
+ * @param int|null $post_id ID del post.
+ * @return string
+ */
+function quaderno_month_label( $post_id = null ) {
+	$timestamp = get_post_time( 'U', false, $post_id );
+	$label     = wp_date( 'F Y', $timestamp );
+	return function_exists( 'mb_convert_case' )
+		? mb_convert_case( $label, MB_CASE_TITLE, 'UTF-8' )
+		: ucwords( $label );
+}
+
+/**
+ * Chiave mese per raggruppare i post nel loop.
+ *
+ * @param int|null $post_id ID del post.
+ * @return string
+ */
+function quaderno_month_key( $post_id = null ) {
+	return get_post_time( 'Y-m', false, $post_id );
+}
+
+/**
+ * Estratto più corto e senza "[...]".
+ */
+function quaderno_excerpt_more() {
+	return '…';
+}
+add_filter( 'excerpt_more', 'quaderno_excerpt_more' );
+
+function quaderno_excerpt_length() {
+	return 26;
+}
+add_filter( 'excerpt_length', 'quaderno_excerpt_length' );
+
+/**
+ * Classi body utili.
+ */
+function quaderno_body_classes( $classes ) {
+	if ( ! is_singular() ) {
+		$classes[] = 'is-list';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'quaderno_body_classes' );
+
+/**
+ * Personalizza: home, newsletter, categorie.
+ *
+ * @param WP_Customize_Manager $wp_customize Gestore del Personalizza.
+ */
+function quaderno_customize_register( $wp_customize ) {
+
+	// --- Sezione Home ---
+	$wp_customize->add_section(
+		'quaderno_home',
+		array(
+			'title'    => __( 'Home — Quaderno', 'quaderno' ),
+			'priority' => 30,
+		)
+	);
+
+	$quaderno_home_fields = array(
+		'quaderno_hero_title'   => array( __( 'Titolo grande (a capo consentito)', 'quaderno' ), "Un blog\no un quaderno.", 'textarea' ),
+		'quaderno_hero_text'    => array( __( 'Testo introduttivo', 'quaderno' ), 'Con parole e fotografie, tra mari e monti. Dalla punta occidentale della Sicilia, dove si toccano con gli occhi le Egadi.', 'textarea' ),
+		'quaderno_hero_caption' => array( __( 'Didascalia della foto', 'quaderno' ), '', 'text' ),
+	);
+
+	foreach ( $quaderno_home_fields as $quaderno_id => $quaderno_field ) {
+		$wp_customize->add_setting(
+			$quaderno_id,
+			array(
+				'default'           => $quaderno_field[1],
+				'sanitize_callback' => 'wp_kses_post',
+			)
+		);
+		$wp_customize->add_control(
+			$quaderno_id,
+			array(
+				'label'   => $quaderno_field[0],
+				'section' => 'quaderno_home',
+				'type'    => $quaderno_field[2],
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'quaderno_hero_image',
+		array( 'sanitize_callback' => 'esc_url_raw' )
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'quaderno_hero_image',
+			array(
+				'label'   => __( 'Fotografia della home', 'quaderno' ),
+				'section' => 'quaderno_home',
+			)
+		)
+	);
+
+	// --- Sezione generale ---
+	$wp_customize->add_section(
+		'quaderno_general',
+		array(
+			'title'    => __( 'Quaderno — impostazioni', 'quaderno' ),
+			'priority' => 31,
+		)
+	);
+
+	$quaderno_general = array(
+		'quaderno_motto'               => array( __( 'Frase nel piè di pagina', 'quaderno' ), 'Un blog o un quaderno. Con parole e fotografie, tra mari e monti.', 'text', 'sanitize_text_field' ),
+		'quaderno_newsletter_url'      => array( __( 'Indirizzo pagina newsletter', 'quaderno' ), '', 'url', 'esc_url_raw' ),
+		'quaderno_books_category'      => array( __( 'Slug categoria dei libri', 'quaderno' ), 'libri', 'text', 'sanitize_title' ),
+		'quaderno_newsletter_category' => array( __( 'Slug categoria dei telegrammi', 'quaderno' ), 'telegrammi', 'text', 'sanitize_title' ),
+	);
+
+	foreach ( $quaderno_general as $quaderno_id => $quaderno_field ) {
+		$wp_customize->add_setting(
+			$quaderno_id,
+			array(
+				'default'           => $quaderno_field[1],
+				'sanitize_callback' => $quaderno_field[3],
+			)
+		);
+		$wp_customize->add_control(
+			$quaderno_id,
+			array(
+				'label'   => $quaderno_field[0],
+				'section' => 'quaderno_general',
+				'type'    => $quaderno_field[2],
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'quaderno_customize_register' );
