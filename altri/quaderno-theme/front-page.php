@@ -33,6 +33,9 @@ $quaderno_photos_page = get_pages(
 		'number'     => 1,
 	)
 );
+if ( ! $quaderno_photos_page && get_page_by_path( 'fotografie' ) ) {
+	$quaderno_photos_page = array( get_page_by_path( 'fotografie' ) );
+}
 $quaderno_photos = array();
 if ( $quaderno_photos_page ) {
 	// Prima le immagini messe nel testo della pagina (con il loro link), poi quelle allegate.
