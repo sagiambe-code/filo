@@ -35,7 +35,28 @@ $quaderno_photos_page = get_pages(
 );
 $quaderno_photos = array();
 if ( $quaderno_photos_page ) {
-	$quaderno_photos = array_slice( get_attached_media( 'image', $quaderno_photos_page[0]->ID ), 0, 4 );
+	// Prima le immagini messe nel testo della pagina (con il loro link), poi quelle allegate.
+	$quaderno_content = get_post_field( 'post_content', $quaderno_photos_page[0]->ID );
+	if ( preg_match_all( '/(?:<a[^>]+href="([^"]+)"[^>]*>\s*)?<img[^>]+wp-image-(\d+)/', $quaderno_content, $quaderno_m, PREG_SET_ORDER ) ) {
+		foreach ( array_slice( $quaderno_m, 0, 4 ) as $quaderno_hit ) {
+			$quaderno_link = ! empty( $quaderno_hit[1] ) ? $quaderno_hit[1] : '';
+			$quaderno_pid  = $quaderno_link ? url_to_postid( $quaderno_link ) : 0;
+			$quaderno_photos[] = array(
+				'id'    => (int) $quaderno_hit[2],
+				'url'   => $quaderno_link,
+				'label' => $quaderno_pid ? get_the_title( $quaderno_pid ) : wp_get_attachment_caption( (int) $quaderno_hit[2] ),
+			);
+		}
+	}
+	if ( ! $quaderno_photos ) {
+		foreach ( array_slice( get_attached_media( 'image', $quaderno_photos_page[0]->ID ), 0, 4 ) as $quaderno_att ) {
+			$quaderno_photos[] = array(
+				'id'    => $quaderno_att->ID,
+				'url'   => '',
+				'label' => wp_get_attachment_caption( $quaderno_att->ID ) ? wp_get_attachment_caption( $quaderno_att->ID ) : get_the_title( $quaderno_att ),
+			);
+		}
+	}
 }
 ?>
 
@@ -146,11 +167,13 @@ if ( $quaderno_photos_page ) {
 				<?php $quaderno_p = 0; ?>
 				<?php foreach ( $quaderno_photos as $quaderno_photo ) : $quaderno_p++; ?>
 					<figure>
-						<?php echo wp_get_attachment_image( $quaderno_photo->ID, 'medium_large', false, array( 'loading' => 'lazy' ) ); ?>
+						<?php if ( $quaderno_photo['url'] ) : ?><a href="<?php echo esc_url( $quaderno_photo['url'] ); ?>"><?php endif; ?>
+						<?php echo wp_get_attachment_image( $quaderno_photo['id'], 'medium_large', false, array( 'loading' => 'lazy', 'alt' => $quaderno_photo['label'] ) ); ?>
 						<figcaption>
 							<span class="meta"><?php echo esc_html( str_pad( (string) $quaderno_p, 2, '0', STR_PAD_LEFT ) ); ?></span>
-							<span><?php echo esc_html( wp_get_attachment_caption( $quaderno_photo->ID ) ? wp_get_attachment_caption( $quaderno_photo->ID ) : get_the_title( $quaderno_photo ) ); ?></span>
+							<span class="hover-hl"><?php echo esc_html( $quaderno_photo['label'] ); ?></span>
 						</figcaption>
+						<?php if ( $quaderno_photo['url'] ) : ?></a><?php endif; ?>
 					</figure>
 				<?php endforeach; ?>
 			</div>
