@@ -802,3 +802,24 @@ function quaderno_libreria( $post_id ) {
 	<?php
 	return true;
 }
+
+/**
+ * Le pagine tolte portano dove ha senso: /libri/ alla Libreria, /fotografie/ alla home.
+ */
+function quaderno_vecchie_pagine() {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( 'libri' === $path ) {
+		$lib = get_page_by_path( 'libri-consigliati' );
+		if ( $lib && 'publish' === $lib->post_status ) {
+			wp_safe_redirect( get_permalink( $lib ), 301 );
+			exit;
+		}
+	} elseif ( 0 === strpos( $path, 'fotografie' ) && ! is_user_logged_in() ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page || 'publish' !== $page->post_status ) {
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'quaderno_vecchie_pagine', 1 );
