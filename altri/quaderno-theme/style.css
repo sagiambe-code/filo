@@ -693,3 +693,40 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
 @media (prefers-reduced-motion:reduce){.tw__paper,.tw-key{transition:none}.tw.is-sent .tw__sent{animation:none}}
 .pg-scrivimi .page-single > .photo-frame{display:none}
 .tw{clear:both}
+
+/* Home: lo spazio per Filo, il filo vermiglio della bottega */
+.filo-band{position:relative;padding:64px 0 72px;border-bottom:1px solid var(--ink);overflow:visible}
+.filo-band__thread{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.filo-band__thread path{fill:none;stroke:#D9432B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.45,.05,.3,1) .2s}
+.filo-band.is-in .filo-band__thread path,.filo-band.is-on .filo-band__thread path{stroke-dashoffset:0}
+.filo-band > *:not(svg){position:relative;z-index:1}
+.filo-band__kicker{margin:0 0 18px}
+.filo-band__title{font:400 clamp(40px,6vw,76px)/1.04 var(--disp);margin:0;max-width:14ch;text-wrap:balance}
+.filo-band__text{font:400 clamp(19px,1.8vw,22px)/1.6 var(--body);color:var(--ink-2);margin:26px 0 0;max-width:34em}
+.filo-band__word{color:var(--ink);font-weight:600}
+.filo-band__link{display:inline-block;margin-top:26px}
+.js .filo-band.reveal:not(.is-in){transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.filo-band__thread path{transition:none;stroke-dashoffset:0}}
+
+/* Home: Telegrammi e Scrivimi, una coppia */
+.keep__grid{align-items:stretch}
+.keep-card,.keep-card--wire{display:flex;flex-direction:column;gap:0;height:100%;border:1px solid var(--ink);padding:24px 26px 26px;color:var(--ink);background:var(--paper)}
+.keep-card__kicker{margin:0 0 12px;font-family:'Courier New',Courier,monospace;letter-spacing:.1em}
+.keep-card__name{font:400 36px/1.05 var(--disp);margin:0 0 14px}
+.keep-card__name a{color:var(--ink)}
+.keep-card__wire{font:400 15px/1.7 'Courier New',Courier,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 18px}
+.keep-card__go{margin-top:auto;align-self:flex-start}
+a.keep-card:hover .keep-card__go{background:var(--hl);color:var(--hl-ink)}
+.keep-card__form{margin-top:auto}
+.keep-card__form form,.keep-card__form .mc4wp-form-fields{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.keep-card__form p{margin:0;flex:1 1 200px}
+.keep-card__form p:has(input[type=submit]){flex:0 0 auto}
+.keep-card__form label{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.keep-card__form input[type=email]{font:400 17px 'Courier New',Courier,monospace;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;background:transparent;width:100%}
+.keep-card__form input[type=submit]{font:600 14px 'Courier New',Courier,monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px 18px}
+.mini-tw{display:block;margin:4px 0 22px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mini-tw__paper{display:block;width:78%;margin:0 auto -6px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 8px 18px rgba(0,0,0,.07);padding:16px 18px 22px;font:400 16px 'Courier New',Courier,monospace;color:var(--ink);position:relative;z-index:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mini-tw__caret{display:inline-block;width:.55em;height:1em;margin-left:3px;vertical-align:-2px;background:var(--ink);animation:caret 1s steps(1) infinite}
+.mini-tw__roll{display:block;height:14px;border-radius:7px;background:var(--ink);margin:0 4%}
+a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){.mini-tw__caret{animation:none}}

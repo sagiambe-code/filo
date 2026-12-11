@@ -187,33 +187,47 @@ if ( ! $quaderno_photos && $quaderno_photos_page ) {
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $quaderno_contacts ) : ?>
+	<section class="filo-band reveal" aria-labelledby="bottega">
+		<svg class="filo-band__thread" aria-hidden="true" focusable="false"><path pathLength="1"></path></svg>
+		<p class="meta filo-band__kicker"><?php esc_html_e( 'Nel frattempo', 'quaderno' ); ?></p>
+		<h2 id="bottega" class="filo-band__title"><?php esc_html_e( 'Ho aperto', 'quaderno' ); ?> <span class="hl filo-band__mark"><?php esc_html_e( 'una bottega.', 'quaderno' ); ?></span></h2>
+		<p class="filo-band__text"><?php esc_html_e( 'Si chiama', 'quaderno' ); ?> <span class="filo-band__word">Filo</span><?php esc_html_e( ', costruisce siti a mano per professionisti e piccole attività, con le parole giuste e la scheda Google in ordine. Anche questo l’ha fatto lei.', 'quaderno' ); ?></p>
+		<a class="filo-band__link link-mono" href="https://www.filobottega.it/"><?php esc_html_e( 'Entra in bottega →', 'quaderno' ); ?></a>
+	</section>
+
+	<?php
+	$quaderno_tele_page = get_page_by_path( 'telegrammi' );
+	$quaderno_tele_url  = get_theme_mod( 'quaderno_newsletter_url' ) ? get_theme_mod( 'quaderno_newsletter_url' ) : ( $quaderno_tele_page ? get_permalink( $quaderno_tele_page ) : '' );
+	$quaderno_mail_page = get_page_by_path( 'scrivimi' );
+	$quaderno_form      = shortcode_exists( 'mc4wp_form' ) ? do_shortcode( '[mc4wp_form]' ) : '';
+	?>
+	<?php if ( $quaderno_tele_url || $quaderno_mail_page ) : ?>
 		<section class="keep" aria-labelledby="contatto">
 			<h2 id="contatto" class="meta keep__label"><?php esc_html_e( 'Restiamo in contatto', 'quaderno' ); ?></h2>
 			<div class="keep__grid">
-				<?php foreach ( $quaderno_contacts as $quaderno_k => $quaderno_c ) : ?>
-					<?php
-					$quaderno_line = trim( trim( $quaderno_c['line'] ), '«»' );
-					$quaderno_mail = 0 === strpos( $quaderno_c['url'], 'mailto:' );
-					$quaderno_wire = 0 === $quaderno_k && ! $quaderno_mail;
-					?>
-					<a class="keep-card<?php echo $quaderno_wire ? ' keep-card--wire' : ''; ?>" href="<?php echo esc_url( $quaderno_c['url'] ); ?>">
-						<?php if ( $quaderno_wire ) : ?>
-							<p class="meta keep-card__kicker"><?php esc_html_e( 'Telegramma', 'quaderno' ); ?></p>
-							<p class="keep-card__name"><?php echo esc_html( $quaderno_c['name'] ); ?></p>
-							<p class="keep-card__wire">
-								<?php echo esc_html( $quaderno_line ? rtrim( $quaderno_line, '.' ) . ' stop' : '' ); ?>
-								<span class="hl"><?php esc_html_e( 'Iscriviti', 'quaderno' ); ?></span> stop
-							</p>
+				<?php if ( $quaderno_tele_url ) : ?>
+					<div class="keep-card keep-card--wire">
+						<p class="keep-card__kicker meta"><?php esc_html_e( 'Telegramma · ogni sabato mattina', 'quaderno' ); ?></p>
+						<p class="keep-card__name"><a href="<?php echo esc_url( $quaderno_tele_url ); ?>"><span class="hover-hl"><?php esc_html_e( 'Telegrammi', 'quaderno' ); ?></span></a></p>
+						<p class="keep-card__wire"><?php esc_html_e( 'Breve stop intima e garbata stop arriva il sabato stop', 'quaderno' ); ?></p>
+						<?php if ( $quaderno_form && false !== strpos( $quaderno_form, '<form' ) ) : ?>
+							<div class="keep-card__form"><?php echo $quaderno_form; // phpcs:ignore WordPress.Security.EscapeOutput -- modulo del plugin. ?></div>
 						<?php else : ?>
-							<p class="meta keep-card__kicker"><?php echo esc_html( ( $quaderno_mail || false !== stripos( $quaderno_c['url'], 'scriv' ) ) ? __( 'Due righe', 'quaderno' ) : __( 'Vai', 'quaderno' ) ); ?></p>
-							<p class="keep-card__name"><span class="hover-hl"><?php echo esc_html( $quaderno_c['name'] ); ?></span></p>
-							<?php if ( $quaderno_line ) : ?>
-								<p class="keep-card__line"><?php echo esc_html( $quaderno_line ); ?></p>
-							<?php endif; ?>
+							<a class="keep-card__go link-mono" href="<?php echo esc_url( $quaderno_tele_url ); ?>"><?php esc_html_e( 'Iscriviti stop →', 'quaderno' ); ?></a>
 						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+				<?php if ( $quaderno_mail_page ) : ?>
+					<a class="keep-card keep-card--letter" href="<?php echo esc_url( get_permalink( $quaderno_mail_page ) ); ?>">
+						<p class="keep-card__kicker meta"><?php esc_html_e( 'Scrivimi', 'quaderno' ); ?></p>
+						<p class="keep-card__name"><span class="hover-hl"><?php esc_html_e( 'Due righe', 'quaderno' ); ?></span></p>
+						<span class="mini-tw" aria-hidden="true">
+							<span class="mini-tw__paper"><span class="mini-tw__line"><?php esc_html_e( 'Caro Salvatore,', 'quaderno' ); ?></span><span class="mini-tw__caret"></span></span>
+							<span class="mini-tw__roll"></span>
+						</span>
+						<span class="keep-card__go link-mono"><?php esc_html_e( 'Scrivi una lettera →', 'quaderno' ); ?></span>
 					</a>
-				<?php endforeach; ?>
+				<?php endif; ?>
 			</div>
 		</section>
 	<?php endif; ?>

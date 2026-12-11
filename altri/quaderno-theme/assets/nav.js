@@ -128,6 +128,39 @@
 		});
 	}
 
+	// Home: il filo di Filo attraversa l'evidenziatore e fa un nodo sulla parola
+	var band = document.querySelector('.filo-band');
+	if (band) {
+		var path = band.querySelector('.filo-band__thread path');
+		var mark = band.querySelector('.filo-band__mark');
+		var word = band.querySelector('.filo-band__word');
+		var draw = function () {
+			if (!path || !mark || !word) { return; }
+			var txt = band.querySelector('.filo-band__text');
+			var b = band.getBoundingClientRect(), m = mark.getBoundingClientRect(), w = word.getBoundingClientRect(), t = txt.getBoundingClientRect();
+			var W = b.width;
+			var hy = m.top - b.top + m.height * 0.6;
+			var gy = t.top - b.top - 12;
+			var mr = Math.min(W - 20, m.right - b.left + 24);
+			var wx = w.right - b.left - 4, wy = w.bottom - b.top + 2;
+			var d = 'M 0 ' + (hy + 6) +
+				' C ' + (m.left - b.left + 40) + ' ' + (hy - 4) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4) +
+				' C ' + (mr + 30) + ' ' + (gy + 10) + ', ' + (wx + 40) + ' ' + (gy - 6) + ', ' + wx + ' ' + wy +
+				' c -6 6, -16 5, -16 -3 c 0 -8, 12 -10, 16 -3 c 3 6, -2 11, -8 10' +
+				' C ' + (wx + 10) + ' ' + (gy + 2) + ', ' + (W * 0.55) + ' ' + (gy - 10) + ', ' + W + ' ' + (gy + 2);
+			path.setAttribute('d', d);
+		};
+		draw();
+		window.addEventListener('resize', function () { draw(); });
+		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(draw); }
+		if ('IntersectionObserver' in window) {
+			var bio = new IntersectionObserver(function (es) {
+				es.forEach(function (e) { if (e.isIntersecting) { band.classList.add('is-on'); bio.disconnect(); } });
+			}, { rootMargin: '0px 0px -25% 0px' });
+			bio.observe(band);
+		} else { band.classList.add('is-on'); }
+	}
+
 	// Barra di lettura negli articoli
 	var bar = document.querySelector('.read-bar span');
 	var body = document.querySelector('.entry-content');
