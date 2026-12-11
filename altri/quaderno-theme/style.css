@@ -209,8 +209,9 @@ a:hover .hover-hl,a:focus .hover-hl,a.hover-hl:hover{background-size:100% 55%}
 .hero__eyebrow{margin:0 0 22px}
 .hero__title{font:400 clamp(46px,7vw,92px)/1.04 var(--disp);letter-spacing:-.012em;margin:0;color:var(--ink);text-wrap:balance}
 .hero__text{font:400 clamp(20px,1.9vw,23px)/1.6 var(--body);color:var(--ink-2);margin:28px 0 0;max-width:32em;text-wrap:pretty}
-.hero__photo{flex:1 1 300px;max-width:440px;margin:0}
-.hero__photo img{width:100%}
+.hero__photo{flex:0 1 320px;max-width:320px;margin:0}
+.hero__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:74% 50%}
+@media (max-width:760px){.hero__photo{max-width:280px}}
 
 .toc{display:flex;flex-wrap:wrap;gap:20px 64px}
 .toc__label{flex:1 1 160px;margin:8px 0 0}

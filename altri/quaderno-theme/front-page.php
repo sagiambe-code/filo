@@ -1,6 +1,6 @@
 <?php
 /**
- * Home page: apertura, indice, ultimi scritti, fotografie, contatti.
+ * Home page: apertura, indice, ultimi scritti, la bottega, contatti.
  *
  * Nel titolo grande (Personalizza › Home — Quaderno) le parole tra *asterischi*
  * vengono evidenziate in giallo.
@@ -24,47 +24,6 @@ $quaderno_contacts = has_nav_menu( 'home-contact' ) ? quaderno_index_items( 'hom
 // Titolo: testo sicuro, a capo rispettati, *parole* evidenziate.
 $quaderno_title_html = nl2br( esc_html( wptexturize( $quaderno_hero_title ) ) );
 $quaderno_title_html = preg_replace( '/\*([^*]+)\*/u', '<span class="hl">$1</span>', $quaderno_title_html );
-
-// Fotografie: la prima foto di ogni galleria; altrimenti le immagini della pagina.
-$quaderno_photos = array();
-$quaderno_photos_page = get_pages(
-	array(
-		'meta_key'   => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
-		'meta_value' => 'template-fotografie.php', // phpcs:ignore WordPress.DB.SlowDBQuery
-		'number'     => 1,
-	)
-);
-foreach ( quaderno_photo_galleries() as $quaderno_gal ) {
-	$quaderno_photos[] = array( 'id' => $quaderno_gal['ids'][0], 'url' => $quaderno_gal['url'], 'label' => $quaderno_gal['title'] );
-}
-$quaderno_photos = array_slice( $quaderno_photos, 0, 4 );
-if ( ! $quaderno_photos_page && get_page_by_path( 'fotografie' ) ) {
-	$quaderno_photos_page = array( get_page_by_path( 'fotografie' ) );
-}
-if ( ! $quaderno_photos && $quaderno_photos_page ) {
-	// Prima le immagini messe nel testo della pagina (con il loro link), poi quelle allegate.
-	$quaderno_content = get_post_field( 'post_content', $quaderno_photos_page[0]->ID );
-	if ( preg_match_all( '/(?:<a[^>]+href="([^"]+)"[^>]*>\s*)?<img[^>]+wp-image-(\d+)/', $quaderno_content, $quaderno_m, PREG_SET_ORDER ) ) {
-		foreach ( array_slice( $quaderno_m, 0, 4 ) as $quaderno_hit ) {
-			$quaderno_link = ! empty( $quaderno_hit[1] ) ? $quaderno_hit[1] : '';
-			$quaderno_pid  = $quaderno_link ? url_to_postid( $quaderno_link ) : 0;
-			$quaderno_photos[] = array(
-				'id'    => (int) $quaderno_hit[2],
-				'url'   => $quaderno_link,
-				'label' => $quaderno_pid ? get_the_title( $quaderno_pid ) : wp_get_attachment_caption( (int) $quaderno_hit[2] ),
-			);
-		}
-	}
-	if ( ! $quaderno_photos ) {
-		foreach ( array_slice( get_attached_media( 'image', $quaderno_photos_page[0]->ID ), 0, 4 ) as $quaderno_att ) {
-			$quaderno_photos[] = array(
-				'id'    => $quaderno_att->ID,
-				'url'   => '',
-				'label' => wp_get_attachment_caption( $quaderno_att->ID ) ? wp_get_attachment_caption( $quaderno_att->ID ) : get_the_title( $quaderno_att ),
-			);
-		}
-	}
-}
 ?>
 
 <div class="wrap">
@@ -178,28 +137,6 @@ if ( ! $quaderno_photos && $quaderno_photos_page ) {
 		</div>
 	</section>
 
-	<?php if ( $quaderno_photos ) : ?>
-		<section class="home-sec" aria-labelledby="foto">
-			<div class="home-sec__head">
-				<h2 id="foto" class="meta" style="margin:0"><?php esc_html_e( 'Fotografie', 'quaderno' ); ?></h2>
-				<a class="link-mono" href="<?php echo esc_url( get_permalink( $quaderno_photos_page[0] ) ); ?>"><?php esc_html_e( 'Tutte le fotografie →', 'quaderno' ); ?></a>
-			</div>
-			<div class="photo-row">
-				<?php $quaderno_p = 0; ?>
-				<?php foreach ( $quaderno_photos as $quaderno_photo ) : $quaderno_p++; ?>
-					<figure>
-						<?php if ( $quaderno_photo['url'] ) : ?><a href="<?php echo esc_url( $quaderno_photo['url'] ); ?>"><?php endif; ?>
-						<?php echo wp_get_attachment_image( $quaderno_photo['id'], 'medium_large', false, array( 'loading' => 'lazy', 'alt' => $quaderno_photo['label'] ) ); ?>
-						<figcaption>
-							<span class="meta"><?php echo esc_html( str_pad( (string) $quaderno_p, 2, '0', STR_PAD_LEFT ) ); ?></span>
-							<span class="hover-hl"><?php echo esc_html( $quaderno_photo['label'] ); ?></span>
-						</figcaption>
-						<?php if ( $quaderno_photo['url'] ) : ?></a><?php endif; ?>
-					</figure>
-				<?php endforeach; ?>
-			</div>
-		</section>
-	<?php endif; ?>
 
 
 	<?php
