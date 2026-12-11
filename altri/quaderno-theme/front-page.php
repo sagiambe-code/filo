@@ -25,7 +25,8 @@ $quaderno_contacts = has_nav_menu( 'home-contact' ) ? quaderno_index_items( 'hom
 $quaderno_title_html = nl2br( esc_html( wptexturize( $quaderno_hero_title ) ) );
 $quaderno_title_html = preg_replace( '/\*([^*]+)\*/u', '<span class="hl">$1</span>', $quaderno_title_html );
 
-// Pagina Fotografie: le prime quattro immagini allegate.
+// Fotografie: la prima foto di ogni galleria; altrimenti le immagini della pagina.
+$quaderno_photos = array();
 $quaderno_photos_page = get_pages(
 	array(
 		'meta_key'   => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
@@ -33,11 +34,14 @@ $quaderno_photos_page = get_pages(
 		'number'     => 1,
 	)
 );
+foreach ( quaderno_photo_galleries() as $quaderno_gal ) {
+	$quaderno_photos[] = array( 'id' => $quaderno_gal['ids'][0], 'url' => $quaderno_gal['url'], 'label' => $quaderno_gal['title'] );
+}
+$quaderno_photos = array_slice( $quaderno_photos, 0, 4 );
 if ( ! $quaderno_photos_page && get_page_by_path( 'fotografie' ) ) {
 	$quaderno_photos_page = array( get_page_by_path( 'fotografie' ) );
 }
-$quaderno_photos = array();
-if ( $quaderno_photos_page ) {
+if ( ! $quaderno_photos && $quaderno_photos_page ) {
 	// Prima le immagini messe nel testo della pagina (con il loro link), poi quelle allegate.
 	$quaderno_content = get_post_field( 'post_content', $quaderno_photos_page[0]->ID );
 	if ( preg_match_all( '/(?:<a[^>]+href="([^"]+)"[^>]*>\s*)?<img[^>]+wp-image-(\d+)/', $quaderno_content, $quaderno_m, PREG_SET_ORDER ) ) {

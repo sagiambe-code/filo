@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.2.0' );
+define( 'QUADERNO_VERSION', '3.3.0' );
 
 /**
  * Supporti del tema.
@@ -57,9 +57,9 @@ function quaderno_assets() {
 		null
 	);
 
-	wp_enqueue_style( 'quaderno-style', get_stylesheet_uri(), array( 'quaderno-fonts' ), QUADERNO_VERSION );
+	wp_enqueue_style( 'quaderno-style', get_stylesheet_uri(), array( 'quaderno-fonts' ), QUADERNO_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
 
-	wp_enqueue_script( 'quaderno-nav', get_template_directory_uri() . '/assets/nav.js', array(), QUADERNO_VERSION, true );
+	wp_enqueue_script( 'quaderno-nav', get_template_directory_uri() . '/assets/nav.js', array(), QUADERNO_VERSION . '.' . filemtime( get_template_directory() . '/assets/nav.js' ), true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -469,4 +469,43 @@ $quaderno_now  = is_category() ? get_queried_object_id() : 0;
 	<?php endforeach; ?>
 </nav>
 	<?php
+}
+
+
+/**
+ * Le gallerie fotografiche: le pagine figlie di «Fotografie», ognuna con
+ * le immagini messe nel suo testo.
+ *
+ * @return array[] { title, url, ids[] }
+ */
+function quaderno_photo_galleries() {
+	$parent = get_page_by_path( 'fotografie' );
+	if ( ! $parent ) {
+		return array();
+	}
+	$children = get_pages(
+		array(
+			'parent'      => $parent->ID,
+			'sort_column' => 'menu_order,post_date',
+			'sort_order'  => 'ASC',
+		)
+	);
+	$out = array();
+	foreach ( $children as $child ) {
+		$ids = array();
+		if ( preg_match_all( '/wp-image-(\d+)/', (string) $child->post_content, $m ) ) {
+			$ids = array_values( array_unique( array_map( 'intval', $m[1] ) ) );
+		}
+		if ( ! $ids && has_post_thumbnail( $child ) ) {
+			$ids = array( (int) get_post_thumbnail_id( $child ) );
+		}
+		if ( $ids ) {
+			$out[] = array(
+				'title' => get_the_title( $child ),
+				'url'   => get_permalink( $child ),
+				'ids'   => $ids,
+			);
+		}
+	}
+	return $out;
 }

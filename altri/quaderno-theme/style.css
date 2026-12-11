@@ -626,3 +626,30 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
 @media (prefers-reduced-motion:reduce){.typing::after{animation:none}}
 .pg-fotografie .entry-content a{text-decoration:none}
 .page-single .entry-content > .wp-block-group:first-child > .wp-block-group__inner-container > .wp-block-spacer:first-child{display:none}
+
+/* Fotografie: ogni galleria è una piccola pila di stampe che si apre a ventaglio */
+.piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 56px;margin-top:40px}
+.pile{display:block;color:var(--ink)}
+.pile:hover,.pile:focus{color:var(--ink)}
+.pile__stack{position:relative;display:block;aspect-ratio:4/3;margin:0 18px}
+.pile__print{position:absolute;inset:0;display:block;box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pile__print img{width:100%;height:100%;object-fit:cover}
+.pile__print:nth-child(1){transform:rotate(-5deg) translate(-8px,6px)}
+.pile__print:nth-child(2){transform:rotate(3.5deg) translate(8px,-4px)}
+.pile__print:last-child{transform:none}
+.pile__print:only-child{transform:rotate(-1deg)}
+@media (hover:hover){
+  .pile:hover .pile__print:nth-child(1){transform:rotate(-11deg) translate(-44px,10px)}
+  .pile:hover .pile__print:nth-child(2){transform:rotate(9deg) translate(40px,-8px)}
+  .pile:hover .pile__print:last-child{transform:translateY(-8px)}
+  .pile:hover .pile__print:only-child{transform:rotate(0) translateY(-8px)}
+}
+.pile__label{display:flex;align-items:baseline;gap:12px;margin-top:26px;padding-top:12px;border-top:1px solid var(--ink)}
+.pile__name{font:400 32px/1.1 var(--disp)}
+.pile__count{margin-left:auto;font:400 16px var(--body);color:var(--ink-2)}
+@media (max-width:680px){
+  .piles{grid-template-columns:1fr;gap:48px}
+  .pile__stack{margin:0 14px}
+  .pile__name{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.pile__print{transition:none}}
