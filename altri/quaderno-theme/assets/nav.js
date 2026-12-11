@@ -39,6 +39,7 @@
 				mk.textContent = txt.slice(0, end + 1);
 				first.firstChild.nodeValue = txt.slice(end + 1);
 				first.insertBefore(mk, first.firstChild);
+				setTimeout(function () { mk.classList.add('is-on'); }, 400);
 			}
 		}
 	}
