@@ -133,31 +133,34 @@
 	if (band) {
 		var path = band.querySelector('.filo-band__thread path');
 		var mark = band.querySelector('.filo-band__mark');
-		var word = band.querySelector('.filo-band__word');
-		var draw = function () {
-			if (!path || !mark || !word) { return; }
+				var draw = function () {
+			if (!path || !mark) { return; }
 			var txt = band.querySelector('.filo-band__text');
-			var b = band.getBoundingClientRect(), m = mark.getBoundingClientRect(), w = word.getBoundingClientRect(), t = txt.getBoundingClientRect();
+			var b = band.getBoundingClientRect(), m = mark.getBoundingClientRect(), t = txt.getBoundingClientRect();
 			var W = b.width;
 			var hy = m.top - b.top + m.height * 0.6;
-			var gy = t.top - b.top - 12;
+			var gy = t.top - b.top - 13;
 			var mr = Math.min(W - 20, m.right - b.left + 24);
-			var wx = w.right - b.left - 4, wy = w.bottom - b.top + 2;
 			var ml = Math.max(0, m.left - b.left - 46);
+			// attraversa l'evidenziatore e corre nello spazio sopra il testo, senza mai toccare le righe
 			var d = 'M ' + ml + ' ' + (gy + 2) +
-				' C ' + (ml + 30) + ' ' + (hy + 10) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4) +
-				' C ' + (mr + 30) + ' ' + (gy + 10) + ', ' + (wx + 40) + ' ' + (gy - 6) + ', ' + wx + ' ' + wy +
-				' c -6 6, -16 5, -16 -3 c 0 -8, 12 -10, 16 -3 c 3 6, -2 11, -8 10' +
-				'';
+				' C ' + (ml + 30) + ' ' + (hy + 10) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4);
+			var tr = t.right - b.left;
 			var bulb = band.querySelector('.filo-logo__bulb .sock');
+			var word = band.querySelector('.filo-logo__word');
 			var bb = bulb ? bulb.getBoundingClientRect() : null;
-			if (bb && bb.left - b.left > t.right - b.left + 20) {
-				var bx = bb.left - b.left + bb.width / 2, by = bb.bottom - b.top + 2;
-				var tr = t.right - b.left;
-				d += ' C ' + (wx + 30) + ' ' + (gy - 8) + ', ' + (tr - 40) + ' ' + (gy - 10) + ', ' + (tr + 24) + ' ' + (gy - 2) +
-					' C ' + (bx - 30) + ' ' + (gy + 8) + ', ' + (bx - 40) + ' ' + (by + 46) + ', ' + bx + ' ' + by;
+			if (bb && word && W - tr > 90) {
+				// nodo nel margine a destra del testo, poi scende e si attacca alla base della lampadina
+				var kx = Math.max(tr + 34, mr + 40);
+				var bx = bb.left - b.left + bb.width / 2, by = bb.bottom - b.top + 1;
+				var lw = word.getBoundingClientRect().right - b.left + 6, tb = t.bottom - b.top;
+				d += ' C ' + (mr + 40) + ' ' + (gy + 6) + ', ' + (kx - 50) + ' ' + (gy - 8) + ', ' + kx + ' ' + gy +
+					' c 8 6, 18 -2, 12 -10 c -6 -8, -18 0, -10 8 c 4 4, 10 6, 14 12' +
+					' C ' + (kx + 40) + ' ' + (gy + 50) + ', ' + (kx + 24) + ' ' + (tb + 18) + ', ' + (kx - 50) + ' ' + (tb + 34) +
+					' C ' + (kx - 170) + ' ' + (tb + 52) + ', ' + (lw + 110) + ' ' + (by + 18) + ', ' + (lw + 6) + ' ' + (by + 18) +
+					' C ' + (lw - 50) + ' ' + (by + 18) + ', ' + (bx + 6) + ' ' + (by + 24) + ', ' + bx + ' ' + by;
 			} else {
-				d += ' C ' + (wx + 10) + ' ' + (gy + 2) + ', ' + (W * 0.55) + ' ' + (gy - 10) + ', ' + W + ' ' + (gy + 2);
+				d += ' C ' + (mr + 40) + ' ' + (gy + 6) + ', ' + (W * 0.75) + ' ' + (gy - 8) + ', ' + W + ' ' + (gy + 1);
 			}
 			path.setAttribute('d', d);
 		};

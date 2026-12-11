@@ -704,7 +704,7 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
 .filo-band__title{font:400 clamp(40px,6vw,76px)/1.04 var(--disp);margin:0;max-width:14ch;text-wrap:balance}
 .filo-band__text{font:400 clamp(19px,1.8vw,22px)/1.6 var(--body);color:var(--ink-2);margin:26px 0 0;max-width:34em}
 .filo-band__word{color:var(--ink);font-weight:600}
-.filo-band__link{display:inline-block;margin-top:26px}
+.filo-band__link{display:table;margin-top:22px}
 .js .filo-band.reveal:not(.is-in){transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.filo-band__thread path{transition:none;stroke-dashoffset:0}}
 
@@ -732,11 +732,10 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.mini-tw__caret{animation:none}}
 
 /* Il logo di Filo, con la lampadina che si accende quando arriva il filo */
-.filo-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px 56px}
 .filo-band__body{min-width:0}
-.filo-logo{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);padding:10px 8px;justify-self:end}
+.filo-logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;color:var(--ink);margin:34px 0 0;padding:4px 0}
 .filo-logo:hover,.filo-logo:focus{color:var(--ink)}
-.filo-logo__word{font:700 clamp(84px,10vw,148px)/1 'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.055em;display:flex;align-items:baseline}
+.filo-logo__word{font:700 clamp(84px,9vw,128px)/1 'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.055em;display:flex;align-items:baseline}
 .filo-logo__l{letter-spacing:-.005em}
 .filo-logo__bulb{display:inline-block;width:.24em;height:.74em;margin:0 .03em 0 .06em;overflow:visible;align-self:baseline}
 .filo-logo__bulb .glass{fill:#D9432B;opacity:.18;transition:opacity .2s ease}
@@ -752,8 +751,7 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 }
 .filo-logo:hover .filo-logo__bulb .glass{filter:drop-shadow(0 0 .08em #E8573F) drop-shadow(0 0 .24em rgba(232,87,63,.7))}
 @media (max-width:760px){
-  .filo-band{grid-template-columns:1fr}
-  .filo-logo{justify-self:start;align-items:flex-start;padding:0}
-  .filo-logo__word{font-size:96px}
+  .filo-logo{margin-top:28px}
+  .filo-logo__word{font-size:88px}
 }
 @media (prefers-reduced-motion:reduce){.filo-logo__bulb .glass{opacity:1;animation:none}}
