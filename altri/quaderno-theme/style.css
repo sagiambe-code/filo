@@ -880,3 +880,14 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
   .etichetta__scritto{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.js .etichetta__scritto{animation:none}}
+
+/* Libreria: uno scaffale per anno */
+.scaffale-wrap + .scaffale-wrap{margin-top:56px}
+.scaffale__testa{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:6px}
+.scaffale__testa .scaffale__label{border-top:0;padding-top:0;margin:0}
+.scaffale__conti{margin:0;color:var(--ink-2)}
+.scaffale--vuoto{--row:150px;align-items:flex-end}
+.scaffale--vuoto .posto--fine{order:-1}
+.scaffale__vuoto{flex:1 1 auto;align-self:flex-end;margin:0 0 54px 18px;font:400 17px/1.5 var(--body);color:var(--ink-2)}
+.scaffale--vuoto .posto--fine{display:flex;height:var(--row)}
+.scaffale--vuoto .fermalibri{height:90px}

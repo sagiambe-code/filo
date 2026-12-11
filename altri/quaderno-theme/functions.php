@@ -640,7 +640,8 @@ function quaderno_libreria( $post_id ) {
 	$intro   = '';
 	$section = '';
 	$label   = array();
-	$books   = array( 'reading' => array(), 'read' => array(), 'tbr' => array() );
+	$books   = array( 'reading' => array(), 'tbr' => array() );
+	$shelves = array();
 	$months  = array( 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre' );
 
 	foreach ( $blocks as $block ) {
@@ -654,7 +655,8 @@ function quaderno_libreria( $post_id ) {
 			} elseif ( false !== strpos( $low, 'da leggere' ) ) {
 				$section = 'tbr';
 			} else {
-				$section = 'read';
+				$section   = 'read';
+				$shelves[] = array( 'label' => $text, 'books' => array() );
 			}
 			$label[ $section ] = $text;
 		} elseif ( 'core/list' === $name && $section ) {
@@ -683,16 +685,32 @@ function quaderno_libreria( $post_id ) {
 				$parts  = preg_split( '#,\s+di\s+#u', $main );
 				$title  = trim( $parts[0] );
 				$author = isset( $parts[1] ) ? trim( $parts[1] ) : '';
-				$books[ $section ][] = compact( 'title', 'author', 'rating', 'month', 'url' );
+				if ( 'read' === $section ) {
+					$shelves[ count( $shelves ) - 1 ]['books'][] = compact( 'title', 'author', 'rating', 'month', 'url' );
+				} else {
+					$books[ $section ][] = compact( 'title', 'author', 'rating', 'month', 'url' );
+				}
 			}
 		} elseif ( ! $section && 'core/paragraph' === $name && '' !== $html ) {
 			$intro .= $html;
 		}
 	}
 
-	if ( ! $books['read'] && ! $books['reading'] && ! $books['tbr'] ) {
+	if ( ! $shelves && ! $books['reading'] && ! $books['tbr'] ) {
 		return false;
 	}
+
+	// Uno scaffale per anno, il più recente in alto.
+	foreach ( $shelves as $k => $sh ) {
+		$shelves[ $k ]['year'] = preg_match( '#(19|20)\d{2}#', $sh['label'], $y ) ? (int) $y[0] : 0;
+		$shelves[ $k ]['ord']  = $k;
+	}
+	usort(
+		$shelves,
+		function ( $a, $b ) {
+			return ( $b['year'] - $a['year'] ) ?: ( $a['ord'] - $b['ord'] );
+		}
+	);
 
 	$palette = array(
 		array( '#1F2A44', '#F3EEDF' ), array( '#E9E2D0', '#1F1F1F' ), array( '#B5523B', '#FBF3EA' ),
@@ -713,31 +731,10 @@ function quaderno_libreria( $post_id ) {
 		);
 	};
 
-	$read  = $books['read'];
-	$rated = array_filter( wp_list_pluck( $read, 'rating' ) );
-	$avg   = $rated ? array_sum( $rated ) / count( $rated ) : 0;
-	$top   = null;
-	foreach ( $read as $b ) {
-		if ( ! $top || $b['rating'] > $top['rating'] ) {
-			$top = $b;
-		}
-	}
 	?>
 	<div class="libreria">
 		<?php if ( $intro ) : ?>
 			<div class="libreria__intro"><?php echo wp_kses_post( $intro ); ?></div>
-		<?php endif; ?>
-
-		<?php if ( $read ) : ?>
-			<p class="libreria__conti meta">
-				<?php
-				/* translators: %d: libri letti */
-				echo esc_html( sprintf( _n( '%d libro letto', '%d libri letti', count( $read ), 'quaderno' ), count( $read ) ) );
-				if ( $avg ) {
-					echo ' · ' . esc_html( sprintf( 'media %s/10', number_format_i18n( $avg, 1 ) ) );
-				}
-				?>
-			</p>
 		<?php endif; ?>
 
 		<?php if ( $books['reading'] || $books['tbr'] ) : ?>
@@ -771,10 +768,34 @@ function quaderno_libreria( $post_id ) {
 			</div>
 		<?php endif; ?>
 
-		<?php if ( $read ) : ?>
-			<section class="scaffale-wrap" aria-labelledby="scaffale-titolo">
-				<h2 id="scaffale-titolo" class="meta scaffale__label"><?php echo esc_html( isset( $label['read'] ) ? $label['read'] : __( 'Letti', 'quaderno' ) ); ?></h2>
-				<div class="scaffale reveal">
+		<?php foreach ( $shelves as $n => $shelf ) : ?>
+			<?php
+			$read  = $shelf['books'];
+			$rated = array_filter( wp_list_pluck( $read, 'rating' ) );
+			$avg   = $rated ? array_sum( $rated ) / count( $rated ) : 0;
+			$top   = null;
+			foreach ( $read as $b ) {
+				if ( ! $top || $b['rating'] > $top['rating'] ) {
+					$top = $b;
+				}
+			}
+			?>
+			<section class="scaffale-wrap" aria-labelledby="scaffale-<?php echo (int) $n; ?>">
+				<div class="scaffale__testa">
+					<h2 id="scaffale-<?php echo (int) $n; ?>" class="meta scaffale__label"><?php echo esc_html( $shelf['label'] ); ?></h2>
+					<?php if ( $read ) : ?>
+						<p class="meta scaffale__conti">
+							<?php
+							/* translators: %d: libri letti */
+							echo esc_html( sprintf( _n( '%d libro', '%d libri', count( $read ), 'quaderno' ), count( $read ) ) );
+							if ( $avg ) {
+								echo ' · ' . esc_html( sprintf( 'media %s/10', number_format_i18n( $avg, 1 ) ) );
+							}
+							?>
+						</p>
+					<?php endif; ?>
+				</div>
+				<div class="scaffale reveal<?php echo $read ? '' : ' scaffale--vuoto'; ?>">
 					<?php foreach ( $read as $i => $b ) : $c = $tone( $b['title'] ); $len = mb_strlen( $b['title'] ); ?>
 						<div class="posto" style="--i:<?php echo (int) $i; ?>">
 							<button type="button" class="libro libro--dorso<?php echo ( $top && $b === $top && $b['rating'] >= 9 ) ? ' libro--top' : ''; ?>" style="--c:<?php echo esc_attr( $c[0] ); ?>;--t:<?php echo esc_attr( $c[1] ); ?>;--h:<?php echo (int) ( 180 + ( $b['rating'] ? $b['rating'] : 6 ) * 10 ); ?>px;--w:<?php echo (int) min( 72, 50 + $len * 0.5 ); ?>px"<?php echo $data( $b ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
@@ -784,11 +805,16 @@ function quaderno_libreria( $post_id ) {
 							<span class="posto__mese meta" aria-hidden="true"><?php echo esc_html( $b['month'] ? mb_substr( $b['month'], 0, 3 ) : '' ); ?></span>
 						</div>
 					<?php endforeach; ?>
+					<?php if ( ! $read ) : ?>
+						<p class="scaffale__vuoto"><?php esc_html_e( 'Ancora nessun libro su questa mensola.', 'quaderno' ); ?></p>
+					<?php endif; ?>
 					<div class="posto posto--fine" aria-hidden="true"><span class="fermalibri"></span></div>
 				</div>
-				<p class="scaffale__nota"><?php esc_html_e( 'Più è alto il dorso, più mi è piaciuto. Tocca un libro per tirarlo fuori.', 'quaderno' ); ?></p>
+				<?php if ( $read && empty( $quaderno_nota ) ) : $quaderno_nota = true; ?>
+					<p class="scaffale__nota"><?php esc_html_e( 'Più è alto il dorso, più mi è piaciuto. Tocca un libro per tirarlo fuori.', 'quaderno' ); ?></p>
+				<?php endif; ?>
 			</section>
-		<?php endif; ?>
+		<?php endforeach; ?>
 
 		<div class="scheda" aria-live="polite" hidden>
 			<button type="button" class="scheda__chiudi" aria-label="<?php esc_attr_e( 'Rimetti a posto', 'quaderno' ); ?>">×</button>
