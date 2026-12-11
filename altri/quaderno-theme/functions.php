@@ -509,3 +509,116 @@ function quaderno_photo_galleries() {
 	}
 	return $out;
 }
+
+/**
+ * Scrivimi: la lettera battuta a macchina arriva per posta elettronica.
+ * Risponde sia al modulo normale (admin-post) sia all'invio dalla pagina (admin-ajax).
+ */
+function quaderno_lettera_handle() {
+	$ajax = wp_doing_ajax();
+	$fail = function ( $msg ) use ( $ajax ) {
+		if ( $ajax ) {
+			wp_send_json_error( array( 'message' => $msg ), 400 );
+		}
+		wp_safe_redirect( add_query_arg( 'lettera', 'errore', wp_get_referer() ? wp_get_referer() : home_url( '/' ) ) );
+		exit;
+	};
+
+	if ( ! isset( $_POST['quaderno_lettera_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['quaderno_lettera_nonce'] ) ), 'quaderno_lettera' ) ) {
+		$fail( __( 'La pagina è scaduta: ricaricala e riprova.', 'quaderno' ) );
+	}
+	// Campo trappola per i programmi automatici: le persone non lo vedono.
+	if ( ! empty( $_POST['sito_web'] ) ) {
+		if ( $ajax ) {
+			wp_send_json_success();
+		}
+		exit;
+	}
+
+	$nome      = isset( $_POST['nome'] ) ? sanitize_text_field( wp_unslash( $_POST['nome'] ) ) : '';
+	$email     = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$messaggio = isset( $_POST['messaggio'] ) ? sanitize_textarea_field( wp_unslash( $_POST['messaggio'] ) ) : '';
+
+	if ( '' === trim( $messaggio ) || mb_strlen( $messaggio ) < 5 ) {
+		$fail( __( 'Il foglio è ancora bianco.', 'quaderno' ) );
+	}
+	if ( ! is_email( $email ) ) {
+		$fail( __( 'Serve un indirizzo email a cui risponderti.', 'quaderno' ) );
+	}
+
+	// Una lettera al minuto per indirizzo IP.
+	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$key = 'quaderno_lettera_' . md5( $ip );
+	if ( get_transient( $key ) ) {
+		$fail( __( 'Hai appena spedito una lettera: aspetta un minuto.', 'quaderno' ) );
+	}
+	set_transient( $key, 1, MINUTE_IN_SECONDS );
+
+	$to      = get_option( 'admin_email' );
+	$subject = sprintf( /* translators: %s: nome */ __( 'Una lettera dal sito, da %s', 'quaderno' ), $nome ? $nome : $email );
+	$body    = __( 'Caro Salvatore,', 'quaderno' ) . "\n\n" . $messaggio . "\n\n— " . ( $nome ? $nome : '' ) . "\n" . $email . "\n";
+	$headers = array( 'Reply-To: ' . ( $nome ? str_replace( array( "\r", "\n", '<', '>', ',' ), '', $nome ) . ' ' : '' ) . '<' . $email . '>' );
+	$sent    = wp_mail( $to, $subject, $body, $headers );
+
+	if ( ! $sent ) {
+		$fail( __( 'La posta non è partita. Riprova tra poco, oppure scrivimi direttamente.', 'quaderno' ) );
+	}
+	if ( $ajax ) {
+		wp_send_json_success();
+	}
+	wp_safe_redirect( add_query_arg( 'lettera', 'spedita', wp_get_referer() ? wp_get_referer() : home_url( '/' ) ) . '#macchina' );
+	exit;
+}
+add_action( 'admin_post_quaderno_lettera', 'quaderno_lettera_handle' );
+add_action( 'admin_post_nopriv_quaderno_lettera', 'quaderno_lettera_handle' );
+add_action( 'wp_ajax_quaderno_lettera', 'quaderno_lettera_handle' );
+add_action( 'wp_ajax_nopriv_quaderno_lettera', 'quaderno_lettera_handle' );
+
+/**
+ * La macchina da scrivere della pagina Scrivimi.
+ */
+function quaderno_typewriter() {
+	$state = isset( $_GET['lettera'] ) ? sanitize_key( wp_unslash( $_GET['lettera'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$rows  = array( 10, 9, 8 );
+	?>
+	<section id="macchina" class="tw<?php echo 'spedita' === $state ? ' is-sent' : ''; ?>" aria-labelledby="tw-title">
+		<h2 id="tw-title" class="screen-reader-text"><?php esc_html_e( 'Scrivimi una lettera', 'quaderno' ); ?></h2>
+		<form class="tw__paper" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+			<input type="hidden" name="action" value="quaderno_lettera">
+			<?php wp_nonce_field( 'quaderno_lettera', 'quaderno_lettera_nonce' ); ?>
+			<p class="tw__hello" aria-hidden="true"><?php esc_html_e( 'Caro Salvatore,', 'quaderno' ); ?></p>
+			<label class="screen-reader-text" for="tw-msg"><?php esc_html_e( 'La tua lettera', 'quaderno' ); ?></label>
+			<textarea id="tw-msg" name="messaggio" rows="6" required placeholder="<?php esc_attr_e( 'scrivi qui…', 'quaderno' ); ?>"></textarea>
+			<div class="tw__sign">
+				<label><span><?php esc_html_e( 'Firma', 'quaderno' ); ?></span><input type="text" name="nome" autocomplete="name"></label>
+				<label><span><?php esc_html_e( 'Rispondimi a', 'quaderno' ); ?></span><input type="email" name="email" autocomplete="email" required></label>
+			</div>
+			<div class="tw__trap" aria-hidden="true"><label><?php esc_html_e( 'Sito web', 'quaderno' ); ?><input type="text" name="sito_web" tabindex="-1" autocomplete="off"></label></div>
+			<p class="tw__status" role="status" aria-live="polite"><?php echo 'errore' === $state ? esc_html__( 'Qualcosa non è andato: riprova.', 'quaderno' ) : ''; ?></p>
+			<button class="tw__send" type="submit"><?php esc_html_e( 'Spedisci', 'quaderno' ); ?></button>
+		</form>
+		<div class="tw__sent" aria-live="polite">
+			<p class="tw__sent-title"><?php esc_html_e( 'Lettera spedita.', 'quaderno' ); ?></p>
+			<p><?php esc_html_e( 'Ti rispondo appena posso, di solito con calma.', 'quaderno' ); ?></p>
+		</div>
+		<svg class="tw__machine" viewBox="0 0 600 250" aria-hidden="true" focusable="false">
+			<rect class="tw__roll" x="70" y="6" width="460" height="26" rx="13"></rect>
+			<circle class="tw__knob" cx="56" cy="19" r="12"></circle><circle class="tw__knob" cx="544" cy="19" r="12"></circle>
+			<path class="tw__lever" d="M556 19 h26 v-14"></path>
+			<path class="tw__body" d="M40 44 h520 l34 190 a12 12 0 0 1 -12 14 H18 a12 12 0 0 1 -12 -14 Z"></path>
+			<rect class="tw__plate" x="250" y="58" width="100" height="18" rx="3"></rect>
+			<?php
+			$y = 104;
+			foreach ( $rows as $r => $count ) {
+				$x0 = 300 - ( $count - 1 ) * 25;
+				for ( $k = 0; $k < $count; $k++ ) {
+					printf( '<circle class="tw-key" cx="%d" cy="%d" r="15"></circle>', (int) ( $x0 + $k * 50 + ( $r * 8 ) ), (int) $y );
+				}
+				$y += 40;
+			}
+			?>
+			<rect class="tw-key tw-space" x="180" y="214" width="240" height="20" rx="10"></rect>
+		</svg>
+	</section>
+	<?php
+}

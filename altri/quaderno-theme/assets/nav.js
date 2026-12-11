@@ -84,6 +84,50 @@
 		}
 	}
 
+	// Scrivimi: la macchina da scrivere
+	var tw = document.querySelector('.tw');
+	if (tw) {
+		var paper = tw.querySelector('.tw__paper');
+		var keys = tw.querySelectorAll('.tw-key');
+		var col = 0;
+		var press = function (ev) {
+			if (!keys.length) { return; }
+			var k = (ev && ev.key === ' ') ? tw.querySelector('.tw-space') : keys[Math.floor(Math.random() * (keys.length - 1))];
+			if (!k) { return; }
+			k.classList.add('down');
+			setTimeout(function () { k.classList.remove('down'); }, 110);
+			if (still) { return; }
+			if (ev && ev.key === 'Enter') { col = 0; } else if (ev && ev.key && ev.key.length === 1) { col = (col + 1) % 46; }
+			paper.style.transform = 'translateX(' + (-col * 0.6).toFixed(1) + 'px)';
+		};
+		tw.querySelectorAll('textarea, input[type=text], input[type=email]').forEach(function (f) {
+			f.addEventListener('keydown', press);
+		});
+		paper.addEventListener('submit', function (ev) {
+			if (!window.fetch || !window.FormData) { return; }
+			ev.preventDefault();
+			var status = tw.querySelector('.tw__status');
+			status.textContent = '';
+			tw.classList.add('is-sending');
+			paper.style.transform = '';
+			fetch(paper.getAttribute('data-ajax'), { method: 'POST', body: new FormData(paper), credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (j) {
+					tw.classList.remove('is-sending');
+					if (j && j.success) {
+						tw.classList.add('is-sent');
+						paper.reset();
+					} else {
+						status.textContent = (j && j.data && j.data.message) ? j.data.message : 'Qualcosa non è andato: riprova.';
+					}
+				})
+				.catch(function () {
+					tw.classList.remove('is-sending');
+					status.textContent = 'La posta non è partita. Riprova tra poco.';
+				});
+		});
+	}
+
 	// Barra di lettura negli articoli
 	var bar = document.querySelector('.read-bar span');
 	var body = document.querySelector('.entry-content');

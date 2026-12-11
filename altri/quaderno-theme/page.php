@@ -29,6 +29,8 @@ get_header();
 			</figure>
 		<?php endif; ?>
 
+		<?php if ( 'scrivimi' === get_post_field( 'post_name' ) ) { quaderno_typewriter(); } ?>
+
 		<?php $quaderno_galleries = ( 'fotografie' === get_post_field( 'post_name' ) ) ? quaderno_photo_galleries() : array(); ?>
 		<?php if ( $quaderno_galleries ) : ?>
 			<div class="piles">
