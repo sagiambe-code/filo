@@ -691,3 +691,5 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
   .tw textarea{font-size:17px;min-height:170px}
 }
 @media (prefers-reduced-motion:reduce){.tw__paper,.tw-key{transition:none}.tw.is-sent .tw__sent{animation:none}}
+.pg-scrivimi .page-single > .photo-frame{display:none}
+.tw{clear:both}
