@@ -25,7 +25,6 @@
 	<div class="wrap">
 		<div class="site-header__inner">
 			<div class="site-brand etichetta">
-				<span class="etichetta__campo" aria-hidden="true"><?php esc_html_e( 'Quaderno di', 'quaderno' ); ?></span>
 				<?php if ( is_front_page() ) : ?>
 					<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></h1>
 				<?php else : ?>
