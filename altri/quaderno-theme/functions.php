@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.0.0' );
+define( 'QUADERNO_VERSION', '3.1.0' );
 
 /**
  * Supporti del tema.
@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', 'quaderno_content_width', 0 );
 function quaderno_assets() {
 	wp_enqueue_style(
 		'quaderno-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap',
 		array(),
 		null
 	);
@@ -343,3 +343,127 @@ function quaderno_customize_register( $wp_customize ) {
 	}
 }
 add_action( 'customize_register', 'quaderno_customize_register' );
+
+
+/**
+ * Elenco degli scritti raggruppati per mese: il mese a sinistra, fermo
+ * mentre scorrono i suoi scritti. Usa il loop principale.
+ */
+function quaderno_month_loop() {
+	$current = '';
+	while ( have_posts() ) {
+		the_post();
+		$month = quaderno_month_key();
+		if ( $month !== $current ) {
+			if ( '' !== $current ) {
+				echo '</div></section>';
+			}
+			$current = $month;
+			$label   = quaderno_month_label();
+			$parts   = explode( ' ', $label, 2 );
+			echo '<section class="month reveal"><h2 class="month__label"><span>' . esc_html( $parts[0] ) . '</span> <span class="month__year">' . esc_html( isset( $parts[1] ) ? $parts[1] : '' ) . '</span></h2><div class="month__items">';
+		}
+		get_template_part( 'template-parts/content', 'list' );
+	}
+	if ( '' !== $current ) {
+		echo '</div></section>';
+	}
+}
+
+/**
+ * Una frase dal quaderno: presa a caso da uno scritto.
+ * Se nello scritto c'è una frase evidenziata (<mark>), usa quella.
+ *
+ * @return array|null { text, id }
+ */
+function quaderno_random_line() {
+	$skip  = array();
+	foreach ( array( get_theme_mod( 'quaderno_books_category', 'libri' ), get_theme_mod( 'quaderno_newsletter_category', 'telegrammi' ) ) as $slug ) {
+		$term = get_category_by_slug( $slug );
+		if ( $term ) {
+			$skip[] = $term->term_id;
+		}
+	}
+	$posts = get_posts(
+		array(
+			'numberposts'      => 6,
+			'orderby'          => 'rand',
+			'post_status'      => 'publish',
+			'category__not_in' => $skip,
+			'no_found_rows'    => true,
+		)
+	);
+	foreach ( $posts as $post ) {
+		$content = (string) $post->post_content;
+		if ( preg_match( '/<mark[^>]*>(.*?)<\/mark>/is', $content, $m ) ) {
+			$text = trim( wp_strip_all_tags( $m[1] ) );
+			if ( mb_strlen( $text ) > 20 ) {
+				return array( 'text' => $text, 'id' => $post->ID );
+			}
+		}
+		$plain     = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $content ) ) ) );
+		$sentences = preg_split( '/(?<=[.!?…])\s+/u', $plain );
+		$good      = array();
+		foreach ( array_slice( (array) $sentences, 0, 14 ) as $sentence ) {
+			$len = mb_strlen( $sentence );
+			if ( $len >= 50 && $len <= 170 ) {
+				$good[] = $sentence;
+			}
+		}
+		if ( $good ) {
+			return array( 'text' => $good[ array_rand( $good ) ], 'id' => $post->ID );
+		}
+	}
+	return null;
+}
+
+/**
+ * Due scritti da leggere dopo: stessa categoria, altrimenti i più recenti.
+ *
+ * @param int $post_id Scritto attuale.
+ * @return WP_Post[]
+ */
+function quaderno_related( $post_id ) {
+	$cats = wp_get_post_categories( $post_id );
+	$args = array(
+		'numberposts'  => 2,
+		'post__not_in' => array( $post_id ),
+		'post_status'  => 'publish',
+	);
+	$found = $cats ? get_posts( array_merge( $args, array( 'category__in' => $cats, 'orderby' => 'rand' ) ) ) : array();
+	if ( count( $found ) < 2 ) {
+		$ids   = wp_list_pluck( $found, 'ID' );
+		$more  = get_posts( array_merge( $args, array( 'post__not_in' => array_merge( array( $post_id ), $ids ), 'numberposts' => 2 - count( $found ) ) ) );
+		$found = array_merge( $found, $more );
+	}
+	return $found;
+}
+
+
+/**
+ * Categorie come linguette, per filtrare gli scritti.
+ */
+function quaderno_cat_tabs() {
+$quaderno_cats = get_categories(
+	array(
+		'orderby'    => 'count',
+		'order'      => 'DESC',
+		'number'     => 7,
+		'hide_empty' => true,
+		'exclude'    => array( (int) get_option( 'default_category' ) ),
+	)
+);
+if ( ! $quaderno_cats ) {
+	return;
+}
+$quaderno_blog = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
+$quaderno_now  = is_category() ? get_queried_object_id() : 0;
+?>
+<nav class="cat-tabs" aria-label="<?php esc_attr_e( 'Categorie', 'quaderno' ); ?>">
+	<a class="meta<?php echo $quaderno_now ? '' : ' is-on'; ?>" href="<?php echo esc_url( $quaderno_blog ); ?>"><?php esc_html_e( 'Tutti', 'quaderno' ); ?></a>
+	<?php foreach ( $quaderno_cats as $quaderno_c ) : ?>
+		<a class="meta<?php echo $quaderno_now === $quaderno_c->term_id ? ' is-on' : ''; ?>" href="<?php echo esc_url( get_category_link( $quaderno_c ) ); ?>"><?php echo esc_html( $quaderno_c->name ); ?></a>
+	<?php endforeach; ?>
+</nav>
+	<?php
+}
