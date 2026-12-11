@@ -143,8 +143,9 @@
 			var gy = t.top - b.top - 12;
 			var mr = Math.min(W - 20, m.right - b.left + 24);
 			var wx = w.right - b.left - 4, wy = w.bottom - b.top + 2;
-			var d = 'M 0 ' + (hy + 6) +
-				' C ' + (m.left - b.left + 40) + ' ' + (hy - 4) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4) +
+			var ml = Math.max(0, m.left - b.left - 46);
+			var d = 'M ' + ml + ' ' + (gy + 2) +
+				' C ' + (ml + 30) + ' ' + (hy + 10) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4) +
 				' C ' + (mr + 30) + ' ' + (gy + 10) + ', ' + (wx + 40) + ' ' + (gy - 6) + ', ' + wx + ' ' + wy +
 				' c -6 6, -16 5, -16 -3 c 0 -8, 12 -10, 16 -3 c 3 6, -2 11, -8 10' +
 				' C ' + (wx + 10) + ' ' + (gy + 2) + ', ' + (W * 0.55) + ' ' + (gy - 10) + ', ' + W + ' ' + (gy + 2);
