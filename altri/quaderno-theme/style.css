@@ -503,7 +503,10 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
 /* Articolo */
 .read-bar{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;pointer-events:none}
 .read-bar span{display:block;height:100%;background:var(--hl);transform-origin:0 50%;transform:scaleX(0)}
-.entry-content > p:first-child::first-letter{float:left;font:400 4.1em/.82 var(--disp);margin:.06em .1em 0 0;color:var(--ink)}
+.entry-content > p:first-child::first-letter{float:left;font:400 3.55em/.78 var(--disp);margin:.08em .09em 0 -.02em;color:var(--ink)}
+@supports (initial-letter:3) or (-webkit-initial-letter:3){
+  .entry-content > p:first-child::first-letter{float:none;font-size:1em;line-height:1;margin:0 .12em 0 0;-webkit-initial-letter:3;initial-letter:3}
+}
 .entry-content mark{background-color:transparent!important;color:inherit!important;
   background-image:linear-gradient(100deg,transparent 0,var(--hl) .3em,var(--hl) calc(100% - .3em),transparent 100%);
   background-repeat:no-repeat;background-size:100% 60%;background-position:0 80%;padding:0 .06em;
@@ -527,7 +530,7 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
   .month__year{margin-top:0}
   .post-item__title{font-size:26px}
   .entry-content{font-size:19px}
-  .entry-content > p:first-child::first-letter{font-size:3.6em}
+
 }
 @media (prefers-reduced-motion:reduce){
   .reveal,.post-item,.peek,.entry-content mark{transition:none}
@@ -537,3 +540,18 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
 
 .admin-bar .read-bar{top:32px}
 @media (max-width:782px){.admin-bar .read-bar{top:46px}}
+
+/* Articolo a una colonna centrata */
+.article{display:block;max-width:760px;margin:0 auto;padding:44px 40px 110px}
+.article__back{display:inline-block;padding:10px 0;margin-bottom:22px;color:var(--ink-2)}
+.article__back:hover{color:var(--ink)}
+.article__title{max-width:none;font-size:clamp(40px,6vw,64px);line-height:1.05}
+.article__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:20px 0 0;padding-bottom:22px;border-bottom:1px solid var(--ink);color:var(--ink-2)}
+.article__meta .tag{height:24px}
+.article .entry-content{max-width:none;margin-top:32px}
+.article__main > .photo-frame{max-width:none;margin:32px 0 0}
+.article .entry-footer,.article .also,.article .comments-area{max-width:none}
+@media (max-width:680px){
+  .article{padding:28px 16px 80px}
+  .article__back{margin-bottom:14px}
+}

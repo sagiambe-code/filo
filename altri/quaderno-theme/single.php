@@ -14,47 +14,31 @@ $quaderno_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option(
 
 	<div class="read-bar" aria-hidden="true"><span></span></div>
 
-	<article id="post-<?php the_ID(); ?>" <?php post_class( 'wrap wrap--reading article' ); ?>>
+	<article id="post-<?php the_ID(); ?>" <?php post_class( 'article' ); ?>>
 
-		<aside class="article__aside">
-			<div><a class="article__back" href="<?php echo esc_url( $quaderno_blog_url ); ?>"><?php esc_html_e( '← Tutti gli scritti', 'quaderno' ); ?></a></div>
-			<div>
-				<div class="meta"><?php esc_html_e( 'Data', 'quaderno' ); ?></div>
-				<div class="value"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></div>
-			</div>
-			<?php
-			$quaderno_cats = get_the_category();
-			$quaderno_tags = get_the_tags();
-			if ( $quaderno_cats || $quaderno_tags ) :
-				?>
-				<div>
-					<div class="meta"><?php esc_html_e( 'Archiviato in', 'quaderno' ); ?></div>
-					<div class="terms">
-						<?php foreach ( (array) $quaderno_cats as $quaderno_k => $quaderno_cat ) : ?>
-							<a class="tag<?php echo 0 === $quaderno_k ? ' tag--on' : ''; ?>" href="<?php echo esc_url( get_category_link( $quaderno_cat ) ); ?>"><?php echo esc_html( $quaderno_cat->name ); ?></a>
-						<?php endforeach; ?>
-						<?php if ( $quaderno_tags ) : ?>
-							<?php foreach ( $quaderno_tags as $quaderno_tag ) : ?>
-								<a class="tag" href="<?php echo esc_url( get_tag_link( $quaderno_tag ) ); ?>"><?php echo esc_html( $quaderno_tag->name ); ?></a>
-							<?php endforeach; ?>
-						<?php endif; ?>
-					</div>
-				</div>
-			<?php endif; ?>
-			<div>
-				<div class="meta"><?php esc_html_e( 'Lettura', 'quaderno' ); ?></div>
-				<div class="value">
+		<div class="article__main">
+			<a class="article__back meta" href="<?php echo esc_url( $quaderno_blog_url ); ?>"><?php esc_html_e( '← Tutti gli scritti', 'quaderno' ); ?></a>
+
+			<h1 class="article__title"><?php the_title(); ?></h1>
+
+			<p class="article__meta meta">
+				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time>
+				<?php
+				$quaderno_cats = get_the_category();
+				foreach ( (array) $quaderno_cats as $quaderno_k => $quaderno_cat ) :
+					?>
+					<span aria-hidden="true">·</span>
+					<a class="<?php echo 0 === $quaderno_k ? 'tag tag--on' : 'tag'; ?>" href="<?php echo esc_url( get_category_link( $quaderno_cat ) ); ?>"><?php echo esc_html( $quaderno_cat->name ); ?></a>
+				<?php endforeach; ?>
+				<span aria-hidden="true">·</span>
+				<span>
 					<?php
 					$quaderno_min = quaderno_reading_time();
 					/* translators: %d: minuti */
 					echo esc_html( sprintf( _n( '%d minuto', '%d minuti', $quaderno_min, 'quaderno' ), $quaderno_min ) );
 					?>
-				</div>
-			</div>
-		</aside>
-
-		<div class="article__main">
-			<h1 class="article__title"><?php the_title(); ?></h1>
+				</span>
+			</p>
 
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="photo-frame photo-frame--tilt-a">
