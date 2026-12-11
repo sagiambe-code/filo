@@ -25,6 +25,7 @@
 	<div class="wrap">
 		<div class="site-header__inner">
 			<div class="site-brand etichetta">
+				<span class="etichetta__campo" aria-hidden="true"><?php esc_html_e( 'Quaderno di', 'quaderno' ); ?></span>
 				<?php if ( is_front_page() ) : ?>
 					<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a></h1>
 				<?php else : ?>
@@ -33,7 +34,7 @@
 
 				<?php $quaderno_description = get_bloginfo( 'description', 'display' ); ?>
 				<?php if ( $quaderno_description ) : ?>
-					<span class="site-tagline"><span class="etichetta__campo"><?php esc_html_e( 'Materia', 'quaderno' ); ?></span> <span class="etichetta__riga"><span class="etichetta__scritto"><?php echo esc_html( $quaderno_description ); ?></span></span></span>
+					<span class="site-tagline"><span class="etichetta__scritto"><?php echo esc_html( $quaderno_description ); ?></span></span>
 				<?php endif; ?>
 			</div>
 
