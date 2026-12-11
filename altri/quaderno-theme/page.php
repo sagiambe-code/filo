@@ -55,6 +55,8 @@ get_header();
 					</a>
 				<?php endforeach; ?>
 			</div>
+		<?php elseif ( 'libri-consigliati' === get_post_field( 'post_name' ) && quaderno_libreria( get_the_ID() ) ) : ?>
+			<?php // La libreria di casa è già disegnata. ?>
 		<?php else : ?>
 			<div class="entry-content"><?php the_content(); ?></div>
 		<?php endif; ?>

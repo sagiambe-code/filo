@@ -175,6 +175,40 @@
 		} else { band.classList.add('is-on', 'lit'); }
 	}
 
+	// Libreria: tocca un libro, esce dallo scaffale e compare la sua scheda
+	var lib = document.querySelector('.libreria');
+	if (lib) {
+		var card = lib.querySelector('.scheda');
+		var cur = null;
+		var put = function () { if (cur) { cur.classList.remove('is-out'); cur.setAttribute('aria-expanded', 'false'); } cur = null; card.hidden = true; };
+		lib.querySelectorAll('.libro').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+		lib.addEventListener('click', function (e) {
+			var b = e.target.closest('.libro');
+			if (!b) { return; }
+			if (b === cur) { put(); return; }
+			put();
+			cur = b; b.classList.add('is-out'); b.setAttribute('aria-expanded', 'true');
+			var d = b.dataset, r = parseInt(d.rating, 10) || 0, m = d.month || '';
+			var when = b.classList.contains('libro--ora') ? 'Sul comodino, lo sto leggendo' :
+				b.closest('.pila') ? 'In pila, da leggere' :
+				m ? 'Letto ' + (/^[aeiou]/.test(m) ? 'ad ' : 'a ') + m : 'Letto';
+			card.querySelector('.scheda__quando').textContent = when;
+			card.querySelector('.scheda__titolo').textContent = d.title;
+			card.querySelector('.scheda__autore').textContent = d.author;
+			var voto = card.querySelector('.scheda__voto');
+			voto.hidden = !r;
+			var t = card.querySelector('.scheda__tacche'); t.innerHTML = '';
+			for (var i = 1; i <= 10; i++) { var k = document.createElement('i'); if (i <= r) { k.className = 'on'; } t.appendChild(k); }
+			card.querySelector('.scheda__num').textContent = r + '/10';
+			var a = card.querySelector('.scheda__link');
+			if (d.url) { a.href = d.url; a.hidden = false; } else { a.hidden = true; }
+			card.hidden = false;
+		});
+		card.querySelector('.scheda__chiudi').addEventListener('click', function () { var b = cur; put(); if (b) { b.focus(); } });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) { var b = cur; put(); b.focus(); } });
+		document.addEventListener('click', function (e) { if (cur && !e.target.closest('.libro, .scheda')) { put(); } });
+	}
+
 	// Barra di lettura negli articoli
 	var bar = document.querySelector('.read-bar span');
 	var body = document.querySelector('.entry-content');

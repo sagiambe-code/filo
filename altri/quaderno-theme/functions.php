@@ -622,3 +622,183 @@ function quaderno_typewriter() {
 	</section>
 	<?php
 }
+
+/**
+ * La libreria di casa (pagina «libri-consigliati»).
+ *
+ * Il contenuto si scrive nell'editor come sempre: un paragrafo d'introduzione,
+ * poi titoli e liste. Il titolo della sezione decide lo scaffale:
+ * «Sto leggendo» → sul comodino, «Da leggere» → la pila, ogni altro titolo → lo scaffale.
+ * Ogni riga della lista: «Titolo, di Autore · 8/10 · settembre» (voto e mese facoltativi;
+ * vanno bene anche le stelle ★☆, ognuna vale 2). Se la riga ha un link, il libro lo porta con sé.
+ *
+ * @param int $post_id Pagina.
+ * @return bool True se la libreria è stata disegnata.
+ */
+function quaderno_libreria( $post_id ) {
+	$blocks  = parse_blocks( get_post_field( 'post_content', $post_id ) );
+	$intro   = '';
+	$section = '';
+	$label   = array();
+	$books   = array( 'reading' => array(), 'read' => array(), 'tbr' => array() );
+	$months  = array( 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre' );
+
+	foreach ( $blocks as $block ) {
+		$name = $block['blockName'];
+		$html = trim( render_block( $block ) );
+		if ( 'core/heading' === $name ) {
+			$text = trim( wp_strip_all_tags( $html ), " :\t\n" );
+			$low  = mb_strtolower( $text );
+			if ( false !== strpos( $low, 'leggendo' ) ) {
+				$section = 'reading';
+			} elseif ( false !== strpos( $low, 'da leggere' ) ) {
+				$section = 'tbr';
+			} else {
+				$section = 'read';
+			}
+			$label[ $section ] = $text;
+		} elseif ( 'core/list' === $name && $section ) {
+			if ( ! preg_match_all( '#<li[^>]*>(.*?)</li>#s', $html, $items ) ) {
+				continue;
+			}
+			foreach ( $items[1] as $li ) {
+				$url  = preg_match( '#href="([^"]+)"#', $li, $u ) ? html_entity_decode( $u[1] ) : '';
+				$text = trim( html_entity_decode( wp_strip_all_tags( $li ), ENT_QUOTES, 'UTF-8' ) );
+				if ( '' === $text ) {
+					continue;
+				}
+				$rating = 0;
+				if ( preg_match( '#(\d{1,2})\s*/\s*10#', $text, $r ) ) {
+					$rating = min( 10, (int) $r[1] );
+				} elseif ( preg_match_all( '#[★☆]#u', $text, $s ) ) {
+					$rating = count( $s[0] ) * 2;
+				}
+				$month = '';
+				foreach ( $months as $m ) {
+					if ( preg_match( '#\b' . $m . '\b#iu', $text ) ) {
+						$month = $m;
+					}
+				}
+				$main   = trim( preg_split( '#\s+[·—–|-]\s+|\s*[★☆]#u', $text )[0], " ,\t" );
+				$parts  = preg_split( '#,\s+di\s+#u', $main );
+				$title  = trim( $parts[0] );
+				$author = isset( $parts[1] ) ? trim( $parts[1] ) : '';
+				$books[ $section ][] = compact( 'title', 'author', 'rating', 'month', 'url' );
+			}
+		} elseif ( ! $section && 'core/paragraph' === $name && '' !== $html ) {
+			$intro .= $html;
+		}
+	}
+
+	if ( ! $books['read'] && ! $books['reading'] && ! $books['tbr'] ) {
+		return false;
+	}
+
+	$palette = array(
+		array( '#1F2A44', '#F3EEDF' ), array( '#E9E2D0', '#1F1F1F' ), array( '#B5523B', '#FBF3EA' ),
+		array( '#7C8C6E', '#FAF8F0' ), array( '#C9A227', '#1F1F1F' ), array( '#3D3D3D', '#F1EEE6' ),
+		array( '#D8CFC0', '#2A2A2A' ), array( '#5B6F86', '#F5F2EA' ), array( '#8A5A44', '#F7EFE6' ),
+	);
+	$tone = function ( $title ) use ( $palette ) {
+		return $palette[ abs( crc32( $title ) ) % count( $palette ) ];
+	};
+	$data = function ( $b ) {
+		return sprintf(
+			' data-title="%s" data-author="%s" data-rating="%d" data-month="%s" data-url="%s"',
+			esc_attr( $b['title'] ),
+			esc_attr( $b['author'] ),
+			(int) $b['rating'],
+			esc_attr( $b['month'] ),
+			esc_url( $b['url'] )
+		);
+	};
+
+	$read  = $books['read'];
+	$rated = array_filter( wp_list_pluck( $read, 'rating' ) );
+	$avg   = $rated ? array_sum( $rated ) / count( $rated ) : 0;
+	$top   = null;
+	foreach ( $read as $b ) {
+		if ( ! $top || $b['rating'] > $top['rating'] ) {
+			$top = $b;
+		}
+	}
+	?>
+	<div class="libreria">
+		<?php if ( $intro ) : ?>
+			<div class="libreria__intro"><?php echo wp_kses_post( $intro ); ?></div>
+		<?php endif; ?>
+
+		<?php if ( $read ) : ?>
+			<p class="libreria__conti meta">
+				<?php
+				/* translators: %d: libri letti */
+				echo esc_html( sprintf( _n( '%d libro letto', '%d libri letti', count( $read ), 'quaderno' ), count( $read ) ) );
+				if ( $avg ) {
+					echo ' · ' . esc_html( sprintf( 'media %s/10', number_format_i18n( $avg, 1 ) ) );
+				}
+				?>
+			</p>
+		<?php endif; ?>
+
+		<?php if ( $books['reading'] || $books['tbr'] ) : ?>
+			<div class="comodino reveal">
+				<?php if ( $books['reading'] ) : ?>
+					<div class="comodino__ora">
+						<p class="meta comodino__label"><?php echo esc_html( isset( $label['reading'] ) ? $label['reading'] : __( 'Sto leggendo', 'quaderno' ) ); ?></p>
+						<?php foreach ( $books['reading'] as $b ) : $c = $tone( $b['title'] ); ?>
+							<button type="button" class="libro libro--steso libro--ora" style="--c:<?php echo esc_attr( $c[0] ); ?>;--t:<?php echo esc_attr( $c[1] ); ?>"<?php echo $data( $b ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+								<span class="libro__titolo"><?php echo esc_html( $b['title'] ); ?></span>
+								<span class="libro__autore"><?php echo esc_html( $b['author'] ); ?></span>
+								<span class="libro__nastro" aria-hidden="true"></span>
+							</button>
+						<?php endforeach; ?>
+						<span class="matita" aria-hidden="true"></span>
+					</div>
+				<?php endif; ?>
+				<?php if ( $books['tbr'] ) : ?>
+					<div class="comodino__pila">
+						<p class="meta comodino__label"><?php echo esc_html( isset( $label['tbr'] ) ? $label['tbr'] : __( 'Da leggere', 'quaderno' ) ); ?> · <?php echo esc_html( count( $books['tbr'] ) ); ?></p>
+						<div class="pila">
+							<?php foreach ( array_reverse( $books['tbr'] ) as $i => $b ) : $c = $tone( $b['title'] ); ?>
+								<button type="button" class="libro libro--steso" style="--c:<?php echo esc_attr( $c[0] ); ?>;--t:<?php echo esc_attr( $c[1] ); ?>;--w:<?php echo esc_attr( 70 + ( abs( crc32( $b['author'] ) ) % 26 ) ); ?>%;--x:<?php echo esc_attr( ( abs( crc32( $b['title'] ) ) % 9 ) - 4 ); ?>px;--r:<?php echo esc_attr( ( ( abs( crc32( $b['title'] . 'r' ) ) % 5 ) - 2 ) * 0.4 ); ?>deg"<?php echo $data( $b ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+									<span class="libro__titolo"><?php echo esc_html( $b['title'] ); ?></span>
+									<span class="libro__autore"><?php echo esc_html( $b['author'] ); ?></span>
+								</button>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $read ) : ?>
+			<section class="scaffale-wrap" aria-labelledby="scaffale-titolo">
+				<h2 id="scaffale-titolo" class="meta scaffale__label"><?php echo esc_html( isset( $label['read'] ) ? $label['read'] : __( 'Letti', 'quaderno' ) ); ?></h2>
+				<div class="scaffale reveal">
+					<?php foreach ( $read as $i => $b ) : $c = $tone( $b['title'] ); $len = mb_strlen( $b['title'] ); ?>
+						<div class="posto" style="--i:<?php echo (int) $i; ?>">
+							<button type="button" class="libro libro--dorso<?php echo ( $top && $b === $top && $b['rating'] >= 9 ) ? ' libro--top' : ''; ?>" style="--c:<?php echo esc_attr( $c[0] ); ?>;--t:<?php echo esc_attr( $c[1] ); ?>;--h:<?php echo (int) ( 180 + ( $b['rating'] ? $b['rating'] : 6 ) * 10 ); ?>px;--w:<?php echo (int) min( 72, 50 + $len * 0.5 ); ?>px"<?php echo $data( $b ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+								<span class="libro__titolo"><?php echo esc_html( $b['title'] ); ?></span>
+								<span class="libro__autore"><?php $quaderno_nomi = preg_split( '/\s+/u', $b['author'] ); echo esc_html( end( $quaderno_nomi ) ); ?></span>
+							</button>
+							<span class="posto__mese meta" aria-hidden="true"><?php echo esc_html( $b['month'] ? mb_substr( $b['month'], 0, 3 ) : '' ); ?></span>
+						</div>
+					<?php endforeach; ?>
+					<div class="posto posto--fine" aria-hidden="true"><span class="fermalibri"></span></div>
+				</div>
+				<p class="scaffale__nota"><?php esc_html_e( 'Più è alto il dorso, più mi è piaciuto. Tocca un libro per tirarlo fuori.', 'quaderno' ); ?></p>
+			</section>
+		<?php endif; ?>
+
+		<div class="scheda" aria-live="polite" hidden>
+			<button type="button" class="scheda__chiudi" aria-label="<?php esc_attr_e( 'Rimetti a posto', 'quaderno' ); ?>">×</button>
+			<p class="meta scheda__quando"></p>
+			<p class="scheda__titolo"></p>
+			<p class="scheda__autore"></p>
+			<p class="scheda__voto"><span class="scheda__tacche" aria-hidden="true"></span><span class="scheda__num"></span></p>
+			<a class="scheda__link link-mono" href="#" target="_blank" rel="noopener"><?php esc_html_e( 'Dove trovarlo →', 'quaderno' ); ?></a>
+		</div>
+	</div>
+	<?php
+	return true;
+}
