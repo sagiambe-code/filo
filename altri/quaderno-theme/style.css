@@ -839,7 +839,7 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 .scheda__link{display:inline-block;margin-top:16px;min-height:44px;line-height:44px}
 
 @media (max-width:760px){
-  .comodino{grid-template-columns:1fr;gap:44px;margin:40px 0 52px}
+  .comodino{grid-template-columns:minmax(0,1fr);gap:44px;margin:40px 0 52px}
   .scaffale{--row:320px;padding:0}
   .posto--fine{display:none}
   .libro--ora .libro__titolo{font-size:21px}
@@ -849,3 +849,28 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
   .js .scaffale.is-in .libro--dorso,.libro__nastro,.scheda{animation:none}
   .js .scaffale:not(.is-in) .libro--dorso{opacity:1}
 }
+
+/* ---------- La testata come l'etichetta di un quaderno ---------- */
+.site-header__inner{align-items:center}
+.etichetta{position:relative;display:inline-block;max-width:calc(100% - 8px);box-sizing:border-box;padding:12px 22px 13px;border:1px solid var(--ink);border-radius:9px;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink);margin:4px}
+.etichetta .site-title{font-size:30px}
+.etichetta .site-tagline{display:flex;align-items:baseline;gap:10px;margin:9px 0 0;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.etichetta__campo{flex:none;font:500 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.etichetta__riga{flex:1 1 auto;min-width:0;border-bottom:1px dotted var(--ink-3);padding:0 4px 2px}
+.etichetta__scritto{display:inline-block;font:400 17px/1.25 var(--body);color:var(--ink-2)}
+.js .etichetta__scritto{animation:etichetta-scrivi 1.4s steps(28,end) .4s backwards}
+@keyframes etichetta-scrivi{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (max-width:760px){
+  .etichetta{padding:10px 16px 11px;border-radius:8px}
+  .etichetta .site-title{font-size:25px}
+  .etichetta__scritto{font-size:16px}
+}
+@media (max-width:380px){
+  .etichetta{padding:9px 12px 10px}
+  .etichetta .site-title{font-size:22px}
+  .etichetta .site-tagline{gap:7px}
+  .etichetta__campo{letter-spacing:.1em}
+  .etichetta__scritto{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.js .etichetta__scritto{animation:none}}
