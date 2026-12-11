@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.1.0' );
+define( 'QUADERNO_VERSION', '3.2.0' );
 
 /**
  * Supporti del tema.
@@ -248,6 +248,9 @@ add_filter( 'excerpt_length', 'quaderno_excerpt_length' );
 function quaderno_body_classes( $classes ) {
 	if ( ! is_singular() ) {
 		$classes[] = 'is-list';
+	}
+	if ( is_page() ) {
+		$classes[] = 'pg-' . sanitize_html_class( get_post_field( 'post_name', get_queried_object_id() ) );
 	}
 	return $classes;
 }

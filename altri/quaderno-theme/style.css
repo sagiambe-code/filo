@@ -3,7 +3,7 @@ Theme Name: Quaderno
 Theme URI: https://www.salvatoregiambelluca.it/
 Author: Salvatore Giambelluca
 Description: Tema da pagina d'autore — parole e fotografie. Carta bianca, titoli in Libre Caslon Display, testo in Source Serif 4, etichette in maiuscoletto, un evidenziatore giallo e la versione scura con la lampadina.
-Version: 3.1.0
+Version: 3.2.0
 Requires at least: 6.0
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -555,3 +555,71 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
   .article{padding:28px 16px 80px}
   .article__back{margin-bottom:14px}
 }
+
+/* ==========================================================
+   3.2 — Le altre pagine: Chi sono, Libri, Fotografie, Telegrammi, Scrivimi
+   ========================================================== */
+/* Pagine: attacco più grande, titolo con la passata */
+.page-single{max-width:760px}
+.page-single .page-title{font-size:clamp(44px,7vw,76px);line-height:1.04}
+.page-single__head{border-bottom:1px solid var(--ink)}
+.page-single .entry-content > p:first-child,
+.page-single .entry-content > .wp-block-group:first-child p:first-of-type{font-size:1.18em;line-height:1.6;color:var(--ink)}
+
+/* Gallerie nelle pagine: un provino, con il numero del fotogramma */
+.page-single .wp-block-gallery{counter-reset:frame;gap:14px!important}
+.page-single .wp-block-gallery figure.wp-block-image{position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;counter-increment:frame}
+.page-single .wp-block-gallery figure.wp-block-image::after{content:counter(frame,decimal-leading-zero);position:absolute;left:8px;top:8px;font:500 12px var(--mono);letter-spacing:.12em;background:var(--paper);color:var(--ink);padding:3px 6px}
+@media (hover:hover){
+  .page-single .wp-block-gallery figure.wp-block-image:nth-child(odd):hover{transform:rotate(-1.4deg) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.14);z-index:2}
+  .page-single .wp-block-gallery figure.wp-block-image:nth-child(even):hover{transform:rotate(1.4deg) scale(1.03);box-shadow:0 14px 30px rgba(0,0,0,.14);z-index:2}
+}
+
+/* Libri: le copertine stanno in piedi come libri veri */
+.pg-libri .wp-block-columns .wp-block-gallery{counter-reset:none}
+.pg-libri .wp-block-columns .wp-block-gallery figure.wp-block-image::after{display:none}
+.pg-libri .wp-block-columns figure.wp-block-image{perspective:900px}
+.pg-libri .wp-block-columns figure.wp-block-image img{transform:rotateY(-14deg);transform-origin:0 50%;box-shadow:10px 10px 22px rgba(0,0,0,.18),inset 6px 0 8px -4px rgba(0,0,0,.35);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.pg-libri .wp-block-columns figure.wp-block-image:hover img{transform:rotateY(0) translateY(-6px);box-shadow:4px 18px 30px rgba(0,0,0,.16)}
+.pg-libri .wp-block-columns figure.wp-block-image:hover{transform:none;box-shadow:none}
+.pg-libri .wp-block-heading{font-family:var(--disp);font-weight:400}
+.pg-libri h1.wp-block-heading{font-size:clamp(34px,4vw,46px);margin:56px 0 18px;padding-top:14px;border-top:1px solid var(--ink)}
+.pg-libri hr,.page-single hr.wp-block-separator{border:0;border-top:1px solid var(--rule);margin:40px 0}
+
+/* Fotografie: quattro gallerie grandi, il nome sotto */
+.pg-fotografie .entry-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;max-width:none}
+.pg-fotografie .page-single{max-width:1040px}
+.pg-fotografie .entry-content > figure,.pg-fotografie .entry-content > .wp-block-image{margin:0!important;display:block!important}
+.pg-fotografie .entry-content img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.pg-fotografie .ph-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;font:400 26px var(--disp);color:var(--ink)}
+.pg-fotografie .ph-cap .meta{font-size:13px}
+@media (hover:hover){
+  .pg-fotografie .entry-content > *:nth-child(odd) a:hover img{transform:rotate(-1.2deg) scale(1.02);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+  .pg-fotografie .entry-content > *:nth-child(even) a:hover img{transform:rotate(1.2deg) scale(1.02);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+  .pg-fotografie a:hover .ph-cap .hover-hl{background-size:100% 55%}
+}
+
+/* Telegrammi: il titolo si batte a macchina, il modulo è un modulo da telegramma */
+.pg-telegrammi .page-single__head::before{content:"Telegramma · ogni sabato mattina stop";display:block;margin-bottom:14px;font:400 15px 'Courier New',Courier,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.typing::after{content:"";display:inline-block;width:.08em;height:.8em;margin-left:.06em;background:var(--ink);vertical-align:-.02em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.pg-telegrammi .mc4wp-form{border:1px solid var(--ink);padding:22px 24px 24px;margin:32px 0;background:var(--paper)}
+.pg-telegrammi .mc4wp-form p{margin:0 0 12px}
+.pg-telegrammi .mc4wp-form input[type=email]{font:400 17px 'Courier New',Courier,monospace;letter-spacing:.04em;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:12px 0}
+.pg-telegrammi .mc4wp-form input[type=submit]{font:600 15px 'Courier New',Courier,monospace;letter-spacing:.14em;margin-top:8px}
+
+/* Scrivimi: una lettera, con la fascia della posta aerea e il francobollo */
+.pg-scrivimi .page-single__head{position:relative;padding-top:26px}
+.pg-scrivimi .page-single__head::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,var(--hl) 0 14px,var(--paper) 14px 22px,var(--ink) 22px 36px,var(--paper) 36px 44px)}
+.pg-scrivimi .page-single__head::after{content:"Posta\A dalla Sicilia";white-space:pre;position:absolute;right:0;top:34px;width:96px;height:112px;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:10px 6px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:radial-gradient(circle at 50% 38%,var(--hl) 0 26px,transparent 27px),var(--paper);outline:1px solid var(--ink);outline-offset:-7px;border:6px dotted var(--rule);transform:rotate(4deg)}
+.pg-scrivimi .page-single__head .page-title{padding-right:120px}
+.pg-scrivimi .wp-block-button__link,.page-single .wp-block-button__link{background:var(--ink);color:var(--paper);border-radius:3px;font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:16px 24px;text-decoration:none!important}
+.page-single .wp-block-button__link:hover{background:var(--hl);color:var(--hl-ink)}
+
+@media (max-width:680px){
+  .pg-fotografie .entry-content{grid-template-columns:1fr;gap:28px}
+  .pg-scrivimi .page-single__head::after{width:76px;height:90px;font-size:10px;top:30px;background:radial-gradient(circle at 50% 36%,var(--hl) 0 18px,transparent 19px),var(--paper)}
+  .pg-scrivimi .page-single__head .page-title{padding-right:92px}
+  .pg-libri .wp-block-columns figure.wp-block-image img{transform:rotateY(-8deg)}
+}
+@media (prefers-reduced-motion:reduce){.typing::after{animation:none}}
