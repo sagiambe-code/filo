@@ -148,7 +148,17 @@
 				' C ' + (ml + 30) + ' ' + (hy + 10) + ', ' + (mr - 60) + ' ' + (hy + 8) + ', ' + mr + ' ' + (gy - 4) +
 				' C ' + (mr + 30) + ' ' + (gy + 10) + ', ' + (wx + 40) + ' ' + (gy - 6) + ', ' + wx + ' ' + wy +
 				' c -6 6, -16 5, -16 -3 c 0 -8, 12 -10, 16 -3 c 3 6, -2 11, -8 10' +
-				' C ' + (wx + 10) + ' ' + (gy + 2) + ', ' + (W * 0.55) + ' ' + (gy - 10) + ', ' + W + ' ' + (gy + 2);
+				'';
+			var bulb = band.querySelector('.filo-logo__bulb .sock');
+			var bb = bulb ? bulb.getBoundingClientRect() : null;
+			if (bb && bb.left - b.left > t.right - b.left + 20) {
+				var bx = bb.left - b.left + bb.width / 2, by = bb.bottom - b.top + 2;
+				var tr = t.right - b.left;
+				d += ' C ' + (wx + 30) + ' ' + (gy - 8) + ', ' + (tr - 40) + ' ' + (gy - 10) + ', ' + (tr + 24) + ' ' + (gy - 2) +
+					' C ' + (bx - 30) + ' ' + (gy + 8) + ', ' + (bx - 40) + ' ' + (by + 46) + ', ' + bx + ' ' + by;
+			} else {
+				d += ' C ' + (wx + 10) + ' ' + (gy + 2) + ', ' + (W * 0.55) + ' ' + (gy - 10) + ', ' + W + ' ' + (gy + 2);
+			}
 			path.setAttribute('d', d);
 		};
 		draw();
@@ -156,10 +166,10 @@
 		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(draw); }
 		if ('IntersectionObserver' in window) {
 			var bio = new IntersectionObserver(function (es) {
-				es.forEach(function (e) { if (e.isIntersecting) { band.classList.add('is-on'); bio.disconnect(); } });
+				es.forEach(function (e) { if (e.isIntersecting) { band.classList.add('is-on'); setTimeout(function () { band.classList.add('lit'); }, still ? 0 : 2300); bio.disconnect(); } });
 			}, { rootMargin: '0px 0px -25% 0px' });
 			bio.observe(band);
-		} else { band.classList.add('is-on'); }
+		} else { band.classList.add('is-on', 'lit'); }
 	}
 
 	// Barra di lettura negli articoli

@@ -730,3 +730,30 @@ a.keep-card:hover .keep-card__go{background:var(--hl);color:var(--hl-ink)}
 .mini-tw__roll{display:block;height:14px;border-radius:7px;background:var(--ink);margin:0 4%}
 a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.mini-tw__caret{animation:none}}
+
+/* Il logo di Filo, con la lampadina che si accende quando arriva il filo */
+.filo-band{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px 56px}
+.filo-band__body{min-width:0}
+.filo-logo{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);padding:10px 8px;justify-self:end}
+.filo-logo:hover,.filo-logo:focus{color:var(--ink)}
+.filo-logo__word{font:700 clamp(84px,10vw,148px)/1 'Inter Tight','Inter',system-ui,sans-serif;letter-spacing:-.055em;display:flex;align-items:baseline}
+.filo-logo__l{letter-spacing:-.005em}
+.filo-logo__bulb{display:inline-block;width:.24em;height:.74em;margin:0 .03em 0 .06em;overflow:visible;align-self:baseline}
+.filo-logo__bulb .glass{fill:#D9432B;opacity:.18;transition:opacity .2s ease}
+.filo-logo__bulb .shine{fill:none;stroke:var(--paper);stroke-width:1.8;stroke-linecap:round;opacity:0}
+.filo-logo__bulb .sock{fill:currentColor}
+.filo-logo__bulb .ring{fill:var(--paper)}
+.filo-logo__sub{color:var(--ink-2)}
+.filo-band.lit .filo-logo__bulb .glass{animation:filo-flick 1.1s forwards}
+.filo-band.lit .filo-logo__bulb .shine{opacity:1;transition:opacity .4s .9s}
+@keyframes filo-flick{
+  0%{opacity:.18}12%{opacity:.9}20%{opacity:.25}34%{opacity:1}44%{opacity:.4}
+  100%{opacity:1;filter:drop-shadow(0 0 .05em #E8573F) drop-shadow(0 0 .16em rgba(232,87,63,.6))}
+}
+.filo-logo:hover .filo-logo__bulb .glass{filter:drop-shadow(0 0 .08em #E8573F) drop-shadow(0 0 .24em rgba(232,87,63,.7))}
+@media (max-width:760px){
+  .filo-band{grid-template-columns:1fr}
+  .filo-logo{justify-self:start;align-items:flex-start;padding:0}
+  .filo-logo__word{font-size:96px}
+}
+@media (prefers-reduced-motion:reduce){.filo-logo__bulb .glass{opacity:1;animation:none}}

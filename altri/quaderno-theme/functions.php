@@ -52,7 +52,7 @@ add_action( 'after_setup_theme', 'quaderno_content_width', 0 );
 function quaderno_assets() {
 	wp_enqueue_style(
 		'quaderno-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap',
 		array(),
 		null
 	);

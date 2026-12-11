@@ -164,6 +164,20 @@ if ( ! $quaderno_photos && $quaderno_photos_page ) {
 		<?php wp_reset_postdata(); ?>
 	<?php endif; ?>
 
+	<section class="filo-band reveal" aria-labelledby="bottega">
+		<svg class="filo-band__thread" aria-hidden="true" focusable="false"><path pathLength="1"></path></svg>
+		<div class="filo-band__body">
+		<p class="meta filo-band__kicker"><?php esc_html_e( 'Nel frattempo', 'quaderno' ); ?></p>
+		<h2 id="bottega" class="filo-band__title"><?php esc_html_e( 'Ho aperto', 'quaderno' ); ?> <span class="hl filo-band__mark"><?php esc_html_e( 'una bottega.', 'quaderno' ); ?></span></h2>
+		<p class="filo-band__text"><?php esc_html_e( 'Si chiama', 'quaderno' ); ?> <span class="filo-band__word">Filo</span><?php esc_html_e( ', costruisce siti a mano per professionisti e piccole attività, con le parole giuste e la scheda Google in ordine. Anche questo l’ha fatto lei.', 'quaderno' ); ?></p>
+		<a class="filo-band__link link-mono" href="https://www.filobottega.it/"><?php esc_html_e( 'Entra in bottega →', 'quaderno' ); ?></a>
+		</div>
+		<a class="filo-logo" href="https://www.filobottega.it/" aria-label="Filo, bottega creativa">
+			<span class="filo-logo__word" aria-hidden="true">F<svg class="filo-logo__bulb" viewBox="0 0 24 74"><path class="glass" d="M12 0 C 20 0 24 7 24 15 C 24 23 19 28 17.5 33 L 17.5 38 L 6.5 38 L 6.5 33 C 5 28 0 23 0 15 C 0 7 4 0 12 0 Z"></path><path class="shine" d="M6 13 C 6 8.5 8 5.5 11 4.5"></path><rect class="sock" x="6.5" y="39.5" width="11" height="34.5"></rect><rect class="ring" x="6.5" y="44" width="11" height="1.6"></rect><rect class="ring" x="6.5" y="49" width="11" height="1.6"></rect><rect class="ring" x="6.5" y="54" width="11" height="1.6"></rect></svg><span class="filo-logo__l">l</span>o</span>
+			<span class="filo-logo__sub meta" aria-hidden="true"><?php esc_html_e( 'Bottega creativa', 'quaderno' ); ?></span>
+		</a>
+	</section>
+
 	<?php if ( $quaderno_photos ) : ?>
 		<section class="home-sec" aria-labelledby="foto">
 			<div class="home-sec__head">
@@ -187,13 +201,6 @@ if ( ! $quaderno_photos && $quaderno_photos_page ) {
 		</section>
 	<?php endif; ?>
 
-	<section class="filo-band reveal" aria-labelledby="bottega">
-		<svg class="filo-band__thread" aria-hidden="true" focusable="false"><path pathLength="1"></path></svg>
-		<p class="meta filo-band__kicker"><?php esc_html_e( 'Nel frattempo', 'quaderno' ); ?></p>
-		<h2 id="bottega" class="filo-band__title"><?php esc_html_e( 'Ho aperto', 'quaderno' ); ?> <span class="hl filo-band__mark"><?php esc_html_e( 'una bottega.', 'quaderno' ); ?></span></h2>
-		<p class="filo-band__text"><?php esc_html_e( 'Si chiama', 'quaderno' ); ?> <span class="filo-band__word">Filo</span><?php esc_html_e( ', costruisce siti a mano per professionisti e piccole attività, con le parole giuste e la scheda Google in ordine. Anche questo l’ha fatto lei.', 'quaderno' ); ?></p>
-		<a class="filo-band__link link-mono" href="https://www.filobottega.it/"><?php esc_html_e( 'Entra in bottega →', 'quaderno' ); ?></a>
-	</section>
 
 	<?php
 	$quaderno_tele_page = get_page_by_path( 'telegrammi' );
