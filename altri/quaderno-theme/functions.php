@@ -447,15 +447,19 @@ function quaderno_related( $post_id ) {
  * Categorie come linguette, per filtrare gli scritti.
  */
 function quaderno_cat_tabs() {
+// Telegrammi (il formato) per primo, poi gli argomenti dal più ricco.
+$quaderno_tg   = get_term_by( 'slug', 'telegramma', 'category' );
 $quaderno_cats = get_categories(
 	array(
 		'orderby'    => 'count',
 		'order'      => 'DESC',
-		'number'     => 7,
 		'hide_empty' => true,
-		'exclude'    => array( (int) get_option( 'default_category' ) ),
+		'exclude'    => $quaderno_tg ? array( (int) $quaderno_tg->term_id ) : array(),
 	)
 );
+if ( $quaderno_tg && $quaderno_tg->count ) {
+	array_unshift( $quaderno_cats, $quaderno_tg );
+}
 if ( ! $quaderno_cats ) {
 	return;
 }
