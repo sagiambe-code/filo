@@ -834,6 +834,27 @@ function quaderno_libreria( $post_id ) {
  */
 function quaderno_vecchie_pagine() {
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	// Categorie accorpate a dicembre 2026: i vecchi indirizzi portano a quelle nuove.
+	$quaderno_categorie = array(
+		'category/cosecheboh'         => 'note',
+		'category/alcune-cose-veloci' => 'note',
+		'category/internet'           => 'rete',
+		'category/media'              => 'rete',
+		'category/dischi-2'           => 'dischi',
+		'category/uncategorized'      => '',
+		'category/senza-categoria'    => '',
+		'category/in-inglese'         => '',
+	);
+	foreach ( $quaderno_categorie as $vecchia => $nuova ) {
+		if ( $path === $vecchia || 0 === strpos( $path, $vecchia . '/' ) ) {
+			$dest = $nuova ? get_term_by( 'slug', $nuova, 'category' ) : false;
+			$url  = $dest ? get_term_link( $dest ) : get_permalink( get_option( 'page_for_posts' ) );
+			if ( $url && ! is_wp_error( $url ) ) {
+				wp_safe_redirect( $url, 301 );
+				exit;
+			}
+		}
+	}
 	if ( 'libri' === $path ) {
 		$lib = get_page_by_path( 'libri-consigliati' );
 		if ( $lib && 'publish' === $lib->post_status ) {
