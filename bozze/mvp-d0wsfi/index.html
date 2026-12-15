@@ -13,334 +13,341 @@
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--carta:#FAFAF7;--inchiostro:#141414;--grafite:#5C5B56;--testo2:#3A3935;--cemento:#D8D6CF;--cinabro:#B8402A;--intonaco:#F6F4EF;
---serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{margin:0;background:#FAFAF7;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}a:hover{color:var(--cinabro)}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.etichetta{margin:0 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grafite)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.link{min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:16px}
-svg path{stroke:#6E6D68;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.bozza{background:var(--inchiostro);color:#E4E2DC;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center;padding:9px 16px}
-/* testata */
-header{position:sticky;top:0;z-index:5;background:var(--carta);border-bottom:1px solid var(--cemento)}
-.testata{display:flex;align-items:center;justify-content:space-between;gap:8px 32px;min-height:60px;flex-wrap:wrap}
-.marchio{font-family:var(--serif);font-size:20px;text-decoration:none}
-.menu-btn{min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--inchiostro);background:transparent;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--inchiostro);cursor:pointer}
-nav.pianta{display:none;width:100%;padding:4px 0 20px}
-nav.pianta.aperta{display:block}
-nav.pianta a{display:grid;grid-template-columns:70px 1fr;align-items:center;min-height:52px;border-bottom:1px solid var(--cemento);text-decoration:none;font-family:var(--serif);font-size:23px}
-nav.pianta a span{font-family:var(--mono);font-size:13px;color:var(--grafite)}
-nav.pianta a span.r{color:var(--cinabro)}
-/* ingresso */
-.ingresso{position:relative;background:var(--intonaco);background-image:radial-gradient(ellipse 80% 75% at 70% 0%,#fff,rgba(255,255,255,0) 72%),linear-gradient(180deg,rgba(0,0,0,0) 70%,rgba(60,50,40,.06));border-bottom:12px solid var(--cemento)}
-.grana{position:absolute;inset:0;width:100%;height:100%;opacity:.5;mix-blend-mode:multiply;pointer-events:none}
-.ingresso .wrap{position:relative;display:flex;flex-direction:column;gap:40px;padding-top:40px;padding-bottom:48px}
-.titolo-mostra{padding-left:18%}
-.titolo-mostra h1{margin:0;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;letter-spacing:-.01em;color:#1E1E1C}
-.titolo-mostra .sotto{margin:14px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--testo2)}
-.firma{margin-top:22px;width:190px;height:66px;border:1px dashed #A9A79F;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--grafite)}
-.pannello-wrap{display:flex;gap:12px;max-width:460px}
-.pannello-wrap svg{flex:none;width:18px;height:170px;margin-top:24px}
-.pannello{background:#fff;padding:20px 20px 22px;box-shadow:0 16px 26px -20px rgba(20,20,20,.45)}
-.pannello .citazione{margin:0;font-family:var(--serif);font-size:22px;line-height:1.36}
-.pannello .altro{margin:12px 0 0;font-size:16px;color:var(--testo2)}
-/* appena appeso */
-.appeso{padding-top:52px}
-.appeso-testa{display:flex;align-items:flex-end;gap:8px;padding-bottom:12px}
-.appeso-testa .etichetta{margin:0;color:var(--cinabro)}
-.appeso-testa svg{width:80px;height:34px}
-.muro-bianco{position:relative;overflow:hidden;background:var(--intonaco);background-image:linear-gradient(180deg,rgba(0,0,0,0) 65%,rgba(60,50,40,.07));border-top:3px solid var(--cemento)}
-.muro-bianco .wrap{position:relative;display:flex;flex-wrap:wrap;gap:24px 80px;align-items:flex-end;padding-bottom:30px}
-.appeso-opera{position:relative;flex:1 1 460px;display:flex;flex-direction:column}
-.appeso-opera::before{content:"";position:absolute;left:-20%;right:-20%;top:0;height:100%;background:radial-gradient(ellipse 55% 60% at 50% 0%,#fffdf4,rgba(255,253,244,0) 100%);pointer-events:none}
-.appeso-opera .filo{position:relative;align-self:center;width:1px;height:44px;background:#8A8983}
-.appeso-opera .tela{position:relative;aspect-ratio:5/4;background:#D6D2C9;box-shadow:0 30px 46px -28px rgba(20,20,20,.55);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--grafite)}
-.appeso-testo{position:relative;flex:1 1 300px;max-width:420px}
-.riga-sala{display:flex;justify-content:space-between;gap:12px}
-.riga-sala .mono{text-transform:uppercase;color:var(--grafite)}
-.bollino{width:14px;height:14px;border-radius:50%;background:var(--cinabro);flex:none}
-.appeso-testo h3{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(27px,3vw,38px);line-height:1.12}
-.appeso-testo .fonte{margin:8px 0 0;color:var(--grafite)}
-.appeso-testo .attacco{margin:16px 0 0;color:var(--testo2)}
-.bottone{margin-top:18px;min-height:48px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;background:var(--inchiostro);color:var(--carta);text-decoration:none;font-weight:600;font-size:16px}
-.bottone:hover{color:#fff;background:#2a2a28}
-.credito{margin:12px 0 0;color:var(--grafite)}
-.pavimento{height:12px;background:var(--cemento)}
-/* sale */
-.sala{padding-top:64px}
-.sala-testa{display:flex;flex-wrap:wrap;gap:8px 48px;align-items:flex-end;justify-content:space-between}
-.sala-testa h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.02;letter-spacing:-.015em}
-.sala-desc{flex:1 1 320px;max-width:480px}
-.sala-desc p{margin:0;color:var(--testo2);font-size:16px}
-.matita-sotto{display:block;width:230px;height:16px;margin-top:6px}
-.rosso .numero{color:var(--cinabro)}
-.parete{margin-top:22px;border-top:3px solid var(--pav)}
-.rosso{--muro:#7A3328;--pav:#5E2520;--t1:#F6F0E8;--t2:#E0CFC6;--filo:rgba(255,240,225,.45);--slot:#D8D2C8}
-.blu{--muro:#233648;--pav:#182736;--t1:#F2F3F1;--t2:#C6CED6;--filo:rgba(235,240,245,.45);--slot:#D6D4CE}
-.parete{background:var(--muro);background-image:radial-gradient(ellipse 80% 70% at 50% 0%,rgba(255,236,200,.10),rgba(0,0,0,0) 80%)}
-.parete .pavimento{background:var(--pav)}
-.scorri{position:relative;display:flex;gap:28px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:0 calc(50vw - 140px) 30px;align-items:flex-start;scrollbar-width:thin}
-.scorri .fine{flex:0 0 1px}
-.opera{position:relative;flex:0 0 280px;scroll-snap-align:center;display:flex;flex-direction:column;text-decoration:none}
-.opera:hover{color:inherit}
-.opera .luce{position:absolute;left:-30%;right:-30%;top:0;height:100%;background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(255,236,200,.5),rgba(255,236,200,0) 100%);opacity:.15;transition:opacity .6s ease;pointer-events:none}
-.opera.accesa .luce{opacity:1}
-.opera .filo{position:relative;align-self:center;width:1px;height:calc(420px - var(--h));max-height:120px;min-height:30px;background:var(--filo)}
-.opera .tela{position:relative;width:100%;aspect-ratio:var(--ar);background:var(--slot);box-shadow:0 20px 30px -20px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;font-size:13px;color:#4A4944;transition:box-shadow .6s ease,transform .6s ease}
-.opera .didascalia{position:relative;display:flex;flex-direction:column;gap:4px;padding-top:16px}
-.opera .didascalia .mono{color:var(--t2)}
-.opera .didascalia .mono:first-child{text-transform:uppercase}
-.opera .tit{font-family:var(--serif);font-size:21px;line-height:1.2;color:var(--t1)}
-.aiuto{margin-top:12px;color:var(--grafite)}
-.solo-mouse{display:none}
-/* quadreria */
-.quadreria{margin-top:80px;background:#2E3A34;background-image:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,240,200,.16),rgba(255,240,200,0) 80%);border-top:3px solid #1F2723;color:#F2F1EC}
-.quadreria .wrap{padding-top:48px;padding-bottom:48px}
-.quadreria .etichetta{color:#CFD5D0}
-.quadreria h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,52px);line-height:1.02}
-.quadreria .intro{margin:10px 0 0;max-width:520px;color:#DDE2DE;font-size:16px}
-.salon{margin-top:36px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:44px;gap:18px;grid-auto-flow:dense}
-.quadro{grid-column:span var(--mcs);grid-row:span var(--mrs);display:flex;flex-direction:column;text-decoration:none;position:relative}
-.quadro .tela{flex:1;background:#D9D5CC;box-shadow:0 18px 28px -18px rgba(0,0,0,.65);transition:transform .5s ease,box-shadow .5s ease}
-.quadro .n{align-self:flex-end;margin-top:6px;color:#D9D6CC}
-.quadro:hover .tela,.quadro:focus-visible .tela{transform:translateY(-2px);box-shadow:0 30px 40px -18px rgba(0,0,0,.75)}
-.oro .tela{border:12px solid #A8843F;border-image:linear-gradient(135deg,#7E6128,#E4CB86 35%,#9A7834 55%,#D9BC70 80%,#8A6A2E) 1}
-.nera .tela{border:6px solid #121212}
-.passe .tela{border:4px solid #1C1C1C;background:#F6F4EE;padding:10%}
-.passe .tela::after{content:"";display:block;width:100%;height:100%;background:#D9D5CC}
-.legno .tela{border:10px solid #6B4A2E}
-.nuda .tela{box-shadow:6px 0 0 #C9C5BB,0 18px 28px -18px rgba(0,0,0,.65)}
-.quadreria .pav{height:12px;background:#1F2723}
-.foglio{padding-top:40px;display:flex;flex-wrap:wrap;gap:24px 72px}
-.foglio-intro{flex:1 1 280px;max-width:340px}
-.foglio-intro p{margin:0;color:var(--testo2);font-size:16px}
-.foglio ol{flex:2 1 520px;margin:0;padding:0;list-style:none;border-top:1px solid var(--inchiostro)}
-.foglio li{border-bottom:1px solid var(--cemento)}
-.foglio li a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;min-height:52px;padding:12px 0;text-decoration:none;align-items:baseline}
-.foglio li a .mono{color:var(--grafite)}
-.foglio li a .mono:last-child{grid-column:2}
-.foglio .tit{font-family:var(--serif);font-size:20px;line-height:1.25}
-/* altre */
-.altra{margin-top:56px}
-.altra a{display:grid;grid-template-columns:70px 1fr;padding:18px 0;border-top:1px solid var(--inchiostro);border-bottom:1px solid var(--cemento);text-decoration:none}
-.altra .mono{color:var(--grafite);padding-top:8px}
-.altra .t{display:block;font-family:var(--serif);font-size:28px}
-.altra .d{display:block;margin-top:4px;font-size:15px;color:var(--testo2)}
-.chi{margin-top:72px;display:flex;flex-wrap:wrap;gap:28px 80px;align-items:flex-start}
-.ritratto{flex:0 1 380px;width:72%}
-.ritratto .tela{aspect-ratio:4/5;background:#EDEBE5;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--grafite)}
-.ritratto .mono{margin:8px 0 0;color:var(--grafite)}
-.chi-testo{flex:1 1 420px;max-width:620px}
-.chi-testo .frase{margin:0;font-family:var(--serif);font-size:clamp(24px,3vw,36px);line-height:1.25}
-.chi-testo .bio{margin:16px 0 0;color:var(--testo2)}
-footer{margin-top:72px;background:var(--inchiostro);color:var(--carta)}
-footer .wrap{padding-top:48px;padding-bottom:36px}
-.contatti{display:flex;flex-wrap:wrap;gap:24px 80px;align-items:flex-end;justify-content:space-between}
-.contatti h2{margin:0;flex:1 1 480px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.5vw,52px);line-height:1.08}
-.contatti .azioni{flex:0 1 300px;width:100%}
-.contatti .bottone{width:100%;background:var(--carta);color:var(--inchiostro);margin:0}
-.contatti .bottone:hover{background:#fff;color:var(--inchiostro)}
-.contatti p{margin:16px 0 0;color:#E4E2DC;font-size:16px}
-footer .etichetta{color:#BDBBB4}
-.colophon{margin:48px 0 0;padding-top:18px;border-top:1px solid #3A3935;font-family:var(--mono);font-size:12px;line-height:1.7;color:#BDBBB4}
-/* computer */
-@media (min-width:860px){
- .wrap{padding:0 40px}
- .menu-btn{display:none}
- nav.pianta{display:flex;flex-wrap:wrap;gap:0 24px;width:auto;padding:0}
- nav.pianta a{display:inline-flex;gap:6px;min-height:44px;border:0;font-family:var(--sans);font-size:15px;font-weight:500}
- nav.pianta a span{font-size:11px}
- .testata{min-height:72px}
- .ingresso .wrap{flex-direction:row-reverse;justify-content:flex-end;align-items:flex-start;gap:80px;padding-top:64px;padding-bottom:80px}
- .titolo-mostra{padding-left:4%;flex:1 1 420px}
- .titolo-mostra h1{font-size:64px}
- .pannello-wrap{flex:1 1 380px;margin-top:150px}
- .firma{width:240px;height:84px}
- .appeso{padding-top:88px}
- .muro-bianco .wrap{padding-bottom:64px}
- .sala{padding-top:96px}
- .scorri{gap:80px;padding:0 40px 48px;scroll-snap-type:x proximity}
- .opera{flex:0 0 var(--w)}
- .opera .filo{max-height:none;min-height:40px}
- .salon{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:64px;gap:26px;grid-auto-flow:row}
- .quadro{grid-column:var(--c) / span var(--cs);grid-row:var(--r) / span var(--rs)}
- .quadreria{margin-top:110px}
- .quadreria .wrap{padding-top:64px;padding-bottom:64px}
-}
-@media (hover:hover) and (pointer:fine){
- .solo-mouse{display:inline}
- .opera:hover .luce,.opera:focus-visible .luce{opacity:1}
- .opera:hover .tela,.opera:focus-visible .tela{box-shadow:0 36px 50px -22px rgba(0,0,0,.6);transform:translateY(-2px)}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+a{color:#141414}a:hover{color:#B8402A}
+.opera .luce{opacity:.35;transition:opacity .6s ease}.opera:hover .luce,.opera:focus-visible .luce{opacity:1}.opera .tela{transition:transform .6s ease,box-shadow .6s ease}.opera:hover .tela{transform:translateY(-2px);box-shadow:0 30px 44px -22px rgba(0,0,0,.65)}
+.porta .luce{opacity:.3;transition:opacity .6s ease}.porta:hover .luce,.porta:focus-visible .luce{opacity:1}.porta .quadretto{transition:transform .6s ease}.porta:hover .quadretto{transform:translateX(-50%) translateY(-2px)}
+.bozza{background:#141414;color:#E4E2DC;font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:center;padding:9px 16px;line-height:1.5}
+.v-pc{display:none}
+@media (min-width:861px){.v-tel{display:none}.v-pc{display:block}}
+@media (hover:none){.porta .luce,.opera .luce{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="bozza">Bozza di Filo · i testi tra parentesi quadre sono da scrivere insieme</div>
-<header><div class="wrap testata">
-<a class="marchio" href="#ingresso">M. V. Pinotti</a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="pianta">Pianta</button>
-<nav class="pianta" id="pianta" aria-label="Pianta della mostra">
-<a href="#ingresso"><span>Ingr.</span>Ingresso</a>
-<a href="#controcorrente"><span class="r">I</span>Controcorrente</a>
-<a href="#studio-visit"><span>II</span>Studio visit</a>
-<a href="#quadreria"><span>III</span>Saggi e recensioni</a>
-<a href="#incontri"><span>IV</span>Incontri e curatele</a>
-<a href="#chi-sono"><span>Uscita</span>Chi sono</a>
+<div class="v-tel">
+<div style="width: 100%; box-sizing: border-box; background: #FAFAF7; color: #141414; font-family: 'Hanken Grotesk', system-ui, sans-serif; position: relative">
+
+<header style="position: sticky; top: 0; z-index: 3; background: #FAFAF7; border-bottom: 1px solid #D8D6CF; padding: 0 12px 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between">
+<a href="#" style="text-decoration: none; font-family: 'Newsreader', Georgia, serif; font-size: 19px; color: #141414">M. V. Pinotti</a>
+<button id="menu-btn" aria-expanded="false" aria-controls="menu-tel" style="min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid #141414; background: transparent; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #141414; cursor: pointer">Pianta</button>
+</header>
+
+<div id="menu-tel" hidden>
+<nav aria-label="Pianta della mostra" style="position: absolute; top: 60px; left: 0; right: 0; z-index: 2; background: #FAFAF7; border-bottom: 1px solid #141414; padding: 8px 24px 28px">
+<p style="margin: 12px 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Pianta della mostra</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin: 0 -9px"><a href="#" class="porta" style="display: flex; flex-direction: column; text-decoration: none; color: #141414">
+<span style="position: relative; display: block; margin: 9px; aspect-ratio: 3 / 4; background: #7A3328; overflow: hidden; outline: 1px solid #CFCCC4; outline-offset: 8px; box-shadow: inset 12px 0 16px -10px rgba(0,0,0,.38), inset 0 14px 18px -12px rgba(0,0,0,.42)" aria-hidden="true">
+<span class="luce" style="position: absolute; left: 0; right: 0; top: 0; height: 80%; background: radial-gradient(ellipse 45% 55% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background: linear-gradient(180deg, #5A231D, rgba(0,0,0,.25)); box-shadow: 0 -1px 0 rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 50%; top: 0; height: 26%; width: 1px; background: rgba(255,240,225,.4)"></span>
+<span class="quadretto" style="position: absolute; left: 50%; top: 26%; width: 32%; aspect-ratio: 4 / 5; transform: translateX(-50%); background: #D8D2C8;  box-sizing: border-box; box-shadow: 0 10px 14px -8px rgba(0,0,0,.55)"></span>
+</span>
+<span style="display: block; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B8402A">Sala I</span>
+<span style="display: block; margin-top: 2px; font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.15">Controcorrente</span>
+<span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #3A3935"></span>
+</a><a href="#" class="porta" style="display: flex; flex-direction: column; text-decoration: none; color: #141414">
+<span style="position: relative; display: block; margin: 9px; aspect-ratio: 3 / 4; background: #233648; overflow: hidden; outline: 1px solid #CFCCC4; outline-offset: 8px; box-shadow: inset 12px 0 16px -10px rgba(0,0,0,.38), inset 0 14px 18px -12px rgba(0,0,0,.42)" aria-hidden="true">
+<span class="luce" style="position: absolute; left: 0; right: 0; top: 0; height: 80%; background: radial-gradient(ellipse 45% 55% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background: linear-gradient(180deg, #182736, rgba(0,0,0,.25)); box-shadow: 0 -1px 0 rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 50%; top: 0; height: 26%; width: 1px; background: rgba(235,240,245,.4)"></span>
+<span class="quadretto" style="position: absolute; left: 50%; top: 26%; width: 32%; aspect-ratio: 4 / 5; transform: translateX(-50%); background: #D6D4CE;  box-sizing: border-box; box-shadow: 0 10px 14px -8px rgba(0,0,0,.55)"></span>
+</span>
+<span style="display: block; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5C5B56">Sala II</span>
+<span style="display: block; margin-top: 2px; font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.15">Studio visit</span>
+<span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #3A3935"></span>
+</a><a href="#" class="porta" style="display: flex; flex-direction: column; text-decoration: none; color: #141414">
+<span style="position: relative; display: block; margin: 9px; aspect-ratio: 3 / 4; background: #2E3A34; overflow: hidden; outline: 1px solid #CFCCC4; outline-offset: 8px; box-shadow: inset 12px 0 16px -10px rgba(0,0,0,.38), inset 0 14px 18px -12px rgba(0,0,0,.42)" aria-hidden="true">
+<span class="luce" style="position: absolute; left: 0; right: 0; top: 0; height: 80%; background: radial-gradient(ellipse 45% 55% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background: linear-gradient(180deg, #1F2723, rgba(0,0,0,.25)); box-shadow: 0 -1px 0 rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 50%; top: 0; height: 26%; width: 1px; background: rgba(235,240,235,.4)"></span>
+<span class="quadretto" style="position: absolute; left: 50%; top: 26%; width: 32%; aspect-ratio: 4 / 5; transform: translateX(-50%); background: #D9D5CC; border: 3px solid #B8954A; box-sizing: border-box; box-shadow: 0 10px 14px -8px rgba(0,0,0,.55)"></span>
+</span>
+<span style="display: block; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5C5B56">Sala III</span>
+<span style="display: block; margin-top: 2px; font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.15">Saggi e recensioni</span>
+<span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #3A3935"></span>
+</a><a href="#" class="porta" style="display: flex; flex-direction: column; text-decoration: none; color: #141414">
+<span style="position: relative; display: block; margin: 9px; aspect-ratio: 3 / 4; background: #EFEDE7; overflow: hidden; outline: 1px solid #CFCCC4; outline-offset: 8px; box-shadow: inset 12px 0 16px -10px rgba(0,0,0,.38), inset 0 14px 18px -12px rgba(0,0,0,.42)" aria-hidden="true">
+<span class="luce" style="position: absolute; left: 0; right: 0; top: 0; height: 80%; background: radial-gradient(ellipse 45% 55% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%)"></span>
+<span style="position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background: linear-gradient(180deg, #DAD7CF, rgba(0,0,0,.25)); box-shadow: 0 -1px 0 rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 50%; top: 0; height: 26%; width: 1px; background: #9A988F"></span>
+<span class="quadretto" style="position: absolute; left: 50%; top: 26%; width: 32%; aspect-ratio: 4 / 5; transform: translateX(-50%); background: #CFCBC2;  box-sizing: border-box; box-shadow: 0 10px 14px -8px rgba(0,0,0,.55)"></span>
+</span>
+<span style="display: block; margin-top: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5C5B56">Sala IV</span>
+<span style="display: block; margin-top: 2px; font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.15">Incontri e curatele</span>
+<span style="display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #3A3935"></span>
+</a></div>
+<a href="#" style="display: flex; align-items: center; min-height: 52px; margin-top: 14px; border-top: 1px solid #D8D6CF; text-decoration: none; font-family: 'Newsreader', Georgia, serif; font-size: 22px">Uscita · chi sono e contatti</a>
 </nav>
-</div></header>
-<main>
-<section class="ingresso" id="ingresso"><svg class="grana" aria-hidden="true"><filter id="intonaco"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .18 0"/></filter><rect width="100%" height="100%" filter="url(#intonaco)"/></svg>
-<div class="wrap">
-<div class="titolo-mostra">
-<p class="etichetta">Ingresso · scritti dal [anno] a oggi</p>
-<h1>Maria Vittoria<br>Pinotti</h1>
-<p class="sotto">Storica e critica d'arte · AICA</p>
-<div class="firma">Firma a mano</div>
 </div>
-<div class="pannello-wrap">
-<svg viewBox="0 0 18 170" aria-hidden="true"><path d="M11 4 C 5 36, 10 72, 6 108 S 8 152, 11 166"/><path d="M3 62 l 10 -4 M4 70 l 9 -4" opacity=".7"/></svg>
-<div class="pannello"><p class="etichetta">Testo di sala</p>
-<p class="citazione">Scrivo, ascolto, sorrido molto, parlo poco, pochissimo, per scoprire ciò che penso.</p>
-<p class="altro">[Due righe su cosa scrive, per chi e dove: le testate, la rubrica, le studio visit.]</p></div>
-</div>
+
+<section style="position: relative; background: #F6F4EF; background-image: radial-gradient(ellipse 90% 70% at 60% 0%, rgba(255,255,255,1), rgba(255,255,255,0) 75%)">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .3; mix-blend-mode: multiply; pointer-events: none"><filter id="intonaco1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .18 0"/></filter><rect width="100%" height="100%" filter="url(#intonaco1)"/></svg>
+<div style="position: relative; padding: 88px 28px 96px">
+<p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5C5B56">Ingresso</p>
+<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -.01em; color: #1E1E1C">Maria Vittoria<br>Pinotti</h1>
+<p style="margin: 16px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #3A3935">Storica e critica d'arte · AICA</p>
+<div data-picture-slot="contain" style="margin-top: 28px; width: 180px; height: 62px; background: rgba(255,255,255,.5); border: 1px dashed #A9A79F; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5C5B56">Firma a mano</div>
+<p style="margin: 64px 0 0; max-width: 300px; font-family: 'Newsreader', Georgia, serif; font-size: 22px; line-height: 1.4; color: #1E1E1C">Scrivo, ascolto, sorrido molto, parlo poco, pochissimo, per scoprire ciò che penso.</p>
 </div>
 </section>
 
-<section class="appeso">
-<div class="wrap appeso-testa"><p class="etichetta">Appena appeso</p><svg viewBox="0 0 80 34" aria-hidden="true"><path d="M4 26 C 22 7, 50 4, 70 22"/><path d="M61 21 L 71 23 L 69 12"/></svg></div>
-<div class="muro-bianco"><svg class="grana" aria-hidden="true"><filter id="intonaco2"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .18 0"/></filter><rect width="100%" height="100%" filter="url(#intonaco2)"/></svg>
-<div class="wrap">
-<div class="appeso-opera"><span class="filo" aria-hidden="true"></span><div class="tela">Opera dell'ultimo scritto</div></div>
-<div class="appeso-testo">
-<div class="riga-sala"><span class="mono">Sala I · Controcorrente · N. [n]</span><span class="bollino" aria-hidden="true"></span></div>
-<h3>[Titolo dell'ultimo scritto]</h3>
-<p class="fonte mono">The Italian Art Guide · [data]</p>
-<p class="attacco">[Le prime righe dello scritto, o due righe di Maria Vittoria che lo presentano.]</p>
-<a class="bottone" href="#">Leggi su The Italian Art Guide</a>
-<p class="credito mono">Immagine: [artista, titolo, anno] · foto [credito]</p>
+<section style="padding: 72px 0 0">
+<div style="padding: 0 28px 14px; display: flex; align-items: flex-end; gap: 8px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B8402A">Appena appeso</p>
+<svg width="80" height="34" viewBox="0 0 80 34" aria-hidden="true"><path d="M4 26 C 22 7, 50 4, 70 22" stroke="#6E6D68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M61 21 L 71 23 L 69 12" stroke="#6E6D68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
+<div style="position: relative; overflow: hidden; background: #1E1D1B; border-top: 3px solid #121110">
+<div style="position: relative; padding: 0 28px 40px; display: flex; flex-direction: column">
+<span style="position: absolute; left: -10%; right: -10%; top: 0; height: 78%; background: radial-gradient(ellipse 55% 62% at 50% 0%, rgba(255,236,200,.26), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 48px; background: rgba(255,245,230,.35)" aria-hidden="true"></span>
+<div data-picture-slot style="position: relative; width: 100%; aspect-ratio: 4 / 5; background: #D6D2C9; box-shadow: 0 28px 40px -22px rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera dell'ultimo scritto</div>
+<div style="position: relative; display: flex; gap: 12px; justify-content: space-between; padding-top: 22px">
+<div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #CFCAC0">Sala I · Controcorrente</p>
+<p style="margin: 6px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 27px; line-height: 1.15; color: #F4F1EA">[Titolo dell'ultimo scritto]</p>
+<p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #CFCAC0">The Italian Art Guide · [data]</p>
 </div>
-<div class="pavimento" aria-hidden="true"></div>
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #C8462E; flex: none; margin-top: 4px" aria-hidden="true"></span>
+</div>
+<a href="#" style="position: relative; margin-top: 24px; min-height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #F4F1EA; color: #F4F1EA; text-decoration: none; font-size: 16px; font-weight: 600">Leggi lo scritto</a>
+</div>
+<div style="height: 12px; background: #121110" aria-hidden="true"></div>
 </div>
 </section>
 
-<section class="sala rosso" id="controcorrente">
-<div class="sala-testa wrap">
-<div><p class="etichetta numero">Sala I</p><h2>Controcorrente</h2><svg class="matita-sotto" viewBox="0 0 250 16" aria-hidden="true"><path d="M3 9 C 40 4, 80 12, 125 8 S 205 5, 246 10"/><path d="M30 13 C 90 10, 150 14, 200 11" opacity=".55"/></svg></div>
-<div class="sala-desc"><p>La rubrica su The Italian Art Guide: saggi, recensioni e studio visit, ogni terzo mercoledì del mese.</p><a class="link" href="#">Entra nella sala</a></div>
+<section style="overflow: hidden; background: #7A3328; background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F6F0E8">
+<div style="padding: 72px 28px 40px">
+<p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E0CFC6">Sala I</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -.01em">Controcorrente</h2>
+<div style="margin-top: 26px; display: flex; gap: 26px; align-items: flex-start"><a href="#" class="porta" style="flex: 0 0 54%; display: flex; flex-direction: column; text-decoration: none; color: #F6F0E8">
+<span style="align-self: center; width: 1px; height: 36px; background: rgba(255,240,225,.45)" aria-hidden="true"></span>
+<span style="position: relative; display: block">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: -36px; height: calc(100% + 36px); background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.4), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span data-picture-slot style="position: relative; display: flex; width: 100%; aspect-ratio: 3 / 4; background: #D8D2C8; box-shadow: 0 18px 26px -18px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 12px; color: #4A4944">Opera</span>
+</span>
+<span style="display: block; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #E0CFC6">N. [n]</span>
+<span style="display: block; margin-top: 3px; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #E0CFC6">[mese anno]</span>
+</a><a href="#" class="porta" style="flex: 0 0 36%; display: flex; flex-direction: column; text-decoration: none; color: #F6F0E8">
+<span style="align-self: center; width: 1px; height: 96px; background: rgba(255,240,225,.45)" aria-hidden="true"></span>
+<span style="position: relative; display: block">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: -96px; height: calc(100% + 96px); background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.4), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span data-picture-slot style="position: relative; display: flex; width: 100%; aspect-ratio: 1 / 1; background: #D8D2C8; box-shadow: 0 18px 26px -18px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 12px; color: #4A4944">Opera</span>
+</span>
+<span style="display: block; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #E0CFC6">N. [n]</span>
+<span style="display: block; margin-top: 3px; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #E0CFC6">[mese anno]</span>
+</a></div>
+<a href="#" style="margin-top: 28px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #F6F0E8; font-size: 16px; font-weight: 600">Entra nella sala →</a>
 </div>
-<div class="parete"><div class="scorri">
-<a class="opera" href="#" style="--w:300px;--h:380px;--ar:300/380">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Controcorrente · N. [n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">The Italian Art Guide · [mese anno]</span></span>
-</a><a class="opera" href="#" style="--w:420px;--h:300px;--ar:420/300">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Controcorrente · N. [n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">The Italian Art Guide · [mese anno]</span></span>
-</a><a class="opera" href="#" style="--w:320px;--h:320px;--ar:320/320">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Controcorrente · N. [n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">The Italian Art Guide · [mese anno]</span></span>
-</a><a class="opera" href="#" style="--w:280px;--h:360px;--ar:280/360">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Controcorrente · N. [n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">The Italian Art Guide · [mese anno]</span></span>
-</a>
-<span class="fine" aria-hidden="true"></span>
-</div><div class="pavimento" aria-hidden="true"></div></div>
-<p class="wrap aiuto mono"><span class="solo-mouse">Passa sulle opere per accendere la luce · </span>scorri la parete →</p>
+<div style="height: 12px; background: #5E2520" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #233648; background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F2F3F1">
+<div style="padding: 72px 28px 40px">
+<p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C6CED6">Sala II</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -.01em">Studio visit</h2>
+<div style="margin-top: 26px; display: flex; gap: 26px; align-items: flex-start"><a href="#" class="porta" style="flex: 0 0 54%; display: flex; flex-direction: column; text-decoration: none; color: #F2F3F1">
+<span style="align-self: center; width: 1px; height: 36px; background: rgba(235,240,245,.45)" aria-hidden="true"></span>
+<span style="position: relative; display: block">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: -36px; height: calc(100% + 36px); background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.4), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span data-picture-slot style="position: relative; display: flex; width: 100%; aspect-ratio: 3 / 4; background: #D6D4CE; box-shadow: 0 18px 26px -18px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 12px; color: #4A4944">Opera</span>
+</span>
+<span style="display: block; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #C6CED6">#13</span>
+<span style="display: block; margin-top: 3px; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.2">Luca Grechi e Giulio Catelli</span>
+<span style="display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C6CED6">[anno]</span>
+</a><a href="#" class="porta" style="flex: 0 0 36%; display: flex; flex-direction: column; text-decoration: none; color: #F2F3F1">
+<span style="align-self: center; width: 1px; height: 96px; background: rgba(235,240,245,.45)" aria-hidden="true"></span>
+<span style="position: relative; display: block">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: -96px; height: calc(100% + 96px); background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.4), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span data-picture-slot style="position: relative; display: flex; width: 100%; aspect-ratio: 1 / 1; background: #D6D4CE; box-shadow: 0 18px 26px -18px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 12px; color: #4A4944">Opera</span>
+</span>
+<span style="display: block; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #C6CED6">#[n]</span>
+<span style="display: block; margin-top: 3px; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="display: block; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C6CED6">[anno]</span>
+</a></div>
+<a href="#" style="margin-top: 28px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #F2F3F1; font-size: 16px; font-weight: 600">Entra nella sala →</a>
+</div>
+<div style="height: 12px; background: #182736" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #2E3A34; background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F2F1EC">
+<div style="padding: 72px 28px 40px">
+<p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #CFD5D0">Sala III</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -.01em">Saggi e recensioni</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #DDE2DE">Tutti gli scritti, appesi fitti come in un Salon.</p><div style="margin-top: 26px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(5, 40px); gap: 10px"><a href="#" style="grid-area: 1 / 1 / 4 / 4; display: block; box-sizing: border-box; border: 7px solid #A8843F; border-image: linear-gradient(135deg, #7E6128, #E4CB86 35%, #9A7834 55%, #D9BC70 80%, #8A6A2E) 1; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 1 / 4 / 3 / 7; display: block; box-sizing: border-box; border: 4px solid #121212; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 4 / 1 / 6 / 3; display: block; box-sizing: border-box; border: 3px solid #1C1C1C; padding: 9%; background: #F6F4EE; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 3 / 4 / 6 / 6; display: block; box-sizing: border-box; border: 6px solid #6B4A2E; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 3 / 6 / 5 / 7; display: block; box-sizing: border-box; box-shadow: 4px 0 0 #C9C5BB; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 4 / 3 / 6 / 4; display: block; box-sizing: border-box; border: 7px solid #A8843F; border-image: linear-gradient(135deg, #7E6128, #E4CB86 35%, #9A7834 55%, #D9BC70 80%, #8A6A2E) 1; box-shadow: 0 12px 18px -12px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a></div>
+<a href="#" style="margin-top: 28px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #F2F1EC; font-size: 16px; font-weight: 600">Entra nella quadreria →</a>
+</div>
+<div style="height: 12px; background: #1F2723" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #EFEDE7; background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #141414">
+<div style="padding: 72px 28px 40px">
+<p style="margin: 0 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Sala IV</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.05; letter-spacing: -.01em">Incontri e curatele</h2>
+<div style="margin-top: 26px; background: #FFFFFF; border: 1px solid #D8D6CF; padding: 22px 22px 24px; box-shadow: 0 14px 22px -18px rgba(20,20,20,.4)"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #B8402A">Prossimo incontro</p><p style="margin: 10px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 24px; line-height: 1.2">[Titolo dell'incontro]</p><p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #5C5B56">[Data] · [ora]<br>[Luogo, città]</p></div>
+<a href="#" style="margin-top: 28px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: #141414; font-size: 16px; font-weight: 600">Tutti gli incontri →</a>
+</div>
+<div style="height: 12px; background: #D8D6CF" aria-hidden="true"></div>
 </section>
 
-<section class="sala blu" id="studio-visit">
-<div class="sala-testa wrap">
-<div><p class="etichetta numero">Sala II</p><h2>Studio visit</h2></div>
-<div class="sala-desc"><p>Gli artisti dove lavorano, tra tele, carte e attrezzi.</p><a class="link" href="#">Entra nella sala</a></div>
+<section style="padding: 88px 28px 0">
+<p style="margin: 0 0 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Uscita</p>
+<div style="display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 20px; align-items: start">
+<div data-picture-slot style="width: 108px; aspect-ratio: 4 / 5; background: #EDEBE5; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5C5B56">Ritratto</div>
+<p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.35">[Una frase su chi è: formazione, città, cosa la muove.]</p>
 </div>
-<div class="parete"><div class="scorri">
-<a class="opera" href="#" style="--w:420px;--h:315px;--ar:420/315">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Disegno dallo studio</span>
-<span class="didascalia"><span class="mono">Studio visit #13</span><span class="tit">Luca Grechi e Giulio Catelli, dove cosa viva nasce</span><span class="mono">Juliet Art Magazine · [anno]</span></span>
-</a><a class="opera" href="#" style="--w:290px;--h:370px;--ar:290/370">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Studio visit #[n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">Juliet Art Magazine · [anno]</span></span>
-</a><a class="opera" href="#" style="--w:340px;--h:340px;--ar:340/340">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Studio visit #[n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">Juliet Art Magazine · [anno]</span></span>
-</a><a class="opera" href="#" style="--w:400px;--h:290px;--ar:400/290">
-<span class="luce" aria-hidden="true"></span>
-<span class="filo" aria-hidden="true"></span>
-<span class="tela">Opera</span>
-<span class="didascalia"><span class="mono">Studio visit #[n]</span><span class="tit">[Titolo dello scritto]</span><span class="mono">Juliet Art Magazine · [anno]</span></span>
-</a>
-<span class="fine" aria-hidden="true"></span>
-</div><div class="pavimento" aria-hidden="true"></div></div>
-<p class="wrap aiuto mono"><span class="solo-mouse">Passa sulle opere per accendere la luce · </span>scorri la parete →</p>
+<a href="#" style="margin-top: 32px; min-height: 48px; display: flex; align-items: center; justify-content: center; background: #141414; color: #FAFAF7; text-decoration: none; font-size: 16px; font-weight: 600">Scrivimi</a>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.7; color: #3A3935">[email] · <a href="#" style="color: #141414">Instagram</a></p>
 </section>
 
-<section class="quadreria" id="quadreria">
-<div class="wrap">
-<p class="etichetta">Sala III · la quadreria</p>
-<h2>Saggi e recensioni</h2>
-<p class="intro">Appesi fitti, come nei Salon dell'Ottocento. Ogni cornice ha un numero: il foglio di sala dice cosa è e dove leggerlo.</p>
-<div class="salon"><a class="quadro oro" href="#foglio" style="--c:1;--r:1;--cs:3;--rs:5;--mcs:3;--mrs:4" aria-label="Opera 01"><span class="tela"></span><span class="n mono">01</span></a><a class="quadro nera" href="#foglio" style="--c:4;--r:1;--cs:4;--rs:4;--mcs:3;--mrs:3" aria-label="Opera 02"><span class="tela"></span><span class="n mono">02</span></a><a class="quadro passe" href="#foglio" style="--c:8;--r:1;--cs:2;--rs:3;--mcs:2;--mrs:3" aria-label="Opera 03"><span class="tela"></span><span class="n mono">03</span></a><a class="quadro legno" href="#foglio" style="--c:10;--r:1;--cs:3;--rs:4;--mcs:3;--mrs:3" aria-label="Opera 04"><span class="tela"></span><span class="n mono">04</span></a><a class="quadro nuda" href="#foglio" style="--c:1;--r:6;--cs:2;--rs:3;--mcs:2;--mrs:3" aria-label="Opera 05"><span class="tela"></span><span class="n mono">05</span></a><a class="quadro passe" href="#foglio" style="--c:3;--r:6;--cs:3;--rs:4;--mcs:4;--mrs:3" aria-label="Opera 06"><span class="tela"></span><span class="n mono">06</span></a><a class="quadro oro" href="#foglio" style="--c:6;--r:5;--cs:3;--rs:5;--mcs:3;--mrs:4" aria-label="Opera 07"><span class="tela"></span><span class="n mono">07</span></a><a class="quadro nera" href="#foglio" style="--c:9;--r:5;--cs:2;--rs:3;--mcs:2;--mrs:3" aria-label="Opera 08"><span class="tela"></span><span class="n mono">08</span></a><a class="quadro nuda" href="#foglio" style="--c:11;--r:5;--cs:2;--rs:4;--mcs:3;--mrs:3" aria-label="Opera 09"><span class="tela"></span><span class="n mono">09</span></a><a class="quadro nera" href="#foglio" style="--c:1;--r:9;--cs:2;--rs:3;--mcs:2;--mrs:3" aria-label="Opera 10"><span class="tela"></span><span class="n mono">10</span></a><a class="quadro legno" href="#foglio" style="--c:3;--r:10;--cs:4;--rs:3;--mcs:4;--mrs:3" aria-label="Opera 11"><span class="tela"></span><span class="n mono">11</span></a><a class="quadro passe" href="#foglio" style="--c:7;--r:10;--cs:3;--rs:3;--mcs:3;--mrs:3" aria-label="Opera 12"><span class="tela"></span><span class="n mono">12</span></a><a class="quadro oro" href="#foglio" style="--c:10;--r:9;--cs:3;--rs:4;--mcs:3;--mrs:4" aria-label="Opera 13"><span class="tela"></span><span class="n mono">13</span></a></div>
-</div>
-<div class="pav" aria-hidden="true"></div>
-</section>
-<div class="wrap foglio" id="foglio">
-<div class="foglio-intro"><p class="etichetta">Foglio di sala</p><p>Gli scritti della sala in ordine di numero: Exibart, Espoarte, Arte e Critica, Juliet.</p><a class="link" href="#">Tutto il foglio di sala</a></div>
-<ol><li><a href="#"><span class="mono">01</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li><li><a href="#"><span class="mono">02</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li><li><a href="#"><span class="mono">03</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li><li><a href="#"><span class="mono">04</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li><li><a href="#"><span class="mono">05</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li><li><a href="#"><span class="mono">06</span><span class="tit">[Titolo dello scritto]</span><span class="mono">[Testata] · [anno]</span></a></li></ol>
-</div>
+<footer style="margin-top: 88px; padding: 22px 28px 28px; border-top: 1px solid #D8D6CF">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #5C5B56">© Maria Vittoria Pinotti · Sito costruito a mano da Filo</p>
+</footer>
 
-<div class="wrap altra" id="incontri"><a href="#"><span class="mono">Sala IV</span><span><span class="t">Incontri e curatele</span><span class="d">Conferenze, presentazioni, mostre. Prossimo: [data, luogo].</span></span></a></div>
+</div>
+</div>
+<div class="v-pc">
+<div style="width: 100%; box-sizing: border-box; background: #FAFAF7; color: #141414; font-family: 'Hanken Grotesk', system-ui, sans-serif">
 
-<section class="wrap chi" id="chi-sono">
-<div class="ritratto"><div class="tela">Ritratto</div><p class="mono">Foto [credito]</p></div>
-<div class="chi-testo">
-<p class="etichetta">Uscita · chi sono</p>
-<p class="frase">[Una frase su chi è: formazione, città, cosa la muove.]</p>
-<p class="bio">Membro AICA, Associazione internazionale dei critici d'arte. Scrive per The Italian Art Guide, Juliet Art Magazine, Exibart, Espoarte, Arte e Critica.</p>
-<a class="link" href="#">La biografia completa</a>
+<header style="position: sticky; top: 0; z-index: 2; background: #FAFAF7; border-bottom: 1px solid #D8D6CF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 8px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px; box-sizing: border-box">
+<a href="#" style="text-decoration: none; font-family: 'Newsreader', Georgia, serif; font-size: 22px">M. V. Pinotti</a>
+<nav aria-label="Pianta della mostra" style="display: flex; flex-wrap: wrap; gap: 0 26px"><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500">Ingresso</a><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #B8402A">I</span>Controcorrente</a><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5B56">II</span>Studio visit</a><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5B56">III</span>Saggi e recensioni</a><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5B56">IV</span>Incontri e curatele</a><a href="#" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 500">Chi sono</a></nav>
+</div>
+</header>
+
+<section style="position: relative; background: #F6F4EF; background-image: radial-gradient(ellipse 60% 85% at 40% 0%, rgba(255,255,255,1), rgba(255,255,255,0) 70%)">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .3; mix-blend-mode: multiply; pointer-events: none"><filter id="intonacoW"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .18 0"/></filter><rect width="100%" height="100%" filter="url(#intonacoW)"/></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 150px 40px 160px; display: flex; flex-wrap: wrap; gap: 64px 96px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 460px; padding-left: 6%">
+<p style="margin: 0 0 26px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Ingresso</p>
+<h1 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -.01em; color: #1E1E1C">Maria Vittoria<br>Pinotti</h1>
+<p style="margin: 18px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #3A3935">Storica e critica d'arte · AICA</p>
+<div data-picture-slot="contain" style="margin-top: 30px; width: 230px; height: 80px; background: rgba(255,255,255,.5); border: 1px dashed #A9A79F; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5C5B56">Firma a mano</div>
+</div>
+<p style="flex: 0 1 340px; margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 24px; line-height: 1.42; color: #1E1E1C">Scrivo, ascolto, sorrido molto, parlo poco, pochissimo, per scoprire ciò che penso.</p>
 </div>
 </section>
-</main>
-<footer><div class="wrap">
-<div class="contatti">
-<div style="flex:1 1 480px"><p class="etichetta">Contatti</p><h2>[Per cosa scriverle: testi critici, cataloghi, incontri]</h2></div>
-<div class="azioni"><a class="bottone" href="#">Scrivimi</a><p>[email]<br>Instagram @mariavittoriapinotti</p></div>
+
+<section style="margin-top: 120px">
+<div style="max-width: 1160px; margin: 0 auto 16px; padding: 0 40px; display: flex; align-items: flex-end; gap: 10px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B8402A">Appena appeso</p>
+<svg width="96" height="40" viewBox="0 0 96 40" aria-hidden="true"><path d="M4 30 C 26 8, 60 4, 84 26" stroke="#6E6D68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 24 L 85 27 L 82 15" stroke="#6E6D68" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
-<p class="colophon">Bozza preparata da Filo per Maria Vittoria Pinotti · Immagini delle opere da inserire con il permesso di artisti e fotografi · Caratteri Newsreader, Hanken Grotesk e IBM Plex Mono, licenza SIL OFL</p>
-</div></footer>
+<div style="position: relative; overflow: hidden; background: #1E1D1B; border-top: 3px solid #121110">
+<div style="max-width: 1160px; margin: 0 auto; padding: 0 40px 88px; display: flex; flex-wrap: wrap; gap: 48px 88px; align-items: flex-end">
+<div style="position: relative; flex: 1 1 460px; display: flex; flex-direction: column">
+<span style="position: absolute; left: -25%; right: -25%; top: 0; height: 112%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.28), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 64px; background: rgba(255,245,230,.35)" aria-hidden="true"></span>
+<div data-picture-slot style="position: relative; width: 100%; aspect-ratio: 5 / 4; background: #D6D2C9; box-shadow: 0 34px 50px -26px rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera dell'ultimo scritto</div>
+</div>
+<div style="position: relative; flex: 1 1 300px; max-width: 400px">
+<div style="display: flex; gap: 12px; justify-content: space-between">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #CFCAC0">Sala I · Controcorrente</p>
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #C8462E; flex: none" aria-hidden="true"></span>
+</div>
+<p style="margin: 10px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 40px; line-height: 1.1; letter-spacing: -.01em; color: #F4F1EA">[Titolo dell'ultimo scritto]</p>
+<p style="margin: 10px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #CFCAC0">The Italian Art Guide · [data]</p>
+<a href="#" style="margin-top: 28px; min-height: 48px; padding: 0 26px; display: inline-flex; align-items: center; border: 1px solid #F4F1EA; color: #F4F1EA; text-decoration: none; font-size: 16px; font-weight: 600">Leggi lo scritto</a>
+</div>
+</div>
+<div style="height: 16px; background: #121110" aria-hidden="true"></div>
+</div>
+</section>
+
+<section style="overflow: hidden; background: #7A3328; background-image: radial-gradient(ellipse 70% 60% at 65% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F6F0E8">
+<div style="max-width: 1160px; margin: 0 auto; padding: 120px 40px 110px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; max-width: 320px; padding-top: 40px">
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E0CFC6">Sala I</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -.015em">Controcorrente</h2>
+
+<a href="#" style="margin-top: 26px; min-height: 44px; display: inline-flex; align-items: center; color: #F6F0E8; font-size: 16px; font-weight: 600">Entra nella sala →</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0"><div style="display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start; justify-content: center"><a href="#" class="opera" style="position: relative; flex: 0 0 330px; display: flex; flex-direction: column; text-decoration: none; color: #F6F0E8">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: 0; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 40px; background: rgba(255,240,225,.45)" aria-hidden="true"></span>
+<span class="tela" data-picture-slot style="position: relative; display: flex; width: 330px; height: 420px; background: #D8D2C8; box-shadow: 0 22px 32px -22px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera</span>
+<span style="position: relative; display: block; margin-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #E0CFC6">N. [n] · [mese anno]</span>
+<span style="position: relative; display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="position: relative; display: block; margin-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #E0CFC6">The Italian Art Guide</span>
+</a><a href="#" class="opera" style="position: relative; flex: 0 0 250px; display: flex; flex-direction: column; text-decoration: none; color: #F6F0E8">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: 0; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 150px; background: rgba(255,240,225,.45)" aria-hidden="true"></span>
+<span class="tela" data-picture-slot style="position: relative; display: flex; width: 250px; height: 250px; background: #D8D2C8; box-shadow: 0 22px 32px -22px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera</span>
+<span style="position: relative; display: block; margin-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #E0CFC6">N. [n] · [mese anno]</span>
+<span style="position: relative; display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="position: relative; display: block; margin-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #E0CFC6">The Italian Art Guide</span>
+</a></div></div>
+</div>
+<div style="height: 16px; background: #5E2520" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #233648; background-image: radial-gradient(ellipse 70% 60% at 65% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F2F3F1">
+<div style="max-width: 1160px; margin: 0 auto; padding: 120px 40px 110px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; max-width: 320px; padding-top: 40px">
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #C6CED6">Sala II</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -.015em">Studio visit</h2>
+
+<a href="#" style="margin-top: 26px; min-height: 44px; display: inline-flex; align-items: center; color: #F2F3F1; font-size: 16px; font-weight: 600">Entra nella sala →</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0"><div style="display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start; justify-content: center"><a href="#" class="opera" style="position: relative; flex: 0 0 330px; display: flex; flex-direction: column; text-decoration: none; color: #F2F3F1">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: 0; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 40px; background: rgba(235,240,245,.45)" aria-hidden="true"></span>
+<span class="tela" data-picture-slot style="position: relative; display: flex; width: 330px; height: 420px; background: #D6D4CE; box-shadow: 0 22px 32px -22px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera</span>
+<span style="position: relative; display: block; margin-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #C6CED6">#13 · [anno]</span>
+<span style="position: relative; display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.2">Luca Grechi e Giulio Catelli</span>
+<span style="position: relative; display: block; margin-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C6CED6">Juliet Art Magazine</span>
+</a><a href="#" class="opera" style="position: relative; flex: 0 0 250px; display: flex; flex-direction: column; text-decoration: none; color: #F2F3F1">
+<span class="luce" style="position: absolute; left: -40%; right: -40%; top: 0; height: 100%; background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(255,236,200,.42), rgba(255,236,200,0) 100%); pointer-events: none" aria-hidden="true"></span>
+<span style="position: relative; align-self: center; width: 1px; height: 150px; background: rgba(235,240,245,.45)" aria-hidden="true"></span>
+<span class="tela" data-picture-slot style="position: relative; display: flex; width: 250px; height: 250px; background: #D6D4CE; box-shadow: 0 22px 32px -22px rgba(0,0,0,.6); align-items: center; justify-content: center; font-size: 13px; color: #4A4944">Opera</span>
+<span style="position: relative; display: block; margin-top: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #C6CED6">#[n] · [anno]</span>
+<span style="position: relative; display: block; margin-top: 4px; font-family: 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.2">[Titolo dello scritto]</span>
+<span style="position: relative; display: block; margin-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C6CED6">Juliet Art Magazine</span>
+</a></div></div>
+</div>
+<div style="height: 16px; background: #182736" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #2E3A34; background-image: radial-gradient(ellipse 70% 60% at 65% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #F2F1EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 120px 40px 110px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; max-width: 320px; padding-top: 40px">
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #CFD5D0">Sala III</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -.015em">Saggi e recensioni</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.55; color: #CFD5D0">Tutti gli scritti, appesi fitti come in un Salon.</p>
+<a href="#" style="margin-top: 26px; min-height: 44px; display: inline-flex; align-items: center; color: #F2F1EC; font-size: 16px; font-weight: 600">Entra nella quadreria →</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0"><div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: repeat(5, 70px); gap: 18px"><a href="#" style="grid-area: 1 / 1 / 4 / 4; display: block; box-sizing: border-box; border: 11px solid #A8843F; border-image: linear-gradient(135deg, #7E6128, #E4CB86 35%, #9A7834 55%, #D9BC70 80%, #8A6A2E) 1; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 1 / 4 / 3 / 8; display: block; box-sizing: border-box; border: 6px solid #121212; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 1 / 8 / 4 / 10; display: block; box-sizing: border-box; border: 4px solid #1C1C1C; padding: 8%; background: #F6F4EE; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 4 / 1 / 6 / 3; display: block; box-sizing: border-box; border: 9px solid #6B4A2E; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 3 / 4 / 6 / 7; display: block; box-sizing: border-box; border: 11px solid #A8843F; border-image: linear-gradient(135deg, #7E6128, #E4CB86 35%, #9A7834 55%, #D9BC70 80%, #8A6A2E) 1; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 3 / 7 / 6 / 8; display: block; box-sizing: border-box; box-shadow: 5px 0 0 #C9C5BB; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a><a href="#" style="grid-area: 4 / 8 / 6 / 10; display: block; box-sizing: border-box; border: 6px solid #121212; box-shadow: 0 16px 24px -16px rgba(0,0,0,.7)" aria-label="Opera della quadreria"><span style="display: block; width: 100%; height: 100%; background: #D9D5CC"></span></a></div></div>
+</div>
+<div style="height: 16px; background: #1F2723" aria-hidden="true"></div>
+</section><section style="overflow: hidden; background: #EFEDE7; background-image: radial-gradient(ellipse 70% 60% at 65% 0%, rgba(255,236,200,.10), rgba(0,0,0,0) 80%); color: #141414">
+<div style="max-width: 1160px; margin: 0 auto; padding: 120px 40px 110px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+<div style="flex: 1 1 260px; max-width: 320px; padding-top: 40px">
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Sala IV</p>
+<h2 style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.02; letter-spacing: -.015em">Incontri e curatele</h2>
+
+<a href="#" style="margin-top: 26px; min-height: 44px; display: inline-flex; align-items: center; color: #141414; font-size: 16px; font-weight: 600">Tutti gli incontri →</a>
+</div>
+<div style="flex: 2 1 560px; min-width: 0"><div style="max-width: 460px; margin: 40px auto 0; background: #FFFFFF; border: 1px solid #D8D6CF; padding: 32px 34px 34px; box-shadow: 0 20px 30px -24px rgba(20,20,20,.45)"><p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #B8402A">Prossimo incontro</p><p style="margin: 12px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.15">[Titolo dell'incontro]</p><p style="margin: 14px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; color: #5C5B56">[Data] · [ora]<br>[Luogo, città]</p></div></div>
+</div>
+<div style="height: 16px; background: #D8D6CF" aria-hidden="true"></div>
+</section>
+
+<section style="max-width: 1160px; margin: 130px auto 0; padding: 0 40px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+<div data-picture-slot style="flex: 0 0 180px; aspect-ratio: 4 / 5; background: #EDEBE5; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5C5B56">Ritratto</div>
+<div style="flex: 1 1 380px; max-width: 520px">
+<p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #5C5B56">Uscita</p>
+<p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 30px; line-height: 1.3">[Una frase su chi è: formazione, città, cosa la muove.]</p>
+</div>
+<div style="flex: 0 1 260px">
+<a href="#" style="min-height: 52px; display: flex; align-items: center; justify-content: center; background: #141414; color: #FAFAF7; text-decoration: none; font-size: 16px; font-weight: 600">Scrivimi</a>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3A3935">[email] · <a href="#" style="color: #141414">Instagram</a></p>
+</div>
+</section>
+
+<footer style="max-width: 1160px; margin: 120px auto 0; padding: 22px 40px 32px; border-top: 1px solid #D8D6CF">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; color: #5C5B56">© Maria Vittoria Pinotti · Sito costruito a mano da Filo</p>
+</footer>
+</div>
+</div>
 <script>
-(function(){
-  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('pianta');
-  btn.addEventListener('click',function(){var o=nav.classList.toggle('aperta');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Chiudi':'Pianta';});
-  nav.addEventListener('click',function(e){if(e.target.closest('a')&&nav.classList.contains('aperta')){nav.classList.remove('aperta');btn.setAttribute('aria-expanded','false');btn.textContent='Pianta';}});
-  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  document.querySelectorAll('.scorri').forEach(function(s){
-    var opere=[].slice.call(s.querySelectorAll('.opera'));
-    function aggiorna(){var c=s.scrollLeft+s.clientWidth/2,best=null,bd=1e9;
-      opere.forEach(function(o){var d=Math.abs(o.offsetLeft+o.offsetWidth/2-c);if(d<bd){bd=d;best=o;}});
-      opere.forEach(function(o){o.classList.toggle('accesa',o===best);});}
-    var t;s.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(aggiorna);},{passive:true});
-    aggiorna();
-  });
-})();
+(function(){var b=document.getElementById('menu-btn'),m=document.getElementById('menu-tel');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.hasAttribute('hidden');if(o)m.removeAttribute('hidden');else m.setAttribute('hidden','');b.setAttribute('aria-expanded',o);b.textContent=o?'Chiudi':'Pianta';});
+m.addEventListener('click',function(e){if(e.target.closest('a')){m.setAttribute('hidden','');b.setAttribute('aria-expanded','false');b.textContent='Pianta';}});})();
 </script>
 </body>
 </html>
