@@ -9,8 +9,58 @@
 		});
 	}
 
+	// Home: il titolo si batte a macchina (solo alla prima visita), poi passa l'evidenziatore e si incolla la foto
+	var root = document.documentElement;
+	var heroTitle = document.querySelector('.hero__title');
+	if (heroTitle && root.classList.contains('tw-hero')) {
+		var hero = heroTitle.closest('.hero');
+		var waitHl = heroTitle.querySelectorAll('.hl');
+		waitHl.forEach(function (m) { m.classList.add('hl-wait'); });
+		heroTitle.setAttribute('aria-label', heroTitle.textContent.replace(/\s+/g, ' ').trim());
+		var chars = [];
+		var walk = document.createTreeWalker(heroTitle, NodeFilter.SHOW_TEXT, null);
+		var nodes = [];
+		while (walk.nextNode()) { nodes.push(walk.currentNode); }
+		nodes.forEach(function (tn) {
+			var frag = document.createDocumentFragment();
+			tn.nodeValue.split('').forEach(function (c) {
+				var sp = document.createElement('span');
+				sp.className = 'ch';
+				sp.setAttribute('aria-hidden', 'true');
+				sp.textContent = c;
+				frag.appendChild(sp);
+				chars.push(sp);
+			});
+			tn.parentNode.replaceChild(frag, tn);
+		});
+		var caret = document.createElement('span');
+		caret.className = 'tw-caret';
+		caret.setAttribute('aria-hidden', 'true');
+		if (hero) { hero.classList.add('is-typing'); }
+		heroTitle.classList.add('tw-ready');
+		var k = 0;
+		var finish = function () {
+			if (caret.parentNode) { caret.parentNode.removeChild(caret); }
+			waitHl.forEach(function (m) { m.classList.remove('hl-wait'); m.classList.add('is-on', 'is-in'); });
+			if (hero) { setTimeout(function () { hero.classList.remove('is-typing'); }, 250); }
+			try { sessionStorage.setItem('quaderno-titolo', '1'); } catch (e) {}
+		};
+		var step = function () {
+			if (k >= chars.length) { setTimeout(finish, 180); return; }
+			var ch = chars[k];
+			ch.classList.add('on');
+			ch.parentNode.insertBefore(caret, ch.nextSibling);
+			k++;
+			var c = ch.textContent;
+			setTimeout(step, (c === ',' || c === '.' || c === '\n') ? 220 : 28 + Math.random() * 26);
+		};
+		chars.length ? setTimeout(step, 250) : finish();
+	} else if (heroTitle) {
+		heroTitle.classList.add('tw-ready');
+	}
+
 	// Evidenziatore: la passata gialla si stende quando la frase entra nello schermo
-	var marks = document.querySelectorAll('.hl, .entry-content mark, .reveal');
+	var marks = document.querySelectorAll('.hl:not(.hl-wait), .entry-content mark, .reveal');
 	if (marks.length) {
 		if ('IntersectionObserver' in window) {
 			var io = new IntersectionObserver(function (entries) {

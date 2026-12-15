@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.3.0' );
+define( 'QUADERNO_VERSION', '3.4.0' );
 
 /**
  * Supporti del tema.
@@ -83,7 +83,7 @@ add_filter( 'wp_resource_hints', 'quaderno_resource_hints', 10, 2 );
  * prima che la pagina compaia (niente lampo di colore sbagliato).
  */
 function quaderno_theme_boot() {
-	echo "<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('quaderno-tema');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}</script>\n";
+	echo "<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('quaderno-tema');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}try{if(!sessionStorage.getItem('quaderno-titolo')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('tw-hero');}}catch(e){}</script>\n";
 }
 add_action( 'wp_head', 'quaderno_theme_boot', 1 );
 
