@@ -27,6 +27,7 @@
     el.popup.hidden = true; el.popup.classList.remove('via');
     el.pt.textContent = 'ISCRIVITI ALLA NEWSLETTER'; el.ps.textContent = 'Le ultime tendenze dell’interior design ogni settimana';
     g.querySelectorAll('[data-g-nota]').forEach(function (li) { li.classList.remove('ok'); });
+    var u0 = g.querySelector('[data-g-ultimo]'), n0 = g.querySelector('[data-g-n2]'); if (u0) u0.textContent = 'Sono cinque: tocca quello che non va.'; if (n0) n0.textContent = '0';
     dipingi();
   }
   function muovi(i) { var p = POS[Math.min(i, 2)]; el.num.style.left = p[0] + 'px'; el.num.style.top = p[1] + 'px'; }
@@ -41,6 +42,9 @@
     if (s.fase !== 'gioco' || s.f[k]) return;
     s.f[k] = true;
     var li = g.querySelector('[data-g-nota="' + k + '"]'); if (li) li.classList.add('ok');
+    var u = g.querySelector('[data-g-ultimo]'), n2 = g.querySelector('[data-g-n2]'), tt = li && li.querySelector('.gc-ok strong');
+    if (u && tt) u.textContent = 'Sistemato: ' + tt.textContent.toLowerCase() + '.';
+    if (n2) n2.textContent = Object.keys(s.f).length;
     s.t = Math.min(DUR, s.t + 4000);
     dipingi();
     if (Object.keys(s.f).length === 5) fine(true);

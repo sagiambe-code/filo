@@ -13,6 +13,7 @@ function filo_gioco( $titolo_tag = 'h2' ) {
 <p class="gc-intro">Questo è il sito di uno studio di architettura che non esiste. Qualcuno l’ha appena aperto, e la sua pazienza finisce in fretta. Sistema il sito prima che chiuda la pagina.</p>
 <div class="gc-campo">
 <div class="gc-tel-wrap">
+<div class="gc-mini" aria-live="polite"><span class="m">Difetti <b data-g-n2>0</b> / 5</span><span class="gc-mini-t" data-g-ultimo>Sono cinque: tocca quello che non va.</span></div>
 <div class="gc-tel">
 <div class="gc-notch" aria-hidden="true"><span></span></div>
 <div class="gc-paz"><div class="gc-paz-r"><span>Pazienza del visitatore</span><span data-g-sec>25 s</span></div><div class="gc-paz-b"><div data-g-barra></div></div></div>
