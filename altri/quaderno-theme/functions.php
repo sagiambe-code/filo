@@ -628,7 +628,7 @@ function quaderno_typewriter() {
 }
 
 /**
- * La libreria di casa (pagina «libri-consigliati»).
+ * La libreria di casa (pagina «libreria», prima «libri-consigliati»).
  *
  * Il contenuto si scrive nell'editor come sempre: un paragrafo d'introduzione,
  * poi titoli e liste. Il titolo della sezione decide lo scaffale:
@@ -859,9 +859,13 @@ function quaderno_vecchie_pagine() {
 			}
 		}
 	}
-	if ( 'libri' === $path ) {
-		$lib = get_page_by_path( 'libri-consigliati' );
-		if ( $lib && 'publish' === $lib->post_status ) {
+	if ( 'libri' === $path || 'libri-consigliati' === $path ) {
+		// La libreria ora sta su /libreria/: i vecchi indirizzi portano lì.
+		$lib = get_page_by_path( 'libreria' );
+		if ( ! $lib ) {
+			$lib = get_page_by_path( 'libri-consigliati' );
+		}
+		if ( $lib && 'publish' === $lib->post_status && $lib->post_name !== $path ) {
 			wp_safe_redirect( get_permalink( $lib ), 301 );
 			exit;
 		}

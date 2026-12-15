@@ -776,7 +776,7 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){.filo-logo__bulb .glass{opacity:1;animation:none}}
 
 /* ---------- La libreria di casa (pagina Libreria) ---------- */
-.pg-libri-consigliati .page-single{max-width:1000px}
+.pg-libreria .page-single,.pg-libri-consigliati .page-single{max-width:1000px}
 .libreria__intro{max-width:40em}
 .libreria__intro p{font:400 clamp(19px,1.8vw,21px)/1.65 var(--body);color:var(--ink-2);margin:0 0 1em}
 .libreria__intro a{color:var(--ink)}
