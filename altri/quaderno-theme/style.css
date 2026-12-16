@@ -458,8 +458,8 @@ button:hover,input[type=submit]:hover{background:var(--hl);border-color:var(--hl
   .home-sec,.keep{padding:40px 0 48px}
   .wrap{padding:0 16px}
   .site-header__right{width:100%;gap:0 10px;justify-content:flex-start}
-  .main-nav{order:1;flex:1 1 auto;min-width:0}
-  .main-nav ul{flex-wrap:nowrap;gap:16px}
+  .main-nav{display:block;width:auto;order:1;flex:1 1 auto;min-width:0}
+  .main-nav ul{flex-direction:row;flex-wrap:nowrap;gap:16px;padding:0}
   .main-nav li{display:none}
   .main-nav li.nav-vista{display:block}
   .main-nav a{display:inline-flex;align-items:center;min-height:44px;padding-bottom:0}
