@@ -63,6 +63,8 @@ $quaderno_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option(
 				?>
 			</div>
 
+			<?php quaderno_firma(); ?>
+
 			<?php $quaderno_more = quaderno_related( get_the_ID() ); ?>
 			<?php if ( $quaderno_more ) : ?>
 				<aside class="also" aria-labelledby="leggi-anche">

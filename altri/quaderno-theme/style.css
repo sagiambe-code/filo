@@ -931,3 +931,20 @@ a.keep-card:hover .mini-tw__paper{transform:translateY(-8px)}
 }
 .totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.totop,.totop svg{transition:none}}
+
+/* ---------- fine dell'articolo e firma ---------- */
+.fine{display:flex;align-items:center;gap:12px;margin:44px 0 0}
+.fine__segno{width:36px;height:12px;background:var(--hl);transform:rotate(-2deg)}
+.fine__parola{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.firma{margin:40px 0 0;max-width:620px}
+.firma__testa{display:flex;align-items:center;gap:18px}
+.firma__foto{width:72px;height:72px;flex-shrink:0;border-radius:50%;object-fit:cover;object-position:50% 25%;background:var(--rule)}
+.firma__nome{margin:0;font:400 28px/1.1 var(--disp);color:var(--ink)}
+.firma__luogo{margin:5px 0 0;font:400 17px/1.4 var(--body);color:var(--ink-2)}
+.firma__bio{margin:18px 0 0;font:400 19px/1.55 var(--body);color:var(--ink-2)}
+.firma__link{display:flex;flex-wrap:wrap;gap:0 28px;margin:10px 0 0}
+.firma__link a{display:inline-flex;align-items:center;min-height:44px;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.firma__link a span,.firma__link a{text-decoration:none;background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:100% 1px;background-position:0 calc(50% + 11px);transition:background-size .3s,background-color .2s}
+.firma__link a:hover,.firma__link a:focus-visible{background-image:linear-gradient(var(--hl),var(--hl));background-size:100% 40%;background-position:0 70%;color:var(--hl-ink)}
+@media (max-width:680px){.firma__foto{width:64px;height:64px}.firma__nome{font-size:26px}.firma__bio{font-size:18px}}
+@media print{.firma__link{display:none}}

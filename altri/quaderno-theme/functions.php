@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.5.0' );
+define( 'QUADERNO_VERSION', '3.6.0' );
 
 /**
  * Supporti del tema.
@@ -325,6 +325,8 @@ function quaderno_customize_register( $wp_customize ) {
 		'quaderno_newsletter_url'      => array( __( 'Indirizzo pagina newsletter', 'quaderno' ), '', 'url', 'esc_url_raw' ),
 		'quaderno_books_category'      => array( __( 'Slug categoria dei libri', 'quaderno' ), 'libri', 'text', 'sanitize_title' ),
 		'quaderno_newsletter_category' => array( __( 'Slug categoria dei telegrammi', 'quaderno' ), 'telegrammi', 'text', 'sanitize_title' ),
+		'quaderno_firma_luogo'         => array( __( 'Firma in fondo agli articoli: riga sotto il nome', 'quaderno' ), 'da un punto imprecisato della Sicilia', 'text', 'sanitize_text_field' ),
+		'quaderno_firma_instagram'     => array( __( 'Firma: indirizzo Instagram', 'quaderno' ), 'https://www.instagram.com/sagiambe', 'url', 'esc_url_raw' ),
 	);
 
 	foreach ( $quaderno_general as $quaderno_id => $quaderno_field ) {
@@ -893,3 +895,58 @@ function quaderno_voci_in_vista( $classes, $item, $args ) {
 	return $classes;
 }
 add_filter( 'nav_menu_css_class', 'quaderno_voci_in_vista', 10, 3 );
+
+
+/**
+ * Firma in fondo agli articoli: la foto della home, il nome, la riga del luogo,
+ * la biografia del profilo utente e due link.
+ */
+function quaderno_firma() {
+	$autore = (int) get_the_author_meta( 'ID' );
+	$nome   = get_the_author_meta( 'display_name', $autore );
+	$bio    = get_the_author_meta( 'description', $autore );
+	$luogo  = get_theme_mod( 'quaderno_firma_luogo', 'da un punto imprecisato della Sicilia' );
+	$insta  = get_theme_mod( 'quaderno_firma_instagram', 'https://www.instagram.com/sagiambe' );
+
+	$foto     = '';
+	$foto_url = get_theme_mod( 'quaderno_hero_image' );
+	if ( $foto_url ) {
+		$foto_id = attachment_url_to_postid( $foto_url );
+		$foto    = $foto_id ? wp_get_attachment_image_url( $foto_id, 'medium' ) : $foto_url;
+	}
+	if ( ! $foto ) {
+		$foto = get_avatar_url( $autore, array( 'size' => 160 ) );
+	}
+
+	$chi = get_page_by_path( 'chi-sono' );
+	?>
+	<div class="fine" aria-hidden="true"><span class="fine__segno"></span><span class="fine__parola"><?php esc_html_e( 'Fine', 'quaderno' ); ?></span></div>
+
+	<section class="firma" aria-label="<?php esc_attr_e( 'Chi ha scritto', 'quaderno' ); ?>">
+		<div class="firma__testa">
+			<?php if ( $foto ) : ?>
+				<img class="firma__foto" src="<?php echo esc_url( $foto ); ?>" alt="" width="72" height="72" loading="lazy" decoding="async">
+			<?php endif; ?>
+			<div>
+				<p class="firma__nome"><?php echo esc_html( $nome ); ?></p>
+				<?php if ( $luogo ) : ?>
+					<p class="firma__luogo"><?php echo esc_html( $luogo ); ?></p>
+				<?php endif; ?>
+			</div>
+		</div>
+		<?php if ( $bio ) : ?>
+			<p class="firma__bio"><?php echo esc_html( $bio ); ?></p>
+		<?php endif; ?>
+		<?php if ( $insta || $chi ) : ?>
+			<p class="firma__link">
+				<?php if ( $insta ) : ?>
+					<a href="<?php echo esc_url( $insta ); ?>" rel="me noopener" target="_blank">Instagram →</a>
+				<?php endif; ?>
+				<?php if ( $chi && 'publish' === $chi->post_status ) : ?>
+					<a href="<?php echo esc_url( get_permalink( $chi ) ); ?>"><?php esc_html_e( 'Chi sono →', 'quaderno' ); ?></a>
+				<?php endif; ?>
+			</p>
+		<?php endif; ?>
+	</section>
+	<?php
+}
