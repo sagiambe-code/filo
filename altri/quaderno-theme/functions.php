@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QUADERNO_VERSION', '3.4.0' );
+define( 'QUADERNO_VERSION', '3.5.0' );
 
 /**
  * Supporti del tema.
@@ -878,3 +878,18 @@ function quaderno_vecchie_pagine() {
 	}
 }
 add_action( 'template_redirect', 'quaderno_vecchie_pagine', 1 );
+
+
+/**
+ * Menu sul telefono: Blog, Libreria e Mail restano sempre in vista, le altre voci si aprono con «Menu».
+ */
+function quaderno_voci_in_vista( $classes, $item, $args ) {
+	if ( isset( $args->theme_location ) && 'primary' === $args->theme_location ) {
+		$path = trim( (string) wp_parse_url( $item->url, PHP_URL_PATH ), '/' );
+		if ( in_array( $path, array( 'blog', 'libreria', 'libri-consigliati', 'scrivimi' ), true ) ) {
+			$classes[] = 'nav-vista';
+		}
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'quaderno_voci_in_vista', 10, 3 );

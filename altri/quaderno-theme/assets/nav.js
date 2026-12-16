@@ -6,6 +6,30 @@
 		toggle.addEventListener('click', function () {
 			var open = nav.classList.toggle('is-open');
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggle.textContent = open ? 'Chiudi' : 'Menu';
+		});
+	}
+
+	// Torna su: compare dopo un po' di pagina, l'anello giallo segna quanto hai letto
+	var top = document.querySelector('[data-totop]');
+	if (top) {
+		var on = false, tick = false;
+		var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		var check = function () {
+			tick = false;
+			var y = window.scrollY;
+			var max = document.documentElement.scrollHeight - window.innerHeight;
+			top.style.setProperty('--p', max > 0 ? Math.min(100, Math.round(y / max * 100)) : 0);
+			var s = y > 700;
+			if (s !== on) { on = s; top.classList.toggle('on', s); top.tabIndex = s ? 0 : -1; }
+		};
+		window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true });
+		window.addEventListener('resize', check);
+		check();
+		top.addEventListener('click', function () {
+			window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+			var dest = document.querySelector('.site-title a');
+			if (dest) { dest.focus({ preventScroll: true }); }
 		});
 	}
 
