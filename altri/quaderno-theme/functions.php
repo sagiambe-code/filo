@@ -925,7 +925,7 @@ function quaderno_firma() {
 	<section class="firma" aria-label="<?php esc_attr_e( 'Chi ha scritto', 'quaderno' ); ?>">
 		<div class="firma__testa">
 			<?php if ( $foto ) : ?>
-				<img class="firma__foto" src="<?php echo esc_url( $foto ); ?>" alt="" width="72" height="72" loading="lazy" decoding="async">
+				<img class="firma__foto" src="<?php echo esc_url( $foto ); ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
 			<?php endif; ?>
 			<div>
 				<p class="firma__nome"><?php echo esc_html( $nome ); ?></p>
