@@ -1,0 +1,11 @@
+
+/* ---------- pulsante fisso sul telefono ---------- */
+.stick{display:none}
+@media (max-width:760px){
+  .stick{display:flex;position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;justify-content:center;pointer-events:none;opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility 0s .25s}
+  .stick.on{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .25s ease,visibility 0s}
+  .stick a{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink,#151411);color:var(--paper,#F3F0E8);box-shadow:0 8px 24px rgba(0,0,0,.22);font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;font-size:13px;letter-spacing:.09em;text-decoration:none}
+  .stick a:hover,.stick a:focus-visible{background:var(--accent,#D9432B);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.stick,.stick.on{transition:none}}
+@media print{.stick{display:none!important}}
