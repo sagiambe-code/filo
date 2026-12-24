@@ -22,6 +22,7 @@ get_header();
 .cw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .cw-hint{display:none}
 @media (max-width:900px){.cw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 calc(-1 * clamp(16px, 4vw, 40px));padding:0 clamp(16px, 4vw, 40px) 8px;scroll-padding:0 clamp(16px, 4vw, 40px);scrollbar-width:none}.cw::-webkit-scrollbar{display:none}.cw>li{flex:0 0 min(76vw, 320px);scroll-snap-align:start}.cw-hint{display:inline}}
+.pc-dis{display:block;width:clamp(150px,18vw,210px);height:auto;margin:0 auto 22px;overflow:visible}.pc-dis path,.pc-dis rect{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.pc-dis .pc-luce{fill:var(--accent);stroke:none;opacity:.22}.pc-dis.wait path,.pc-dis.wait rect{stroke-dashoffset:1}.pc-dis.wait .pc-luce{opacity:0}.pc-dis.wait.on path,.pc-dis.wait.on rect{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) - var(--o,0s))}.pc-dis.wait.on .pc-luce{opacity:.22;transition:opacity .9s ease calc(4.4s - var(--o,0s))}.pc-dis-casa.solo{--o:2.4s}
 </style>
 <section id="top" style="display: flex; flex-wrap: wrap; gap: 40px; padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 8vw, 96px); align-items: center">
 <div class="hero-txt" style="flex: 1 1 380px; min-width: 0">
@@ -43,17 +44,19 @@ get_header();
 <p class="m" style="margin: 0 0 48px; color: var(--mute); text-align: center">La piazza e la casa</p>
 <div class="pc-top" style="position: relative; max-width: 980px; margin: 0 auto">
 <svg class="thread-h" data-pc-thread viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none">
-<path d="M25 62 C 26 76, 66 78, 75 64 C 84 90, 52 84, 50 100" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="M25 65 C 27 80, 64 84, 75 76 C 82 92, 54 88, 50 100" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
 </svg>
 <svg class="thread-v" data-pc-thread viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none">
-<path d="M50 29 C 26 33, 74 41, 50 46 M50 87 C 40 92, 60 96, 50 100" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="M50 35 C 28 39, 72 43, 50 47.5 M50 90 C 40 94, 60 97, 50 100" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
 </svg>
 <div class="pc-cols" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 96px; padding-bottom: 150px; text-align: center">
 <div>
+<svg class="pc-dis" viewBox="0 0 230 192" aria-hidden="true"><path pathLength="1" style="--d:0s" d="M0 184 H230"/><path pathLength="1" style="--d:.2s" d="M58 184 C60 176 62 172 66 170 V64"/><path pathLength="1" style="--d:.2s" d="M74 184 C72 176 70 172 66 170"/><path pathLength="1" style="--d:.6s" d="M60 64 H72 M56 40 L58 64 M76 40 L74 64 M52 40 H80 L66 26 Z M66 26 V18 M66 14 a3 3 0 1 0 0.1 0"/><path pathLength="1" style="--d:.9s" d="M62 46 V58 M70 46 V58"/><path pathLength="1" style="--d:1.1s" d="M104 150 H214 M106 150 C102 150 100 156 102 162 M212 150 C216 150 218 156 216 162 M112 150 V184 M206 150 V184 M100 162 H112 M206 162 H218"/><path pathLength="1" style="--d:1.4s" d="M110 136 H208 M110 124 H208 M110 112 H208 M114 108 V150 M204 108 V150"/><path pathLength="1" style="--d:1.8s" d="M168 106 C170 98 182 96 186 102 L194 98 L190 106 C188 110 176 112 168 106 Z M178 108 V112 M182 108 V112 M174 101 h0.1"/><path pathLength="1" style="--d:2.1s" d="M18 184 l6 -6 M96 184 l6 -6 M150 184 l6 -6"/></svg>
 <h2 class="h" style="margin: 0 0 14px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; font-weight: 600">La piazza</h2>
 <p style="margin: 0 auto; max-width: 19em; font-size: 19px; line-height: 1.55">I social sono la piazza: ci si incontra, ci si mostra, si guarda chi passa. È bello starci, ma non è casa tua.</p>
 </div>
 <div>
+<svg class="pc-dis pc-dis-casa" viewBox="0 0 230 192" aria-hidden="true"><path pathLength="1" style="--d:2.4s" d="M0 184 H230"/><path pathLength="1" style="--d:2.5s" d="M40 184 V40 H190 V184 M34 40 H196 M36 32 H194"/><path pathLength="1" style="--d:2.8s" d="M96 184 V128 C96 104 134 104 134 128 V184 M115 113 V184 M110 150 h0.1 M120 150 h0.1 M90 190 H140"/><rect pathLength="1" style="--d:3s" x="146" y="132" width="20" height="13" rx="2"/><path pathLength="1" style="--d:3.1s" d="M152 136 L154.5 134.5 V142.5 M157.5 136.5 C157.5 133.8 162.5 133.8 162.5 136.5 C162.5 138.6 157.5 140.4 157.5 142.5 H162.5"/><rect class="pc-luce" x="60" y="58" width="26" height="36"/><path pathLength="1" style="--d:3.2s" d="M60 58 H86 V94 H60 Z M73 58 V94 M60 76 H86 M56 94 H90"/><path pathLength="1" style="--d:3.4s" d="M144 58 H170 V94 H144 Z M157 58 V94 M138 94 H176 M140 94 V108 M174 94 V108 M138 108 H176 M148 94 V108 M157 94 V108 M166 94 V108"/><path pathLength="1" style="--d:3.7s" d="M180 108 V96 M180 100 C186 98 188 92 186 88 M180 104 C174 102 172 96 174 92"/><path pathLength="1" style="--d:4.3s" d="M52 64 l-6 -4 M52 76 h-8 M52 88 l-6 4"/></svg>
 <h2 class="h" style="margin: 0 0 14px; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; font-weight: 600">La casa</h2>
 <p style="margin: 0 auto; max-width: 19em; font-size: 19px; line-height: 1.55">Chi ti vuole trovare davvero ha bisogno di un indirizzo. Uno spazio tuo, per raccontare la tua storia con calma, che resta tuo anche quando la piazza cambia.</p>
 </div>
@@ -358,6 +361,19 @@ animejs/dist/modules/index.js:
     .add(core, { scale: [1.35, 1], ease: 'outBack(2.5)', duration: 160 }, 1270)
     .add(line, { opacity: [0, 1], translateY: [14, 0], ease: 'outQuad', duration: 260 }, 1250)
     .add(u, { backgroundSize: ['0% 3px', '100% 3px'], ease: 'inOutSine', duration: 360 }, 1440);
+})();
+</script>
+<script>
+(function () {
+  var d = [].slice.call(document.querySelectorAll('#piazza .pc-dis')); if (!d.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.forEach(function (s) { s.classList.add('wait'); });
+  var affiancati = d[1] && Math.abs(d[0].getBoundingClientRect().top - d[1].getBoundingClientRect().top) < 40;
+  if (!affiancati && d[1]) d[1].classList.add('solo');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; (affiancati ? d : [e.target]).forEach(function (s) { s.classList.add('on'); io.unobserve(s); }); });
+  }, { threshold: .4 });
+  d.forEach(function (s) { io.observe(s); });
 })();
 </script>
 <script>
