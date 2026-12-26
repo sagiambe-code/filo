@@ -11,6 +11,7 @@ body .fl-dot,body .pc-knot-c{fill:url(#nodo3d) var(--accent)}
 body .fl-path,body .thread-h path,body .thread-v path,body .pc-knot-p,body .ba-wire{stroke-width:2.4px}
 body .appesa-fili path,body .chi-fili path{stroke-width:2px}
 body .appesa-fili,body .chi-fili,body .pc-knot{filter:drop-shadow(3px 4px 2px var(--ombra-filo))}
+body #scrivimi>.fl-svg{z-index:2}
 @media (min-width:761px){
 body .navlinks::before{height:2.6px;margin-top:-1.3px;background:var(--filo-o);box-shadow:2px 4px 4px var(--ombra-filo)}
 body .fl-svg,body .thread-h,body .pc-dis,body .ba-wire,body .chi-cup{filter:drop-shadow(4px 5px 2.5px var(--ombra-filo))}
