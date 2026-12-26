@@ -1,0 +1,17 @@
+
+/* Filo e nodini tridimensionali in tutto il sito (26 dic 2026) */
+:root{--nodo:radial-gradient(circle at 34% 28%,#FFB5A3 0 8%,#EE5E45 26%,#D9432B 55%,#8E2413 100%);--filo-v:linear-gradient(90deg,#F0806B 0,#D9432B 42%,#97281A 100%);--filo-o:linear-gradient(180deg,#F0806B 0,#D9432B 42%,#97281A 100%);--ombra-filo:rgba(21,20,17,.3)}
+html.is-dark{--ombra-filo:rgba(0,0,0,.75)}
+body .filo-tag::before,body #perche .pi-grid::before,body .chi-foto::before,body .pv-filo{width:2.6px;background:var(--filo-v);box-shadow:4px 3px 4px var(--ombra-filo)}
+body #perche .pi-grid::before,body .chi-foto::before,body .pv-filo{margin-left:-1.3px}
+body .appesa::after{width:16px;height:16px;margin-left:-8px;top:-38px;background:var(--nodo);box-shadow:4px 6px 7px var(--ombra-filo)}
+body .chi-foto::after{width:16px;height:16px;margin-left:-8px;top:-42px;background:var(--nodo);box-shadow:4px 6px 7px var(--ombra-filo)}
+body .fl-knot{background:var(--nodo);box-shadow:2px 3px 4px var(--ombra-filo)}
+body .fl-dot,body .pc-knot-c{fill:url(#nodo3d) var(--accent)}
+body .fl-path,body .thread-h path,body .thread-v path,body .pc-knot-p,body .ba-wire{stroke-width:2.4px}
+body .appesa-fili path,body .chi-fili path{stroke-width:2px}
+body .appesa-fili,body .chi-fili,body .pc-knot{filter:drop-shadow(3px 4px 2px var(--ombra-filo))}
+@media (min-width:761px){
+body .navlinks::before{height:2.6px;margin-top:-1.3px;background:var(--filo-o);box-shadow:2px 4px 4px var(--ombra-filo)}
+body .fl-svg,body .thread-h,body .pc-dis,body .ba-wire,body .chi-cup{filter:drop-shadow(4px 5px 2.5px var(--ombra-filo))}
+}
