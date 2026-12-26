@@ -1,0 +1,20 @@
+<script>
+(function () {
+  var sec = document.getElementById('piazza'), top = sec && sec.querySelector('.pc-top'); if (!top) return;
+  var h = top.querySelector('.thread-h path'), v = top.querySelector('.thread-v path'), c = top.querySelectorAll('.pc-cols > div'); if (!h || !v || c.length < 2) return;
+  function filo() {
+    var T = top.getBoundingClientRect(), H = T.height; if (!H) return;
+    var pc = function (px) { return (px - T.top) / H * 100; }, n = function (x) { return x.toFixed(1); }, g = 18 / H * 100;
+    var p = [c[0].querySelector('p'), c[1].querySelector('p')]; if (!p[0] || !p[1]) return;
+    var a = pc(p[0].getBoundingClientRect().bottom) + g, b = pc(p[1].getBoundingClientRect().bottom) + g, m = Math.max(a, b);
+    if (Math.abs(c[0].getBoundingClientRect().top - c[1].getBoundingClientRect().top) < 40) {
+      h.setAttribute('d', 'M25 ' + n(a) + ' C 27 ' + n(m + 11) + ', 64 ' + n(m + 11) + ', 75 ' + n(b) + ' C 84 ' + n(b + (100 - b) * .6) + ', 54 ' + n(b + (100 - b) * .5) + ', 50 100');
+    } else {
+      var s = pc(c[1].getBoundingClientRect().top) - g * .7, d = s - a;
+      v.setAttribute('d', 'M50 ' + n(a) + ' C 28 ' + n(a + d * .33) + ', 72 ' + n(a + d * .66) + ', 50 ' + n(s) + ' M50 ' + n(b) + ' C 40 ' + n(b + (100 - b) * .35) + ', 60 ' + n(b + (100 - b) * .65) + ', 50 100');
+    }
+  }
+  filo(); window.addEventListener('load', filo); window.addEventListener('resize', filo);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(filo);
+})();
+</script>

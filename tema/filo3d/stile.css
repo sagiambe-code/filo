@@ -7,6 +7,7 @@ body #perche .pi-grid::before,body .chi-foto::before,body .pv-filo{margin-left:-
 body .appesa::after{width:16px;height:16px;margin-left:-8px;top:-38px;background:var(--nodo);box-shadow:4px 6px 7px var(--ombra-filo)}
 body .chi-foto::after{width:16px;height:16px;margin-left:-8px;top:-42px;background:var(--nodo);box-shadow:4px 6px 7px var(--ombra-filo)}
 body .fl-knot{background:var(--nodo);box-shadow:2px 3px 4px var(--ombra-filo)}
+body .fl-dot{r:7px}
 body .fl-dot,body .pc-knot-c{fill:url(#nodo3d) var(--accent)}
 body .fl-path,body .thread-h path,body .thread-v path,body .pc-knot-p,body .ba-wire{stroke-width:2.4px}
 body .appesa-fili path,body .chi-fili path{stroke-width:2px}
