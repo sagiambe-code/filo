@@ -1,0 +1,13 @@
+<script>
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(document.querySelectorAll('.appesa, .chi-foto, .hero-pol, .chi-pol'), function (e) {
+    var t = e.querySelector('.chi-quadro') || e; if (t.parentElement) t.parentElement.style.perspective = '1000px';
+    e.addEventListener('mousemove', function (v) {
+      var r = e.getBoundingClientRect(), x = (v.clientX - r.left) / r.width - .5, y = (v.clientY - r.top) / r.height - .5, a = Math.min(12, Math.sqrt(x * x + y * y) * 22);
+      if (a > .5) t.style.rotate = (-y).toFixed(3) + ' ' + x.toFixed(3) + ' 0 ' + a.toFixed(1) + 'deg';
+    });
+    e.addEventListener('mouseleave', function () { t.style.rotate = ''; });
+  });
+})();
+</script>

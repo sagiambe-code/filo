@@ -1,0 +1,23 @@
+
+/* Rilievo: lampadina, polaroid, modulo (26 dic 2026) */
+:root{--att-a:#0B0A09;--att-b:#5E594F;--att-c:#1B1916;--att-d:#000;--carta-a:#FFFEFB;--carta-b:#F4EFE3;--bordo-a:#EFE9DB;--bordo-b:#DAD2C0;--bordo-c:#C3BAA6;--muro-a:rgba(21,20,17,.2);--muro-b:rgba(21,20,17,.17)}
+html.is-dark{--att-a:#8E887B;--att-b:#FFFDF6;--att-c:#CFC9BB;--att-d:#7A7467;--carta-a:#F4F0E6;--carta-b:#E2DBCB;--bordo-a:#CFC7B6;--bordo-b:#B5AC99;--bordo-c:#968D7B;--muro-a:rgba(0,0,0,.6);--muro-b:rgba(0,0,0,.55)}
+body .hl-lamp .glass,body .ia-lamp .glass{fill:url(#vetro3d) var(--accent)}
+body .hl-lamp rect,body .ia-lamp rect{fill:url(#attacco3d) currentColor}
+body .hl-lamp rect~rect,body .ia-lamp rect~rect{fill:url(#ghiera3d) #C9C2B2}
+.riflesso{fill:none;stroke:#FFF;stroke-width:1.7;stroke-linecap:round;opacity:.72}
+.riflesso-b{fill:#FFF;opacity:.6}
+body .pr-fig,body .chi-quadro,body .hero-pol,body .chi-pol{background:linear-gradient(160deg,var(--carta-a),var(--carta-b))!important;box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),1px 1px 0 var(--bordo-a),2px 2px 0 var(--bordo-a),3px 3px 0 var(--bordo-b),4px 4px 0 var(--bordo-c),9px 12px 12px var(--muro-a),22px 34px 46px var(--muro-b)!important}
+body .pr-fig::after,body .chi-quadro::after,body .hero-pol::after,body .chi-pol::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(116deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.12) 20%,rgba(255,255,255,0) 36%,rgba(255,255,255,0) 72%,rgba(255,255,255,.12) 100%)}
+body .pr-fig,body .hero-pol,body .chi-pol{position:relative}
+body .pr-fig img,body .chi-quadro img,body .hero-pol img,body .chi-pol img{outline:1px solid rgba(21,20,17,.28);outline-offset:-1px}
+.appesa{transition:transform 1s cubic-bezier(.34,1.56,.64,1),rotate .3s ease-out!important}
+.chi-quadro{transition:transform 1s cubic-bezier(.34,1.56,.64,1),rotate .3s ease-out!important}
+.hero-pol,.chi-pol{transition:rotate .3s ease-out}
+body #scrivimi>div,body #modulo{background:linear-gradient(170deg,var(--carta-a),#FBF8F0 45%,var(--carta-b))!important;box-shadow:inset 0 1px 0 #FFF,0 1px 0 var(--bordo-b),0 6px 0 -1px var(--bordo-a),0 7px 0 -1px var(--bordo-c),0 12px 0 -3px var(--bordo-a),0 13px 0 -3px var(--bordo-c),0 18px 0 -6px var(--bordo-a),0 19px 0 -6px var(--bordo-c),10px 30px 22px -4px var(--muro-a),24px 52px 60px var(--muro-b)!important}
+body #scrivimi .field,body #modulo .field{margin-top:4px;padding:10px 14px;min-height:48px;border:0;border-radius:8px;background:#EFE9DC;box-shadow:inset 0 2px 5px rgba(21,20,17,.2),inset 0 1px 1px rgba(21,20,17,.14),0 1px 0 #FFF}
+body #scrivimi .field:focus-visible,body #modulo .field:focus-visible{background:#FFFDF8;outline:2px solid #B5321F;outline-offset:2px}
+body #scrivimi form button[type=submit],body #modulo .send{min-height:50px!important;border:0;border-radius:10px;background:linear-gradient(180deg,#3B3831,#1B1916 60%,#151411)!important;color:#F3F0E8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 0 #000,0 11px 14px rgba(21,20,17,.32);transition:transform .12s,box-shadow .12s,background .2s}
+body #scrivimi form button[type=submit]:hover,body #modulo .send:hover{background:linear-gradient(180deg,#EE5E45,#D9432B 60%,#C23A24)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #8E2413,0 11px 14px rgba(21,20,17,.32)}
+body #scrivimi form button[type=submit]:active,body #modulo .send:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #000,0 3px 5px rgba(21,20,17,.3)}
+@media (max-width:760px){body .pr-fig,body .chi-quadro,body .hero-pol,body .chi-pol{box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),1px 1px 0 var(--bordo-a),2px 2px 0 var(--bordo-b),3px 3px 0 var(--bordo-c),6px 9px 10px var(--muro-a),10px 22px 28px var(--muro-b)!important}}
