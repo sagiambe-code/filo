@@ -1,0 +1,11 @@
+<script>
+(function () {
+  var s = document.querySelector('.pv-scena'), c = s && s.querySelector('.pv-carta'); if (!c || !window.matchMedia) return;
+  if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  s.addEventListener('mousemove', function (e) {
+    var r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.setProperty('--ry', (x * 44) + 'deg'); c.style.setProperty('--rx', (4 - y * 16) + 'deg');
+  });
+  s.addEventListener('mouseleave', function () { c.style.removeProperty('--ry'); c.style.removeProperty('--rx'); });
+})();
+</script>
