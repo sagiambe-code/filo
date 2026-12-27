@@ -39,7 +39,12 @@ a{color:#0E3B3F}
 .f{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.02em}
 a{color:#0E3B3F}a:hover{color:#24494C}
 .dock{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 6px;border-radius:999px;background:#0E3B3F;box-shadow:0 6px 18px rgba(14,59,63,.18)}.dock-ic{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;transition:background .2s,color .2s}.dock-ic:hover{background:rgba(255,255,255,.14);color:#85D4D0}.dock svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.dock-sep{width:1px;height:22px;margin:0 6px;background:rgba(255,255,255,.25)}.dock-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 16px;border-radius:999px;background:#85D4D0;color:#0E3B3F;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s}.dock-cta:hover{background:#FFFFFF}.dock-lg{padding:6px 6px 6px 8px}.dock-lg .dock-ic{width:48px;height:48px}.dock-lg .dock-cta{min-height:50px;padding:0 24px 0 20px;font-size:16px}.dock-num{font-weight:400;color:#0E3B3F;padding-left:10px;border-left:1px solid rgba(14,59,63,.25)}
-header.testa{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.nav a{padding:0 14px;border-radius:999px;font-weight:500;color:#0E3B3F;transition:background .2s}.nav a:hover{background:#DDF2F0}
+.nav-logo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:80px}.nav-logo>div{display:flex;gap:4px}.nav-logo>div:first-child{justify-content:flex-end}.nav-logo>div a{white-space:nowrap}
+.nav a.logo-c{align-self:start;height:84px;padding:0 22px;margin:0 14px;border-radius:0;background:none;display:block}.nav a.logo-c:hover{background:none}.logo-c img{display:block;height:80px;width:auto}
+@supports (animation-timeline:scroll()){.nav a.logo-c{height:80px;transform-origin:50% 6px;animation:logo-su linear both;animation-timeline:scroll(root);animation-range:0 160px}.logo-c img{height:124px;background:#FFF;padding:12px 0 0;box-sizing:border-box;width:auto}}
+@media (max-width:1000px){.nav-logo div a{padding:0 9px}.nav a.logo-c{padding:0 8px;margin:0 6px}.logo-c img{height:96px}}
+@keyframes logo-su{to{transform:scale(.56)}}
+header.testa{position:sticky;top:0;z-index:30;background:#FFF}.nav a{padding:0 14px;border-radius:999px;font-weight:500;color:#0E3B3F;transition:background .2s}.nav a:hover{background:#DDF2F0}
 .nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
 @media (max-width:760px){.nav{display:none !important}}
 body{margin:0;-webkit-font-smoothing:antialiased}
@@ -55,11 +60,11 @@ body{margin:0;-webkit-font-smoothing:antialiased}
 <div class="v-tel">
 <div style="width: 100%; max-width: 520px; margin: 0 auto; box-sizing: border-box; background: #FFFFFF; color: #0E3B3F; font-family: 'Inter', system-ui, sans-serif">
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #C9D9D6">
-<a href="#" aria-label="Studio dentistico Cammareri, torna all’inizio" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">
-<img src="img/logo-cammareri.png" alt="Cammareri, studio dentistico" style="display: block; height: 50px; width: auto">
+<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 16px; border-bottom: 1px solid #C9D9D6">
+<a href="#" aria-label="Studio dentistico Cammareri, torna all’inizio" style="grid-column: 2; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">
+<img src="img/logo-cammareri.png" alt="Cammareri, studio dentistico" style="display: block; height: 76px; width: auto">
 </a>
-<button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-tel" style="min-height: 44px; padding: 0 16px; border: 1px solid #0E3B3F; border-radius: 999px; background: none; color: #0E3B3F; font: 500 14px 'Inter', sans-serif">Menu</button>
+<button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-tel" style="justify-self: end; min-height: 44px; padding: 0 14px; border: 1px solid #0E3B3F; border-radius: 999px; background: none; color: #0E3B3F; font: 500 14px 'Inter', sans-serif">Menu</button>
 </header>
 <div id="menu-tel" hidden>
 <nav aria-label="Menu" style="display: flex; flex-direction: column; padding: 4px 20px 12px; border-bottom: 1px solid #C9D9D6">
@@ -174,14 +179,12 @@ body{margin:0;-webkit-font-smoothing:antialiased}
 <div style="background: #FFFFFF; color: #0E3B3F; font-family: 'Inter', system-ui, sans-serif">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px)">
 
-<header class="testa" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #C9D9D6">
-<a href="#" aria-label="Studio dentistico Cammareri, torna all’inizio" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">
-<img src="img/logo-cammareri.png" alt="Cammareri, studio dentistico" style="display: block; height: 60px; width: auto">
-</a>
-<nav class="nav" aria-label="Menu" style="display: flex; gap: 4px; align-items: center">
-<a href="#pc-visita">La prima visita</a><a href="#pc-cure">Le cure</a><a href="#pc-persone">Le persone</a><a href="#pc-dove">Orari e contatti</a>
+<header class="testa" style="border-bottom: 1px solid #C9D9D6">
+<nav class="nav nav-logo" aria-label="Menu">
+<div><a href="#pc-visita">La prima visita</a><a href="#pc-cure">Le cure</a></div>
+<a class="logo-c" href="#" aria-label="Studio dentistico Cammareri, torna all’inizio"><img src="img/logo-cammareri.png" alt="Cammareri, studio dentistico"></a>
+<div><a href="#pc-persone">Le persone</a><a href="#pc-dove">Orari e contatti</a></div>
 </nav>
-
 </header>
 
 <section style="padding: clamp(44px, 7vw, 96px) 0 0; text-align: center">
